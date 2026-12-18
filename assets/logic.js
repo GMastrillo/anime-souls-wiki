@@ -184,6 +184,182 @@
     };
   }
 
+  var TIER_SCORE = { SSS: 7, SS: 6, S: 5, A: 4, B: 3, C: 2, F: 1 };
+
+  function heroStrength(h) {
+    var t = TIER_SCORE[h.communityTier] !== undefined ? TIER_SCORE[h.communityTier] : 3;
+    return t * 1000 + Math.min(h.level || 1, 300) * 2 + (h.stars || 0) * 25;
+  }
+
+  function makeProfile(h) {
+    var tags = h.tags || [];
+    var has = function (t) { return tags.indexOf(t) !== -1; };
+    var role = h.role;
+    return {
+      hero: h,
+      id: h.id,
+      element: h.element,
+      strength: heroStrength(h),
+      tank: role === 'Tank',
+      healer: role === 'Healer',
+      support: role === 'Support',
+      dps: role === 'Melee DPS' || role === 'Ranged DPS' || role === 'Mage DPS' || role === 'Assassin',
+      heal: has('heal'),
+      shield: has('shield'),
+      dr: has('damage_reduction') || has('taunt'),
+      buff: has('stat_buff') || has('energy'),
+      dot: hasDotMechanic(h)
+    };
+  }
+
+  function scoreLineup(team, ctx) {
+    var score = 0, tanks = 0, healers = 0, dps = 0, supports = 0, dots = 0;
+    var hasShield = false, hasHeal = false, hasDr = false, hasBuff = false;
+    var elCounts = {};
+    for (var i = 0; i < team.length; i++) {
+      var p = team[i];
+      score += p.strength;
+      if (p.tank) tanks++;
+      if (p.healer) healers++;
+      if (p.dps) dps++;
+      if (p.support) supports++;
+      if (p.dot) dots++;
+      if (p.heal) hasHeal = true;
+      if (p.shield) hasShield = true;
+      if (p.dr) hasDr = true;
+      if (p.buff) hasBuff = true;
+      elCounts[p.element] = (elCounts[p.element] || 0) + 1;
+    }
+    if (tanks) score += 900;
+    else if (hasDr) score += 350;
+    if (healers) score += 1000;
+    else if (hasHeal) score += 650;
+    else if (hasShield) score += 250;
+    if (dps) score += 400;
+    if (supports || hasBuff) score += 500;
+    if (tanks > 1) score -= 900;
+    if (dots >= 2) score -= 300;
+    var warnings = 0;
+    if (!tanks && !hasDr) warnings++;
+    if (!hasShield) warnings++;
+    if (!healers && !hasHeal) warnings++;
+    if (!dps) warnings++;
+    if (!supports && !hasBuff) warnings++;
+    score -= warnings * 550;
+    var elKeys = Object.keys(elCounts);
+    elKeys.forEach(function (el) {
+      var cnt = elCounts[el];
+      if (cnt >= 2 && ctx.elSet[el]) score += cnt >= 4 ? 1000 : (cnt === 3 ? 600 : 250);
+    });
+    for (var ci = 0; ci < ctx.combos.length; ci++) {
+      var cb = ctx.combos[ci];
+      var ok = false;
+      if (cb.uniqueElements && elKeys.length >= cb.uniqueElements) ok = true;
+      else if (cb.check) {
+        ok = true;
+        for (var req in cb.check) {
+          if (Object.prototype.hasOwnProperty.call(cb.check, req) && (elCounts[req] || 0) < cb.check[req]) { ok = false; break; }
+        }
+      }
+      if (ok) score += 450;
+    }
+    return score;
+  }
+
+  /** Suggest the best 5-slot team using only heroes marked as owned ("My Collection"). */
+  function buildBestTeam(heroes, meta) {
+    var owned = (heroes || []).filter(function (h) { return h.owned; }).map(makeProfile);
+    if (!owned.length) return null;
+    var ctx = { elSet: {}, combos: (meta && meta.comboBonds) || [] };
+    ((meta && meta.elements) || []).forEach(function (el) { ctx.elSet[el.id] = true; });
+    var cap = Math.min(5, owned.length);
+    var isTank = function (p) { return p.tank; };
+    var isHealer = function (p) { return p.healer; };
+    var isSupport = function (p) { return p.support; };
+    var isDps = function (p) { return p.dps; };
+
+    var fill = function (order) {
+      var used = {}, out = [];
+      var addBest = function (pred) {
+        if (out.length >= cap) return;
+        var pick = null;
+        for (var i = 0; i < owned.length; i++) {
+          var p = owned[i];
+          if (used[p.id] || !pred(p)) continue;
+          if (!pick || p.strength > pick.strength || (p.strength === pick.strength && p.id < pick.id)) pick = p;
+        }
+        if (pick) { used[pick.id] = true; out.push(pick); }
+      };
+      order.forEach(addBest);
+      for (var i = 0; i < owned.length && out.length < cap; i++) {
+        if (!used[owned[i].id]) { used[owned[i].id] = true; out.push(owned[i]); }
+      }
+      return out;
+    };
+
+    var seeds = [
+      [isTank, isHealer, isDps, isSupport, isDps],
+      [isHealer, isTank, isDps, isDps, isSupport],
+      [isDps, isTank, isHealer, isDps, isDps],
+      [function () { return true; }]
+    ];
+    var elHeroCounts = {};
+    owned.forEach(function (p) { elHeroCounts[p.element] = (elHeroCounts[p.element] || 0) + 1; });
+    Object.keys(elHeroCounts).forEach(function (el) {
+      if (elHeroCounts[el] < 2) return;
+      var sameEl = function (p) { return p.element === el; };
+      seeds.push([sameEl, sameEl, function (p) { return sameEl(p) && p.tank; }, function (p) { return sameEl(p) && p.healer; }, isDps]);
+    });
+
+    var best = null;
+    seeds.forEach(function (order) {
+      var team = fill(order);
+      if (team.length < cap) return;
+      var inTeam = {};
+      team.forEach(function (p) { inTeam[p.id] = true; });
+      var score = scoreLineup(team, ctx);
+      for (var pass = 0; pass < 3; pass++) {
+        var improved = false;
+        for (var s = 0; s < team.length; s++) {
+          for (var oi = 0; oi < owned.length; oi++) {
+            var cand = owned[oi];
+            if (inTeam[cand.id]) continue;
+            var prev = team[s];
+            team[s] = cand;
+            var tScore = scoreLineup(team, ctx);
+            if (tScore > score) {
+              inTeam[prev.id] = false;
+              inTeam[cand.id] = true;
+              score = tScore;
+              improved = true;
+            } else {
+              team[s] = prev;
+            }
+          }
+        }
+        if (!improved) break;
+      }
+      if (!best || score > best.score) best = { team: team, score: score };
+    });
+    if (!best) return null;
+    var rankOf = function (p) {
+      if (p.tank) return 0;
+      if (p.dps) return 1;
+      if (p.support) return 2;
+      if (p.healer) return 3;
+      return 2;
+    };
+    var ordered = best.team.slice().sort(function (a, b) {
+      return (rankOf(a) - rankOf(b)) || (b.strength - a.strength) || (a.id - b.id);
+    });
+    var slots = [null, null, null, null, null];
+    var members = ordered.map(function (p, i) {
+      slots[i] = p.id;
+      return p.hero;
+    });
+    return { slots: slots, members: members };
+  }
+
   /** Validate imported JSON backup payload safely. */
   function validateBackupPayload(rawText) {
     try {
@@ -225,6 +401,7 @@
     filterHeroes: filterHeroes,
     sortHeroes: sortHeroes,
     analyzeTeam: analyzeTeam,
+    buildBestTeam: buildBestTeam,
     validateBackupPayload: validateBackupPayload
   };
 })(typeof window !== 'undefined' ? window : globalThis);

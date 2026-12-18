@@ -2423,3 +2423,10 @@ html, body {
   .quick-cols { grid-template-columns: 1fr; }
   .tier-filter-row .select-field { flex: 1 1 140px; }
 }
+
+/* Owned collection picker empty state */
+.picker-empty {
+  padding: 14px;
+  border: 1px dashed rgba(255, 255, 255, .14);
+  border-radius: 10px;
+}

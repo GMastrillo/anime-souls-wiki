@@ -7,6 +7,7 @@
   var META = window.WIKI_META || { runes: [], formations: {}, compTemplate: [], pets: {} };
   var META_151 = window.WIKI_META_151 || { tiersByHero: {}, modeHighlights: {}, beginnerGuide: null };
   var CUSTOM_TIERS_KEY = 'anime_souls_custom_tiers_v1';
+  var DEFAULT_RUNES = ['ward', 'vigor', 'fury', 'fury', 'vigor'];
   function loadCustomTiers() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_TIERS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
@@ -36,6 +37,7 @@
     formation: '1-2-2',
     selectedSlotIdx: null,
     pickerOnlyOwned: false,
+    pickerOwnedTouched: false,
     pickerSearch: '',
     calcHp: 1000000,
     calcDef: 200000,
@@ -62,7 +64,7 @@
       lang: 'en',
       overrides: {},
       activeSlots: [null, null, null, null, null],
-      activeRunes: ['ward', 'vigor', 'fury', 'fury', 'vigor'],
+      activeRunes: DEFAULT_RUNES.slice(),
       savedComps: []
     };
     try {
@@ -661,6 +663,7 @@
     var formSlots = formObj.slots;
 
     var runeOptions = getRuneOptions();
+    var ownedCount = heroes.filter(function (h) { return h.owned; }).length;
 
     var boardCls = ui.formation === '1-1-1-1-1' ? 'slots-board is-line' : 'slots-board';
     var slotsHtml = formSlots.map(function (sl, idx) {
@@ -748,37 +751,48 @@
 
     var pickerHtml = '';
     if (ui.selectedSlotIdx !== null) {
+      if (!ui.pickerOwnedTouched) ui.pickerOnlyOwned = ownedCount > 0;
       var curPos = formSlots[ui.selectedSlotIdx].pos[ui.lang] || formSlots[ui.selectedSlotIdx].pos.en;
       var cands = Logic.filterHeroes(heroes, { search: ui.pickerSearch, ownership: ui.pickerOnlyOwned ? 'mine' : 'all' });
+      var pickerListHtml = cands.length ? (
+        '<div class="picker-grid">' +
+          cands.map(function (h) {
+            return (
+              '<button type="button" class="picker-item" data-assign-hero="' + h.id + '">' +
+                '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
+                '<div><div class="picker-name">' + esc(h.name) + '</div><div class="muted-line">' + esc(h.role + ' · ' + h.communityTier) + '</div></div>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>'
+      ) : (
+        '<div class="picker-empty"><p class="muted-line" style="margin:0 0 10px">' + esc(ui.pickerOnlyOwned ? tr('pickerEmptyOwned') : tr('emptyCodex')) + '</p>' +
+          (ui.pickerOnlyOwned ? '<button type="button" class="btn-ghost" data-goto-view="codex">' + esc(tr('ownedTeamGoCodex')) + '</button>' : '') +
+        '</div>'
+      );
       pickerHtml =
         '<div class="spec-panel" id="slot-picker-panel" style="margin-top:20px">' +
           '<div class="spec-panel-head">' +
             '<h3 class="panel-title">' + esc(tr('pickerTitle', { pos: curPos })) + '</h3>' +
             '<div class="action-row">' +
               '<input type="search" id="picker-search-input" class="compact-input" value="' + esc(ui.pickerSearch) + '" placeholder="' + esc(tr('searchPlaceholder')) + '">' +
-              '<label class="checkbox-label"><input type="checkbox" id="picker-only-owned"' + (ui.pickerOnlyOwned ? ' checked' : '') + '><span>' + esc(tr('onlyOwnedFilter')) + '</span></label>' +
+              '<label class="checkbox-label"><input type="checkbox" id="picker-only-owned"' + (ui.pickerOnlyOwned ? ' checked' : '') + '><span>' + esc(tr('onlyOwnedFilter')) + ' (' + ownedCount + ')</span></label>' +
               '<button type="button" class="btn-ghost" id="btn-close-picker">' + esc(tr('pickerClose')) + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="picker-grid">' +
-            cands.map(function (h) {
-              return (
-                '<button type="button" class="picker-item" data-assign-hero="' + h.id + '">' +
-                  '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
-                  '<div><div class="picker-name">' + esc(h.name) + '</div><div class="muted-line">' + esc(h.role + ' · ' + h.communityTier) + '</div></div>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
+          pickerListHtml +
         '</div>';
     }
 
     document.getElementById('builder-body').innerHTML =
       '<div class="page-head">' +
         '<div><h2 class="page-title">' + esc(tr('builderHeading')) + '</h2><p class="page-sub">' + esc(tr('builderSub')) + '</p></div>' +
-        '<div class="segmented" role="group" aria-label="Formation">' +
-          '<button type="button" class="seg-btn' + (ui.formation === '1-2-2' ? ' is-active' : '') + '" data-set-formation="1-2-2">1-2-2</button>' +
-          '<button type="button" class="seg-btn' + (ui.formation === '1-1-1-1-1' ? ' is-active' : '') + '" data-set-formation="1-1-1-1-1">1-1-1-1-1</button>' +
+        '<div class="action-row">' +
+          '<button type="button" class="btn-ghost" id="btn-builder-suggest">' + esc(tr('suggestTeamBtn')) + '</button>' +
+          '<div class="segmented" role="group" aria-label="Formation">' +
+            '<button type="button" class="seg-btn' + (ui.formation === '1-2-2' ? ' is-active' : '') + '" data-set-formation="1-2-2">1-2-2</button>' +
+            '<button type="button" class="seg-btn' + (ui.formation === '1-1-1-1-1' ? ' is-active' : '') + '" data-set-formation="1-1-1-1-1">1-1-1-1-1</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<div class="spec-panel export-panel">' +
@@ -787,6 +801,7 @@
           '<button type="button" class="btn-primary" id="btn-team-png">' + esc(tr('customDownloadPng')) + '</button>' +
           '<button type="button" class="btn-primary custom-btn-alt" id="btn-team-jpg">' + esc(tr('customDownloadJpg')) + '</button>' +
           (canShareImages() ? '<button type="button" class="btn-ghost" id="btn-team-share">' + esc(tr('customShare')) + '</button>' : '') +
+          '<button type="button" class="btn-ghost" id="btn-team-link">' + esc(tr('copyTeamLink')) + '</button>' +
         '</div>' +
         '<span id="team-export-status" class="custom-status export-status" role="status"></span>' +
       '</div>' +
@@ -812,6 +827,7 @@
         '</div>' +
       '</div>' +
       pickerHtml;
+    syncUrlState();
   }
 
   function getEffectiveTier(h) {
@@ -826,6 +842,35 @@
       var probe = new File(['x'], 'probe.png', { type: 'image/png' });
       return !!(navigator.canShare && navigator.canShare({ files: [probe] }));
     } catch (e) { return false; }
+  }
+
+  function copyTextFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyTeamLink() {
+    syncUrlState();
+    var url = location.href;
+    var done = function (ok) {
+      setExportStatus('team-export-status', tr(ok ? 'teamLinkCopied' : 'teamLinkCopyError'), !ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(copyTextFallback(url)); });
+    } else {
+      done(copyTextFallback(url));
+    }
   }
 
   function setExportStatus(elId, msg, isError) {
@@ -1671,6 +1716,22 @@
         var grp = (st.heroes || []).map(findHeroByName).filter(Boolean);
         return { title: st.name, bond: st.bond || '', heroes: grp, ids: grp.map(function (h) { return h.id; }), formation: '1-2-2', grade: avgGrade(grp) };
       });
+      var ownedCountT = heroes.filter(function (h) { return h.owned; }).length;
+      var bestOwned = Logic.buildBestTeam(heroes, META);
+      var ownedSectionHtml = bestOwned ? (
+        '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('ownedTeamTitle')) + '</h3>' +
+          '<p class="muted-line" style="margin:0 0 12px">' + esc(tr('ownedTeamNote', { owned: ownedCountT, total: heroes.length })) + '</p>' +
+          (bestOwned.members.length < 5 ? '<p class="muted-line" style="margin:0 0 12px">' + esc(tr('ownedTeamPartial')) + '</p>' : '') +
+          '<div class="teams-grid">' + teamCard({ title: tr('ownedTeamTitle'), bond: '', heroes: bestOwned.members, ids: bestOwned.slots.map(function (id) { return id || 0; }), formation: '1-2-2', grade: avgGrade(bestOwned.members) }) + '</div>' +
+        '</section>'
+      ) : (
+        '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('ownedTeamTitle')) + '</h3>' +
+          '<div class="spec-panel">' +
+            '<p class="muted-line" style="margin:0 0 12px">' + esc(tr('ownedTeamEmpty')) + '</p>' +
+            '<div class="action-row"><button type="button" class="btn-primary" data-goto-view="codex">' + esc(tr('ownedTeamGoCodex')) + '</button></div>' +
+          '</div>' +
+        '</section>'
+      );
       var modeTeams = MODE_DEFS.map(function (md) {
         var list = (mh[md.key] || []).map(findHeroByName).filter(Boolean);
         var picked = [];
@@ -1693,6 +1754,7 @@
       });
       bodyHtml = infoHtml +
         '<p class="page-sub tier-teams-sub">' + esc(tr('tierTeamsSub')) + '</p>' +
+        ownedSectionHtml +
         '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsStarter')) + '</h3><div class="teams-grid">' + starterTeams.map(teamCard).join('') + '</div></section>' +
         '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsModes')) + '</h3><p class="muted-line" style="margin:0 0 12px">' + esc(tr('tierTeamsModeNote')) + '</p><div class="teams-grid">' + modeTeams.map(teamCard).join('') + '</div></section>';
     } else if (ui.tierTab === 'custom') {
@@ -2307,6 +2369,11 @@
         if (val !== f[2] && val !== '' && val != null) p.set(f[0], val);
       });
       if (ui.activeView === 'hero-detail' && ui.detailHeroId) p.set('hero', String(ui.detailHeroId));
+      if (ui.activeView === 'builder') {
+        if (state.activeSlots.some(Boolean)) p.set('t', state.activeSlots.map(function (id) { return id || 0; }).join(','));
+        if (ui.formation !== '1-2-2') p.set('f', ui.formation);
+        if (state.activeRunes.join(',') !== DEFAULT_RUNES.join(',')) p.set('ru', state.activeRunes.join(','));
+      }
       var str = p.toString();
       history.replaceState(null, '', str ? ('#' + str) : (location.pathname + location.search));
     } catch (e) {}
@@ -2336,6 +2403,33 @@
       });
       var hv = p.get('hero');
       if (hv) { var n = Number(hv); if (n > 0) ui.detailHeroId = n; }
+      var tRaw = p.get('t');
+      if (tRaw) {
+        var validIds = {};
+        getHeroes().forEach(function (x) { validIds[x.id] = true; });
+        var seenIds = {};
+        var team = tRaw.split(',').slice(0, 5).map(function (s) {
+          var id = Number(s);
+          if (!(id > 0) || !validIds[id] || seenIds[id]) return null;
+          seenIds[id] = true;
+          return id;
+        });
+        while (team.length < 5) team.push(null);
+        state.activeSlots = team;
+        saveState();
+      }
+      var fRaw = p.get('f');
+      if (fRaw === '1-2-2' || fRaw === '1-1-1-1-1') ui.formation = fRaw;
+      var ruRaw = p.get('ru');
+      if (ruRaw) {
+        var validRunes = {};
+        getRuneOptions().forEach(function (ro) { validRunes[ro[0]] = true; });
+        var rs = ruRaw.split(',');
+        if (rs.length === 5) {
+          state.activeRunes = rs.map(function (r, i) { return validRunes[r] ? r : (state.activeRunes[i] || DEFAULT_RUNES[i]); });
+          saveState();
+        }
+      }
     } catch (e) {}
   }
 
@@ -2603,11 +2697,23 @@
         renderTiers();
         return;
       }
+      if (e.target.closest('#btn-builder-suggest')) {
+        var bestOwnedTeam = Logic.buildBestTeam(getHeroes(), META);
+        if (!bestOwnedTeam) {
+          setExportStatus('team-export-status', tr('suggestTeamNone'), true);
+          return;
+        }
+        state.activeSlots = bestOwnedTeam.slots.slice(0, 5);
+        saveState();
+        renderBuilder();
+        setExportStatus('team-export-status', tr('suggestTeamDone', { n: bestOwnedTeam.members.length }), false);
+        return;
+      }
       var loadTeamBtn = e.target.closest('[data-load-team]');
       if (loadTeamBtn) {
-        var teamIds = (loadTeamBtn.dataset.loadTeam || '').split(',').map(Number).filter(function (n) { return n > 0; }).slice(0, 5);
+        var rawTeam = (loadTeamBtn.dataset.loadTeam || '').split(',').slice(0, 5);
         var teamSlots = [null, null, null, null, null];
-        teamIds.forEach(function (id, i) { teamSlots[i] = id; });
+        rawTeam.forEach(function (val, i) { var id = Number(val); teamSlots[i] = id > 0 ? id : null; });
         state.activeSlots = teamSlots;
         ui.formation = loadTeamBtn.dataset.teamFormation === '1-1-1-1-1' ? '1-1-1-1-1' : '1-2-2';
         saveState();
@@ -2666,6 +2772,7 @@
       if (e.target.closest('#btn-team-png')) { exportTeamImage('png', 'download'); return; }
       if (e.target.closest('#btn-team-jpg')) { exportTeamImage('jpeg', 'download'); return; }
       if (e.target.closest('#btn-team-share')) { exportTeamImage('png', 'share'); return; }
+      if (e.target.closest('#btn-team-link')) { copyTeamLink(); return; }
       var viewBtn = e.target.closest('#home-body [data-view]');
       if (viewBtn) {
         switchView(viewBtn.dataset.view);
@@ -2685,10 +2792,11 @@
       else if (e.target.id === 'tier-filter-role') { ui.tierFilterRole = e.target.value; renderTiers(); }
       else if (e.target.id === 'tier-filter-element') { ui.tierFilterElement = e.target.value; renderTiers(); }
       else if (e.target.id === 'tier-filter-rarity') { ui.tierFilterRarity = e.target.value; renderTiers(); }
-      else if (e.target.id === 'picker-only-owned') { ui.pickerOnlyOwned = e.target.checked; renderBuilder(); }
+      else if (e.target.id === 'picker-only-owned') { ui.pickerOnlyOwned = e.target.checked; ui.pickerOwnedTouched = true; renderBuilder(); }
       else if (e.target.dataset && e.target.dataset.slotRune !== undefined) {
         state.activeRunes[Number(e.target.dataset.slotRune)] = e.target.value;
         saveState();
+        syncUrlState();
       }
     });
 
