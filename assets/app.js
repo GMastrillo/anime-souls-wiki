@@ -917,6 +917,17 @@
       return '<div class="stat-row"><span><strong>' + esc(eg.name) + '</strong> · ' + esc(eg.cost) + '</span><span class="tabular-num muted-line">' + esc(eg.pool) + '</span></div>';
     }).join('');
 
+    var secPet = META_151.secretPet;
+    var secPetHtml = secPet ? (
+      '<div class="pet-sample-box" style="margin-top:12px">' +
+        '<img src="' + esc(secPet.image) + '" alt="' + esc(secPet.name) + '">' +
+        '<div>' +
+          '<div class="panel-title">' + esc(secPet.name) + ' · ' + esc(secPet.rarity) + ' <span class="nav-badge">' + esc(secPet.maxLevel) + '</span></div>' +
+          '<div class="muted-line">' + esc(secPet.subtitle) + ' · Every hero: ' + esc(secPet.buffs.map(function (b) { return b.value + ' ' + b.stat; }).join(' · ')) + '</div>' +
+        '</div>' +
+      '</div>'
+    ) : '';
+
     document.getElementById('guide-body').innerHTML =
       '<div class="page-head"><div><h2 class="page-title">' + esc(tr('guideHeading')) + '</h2><p class="page-sub">' + esc(tr('guideSub')) + '</p></div></div>' +
       '<div class="spec-panel" style="margin-bottom:20px">' +
@@ -937,6 +948,7 @@
               '</div>' +
             '</div>'
           ) : '') +
+          secPetHtml +
           '<h4 class="sub-panel-title">' + esc(tr('prismTitle')) + '</h4>' +
           '<div class="stats-grid">' + petDropsHtml + '</div>' +
           '<h4 class="sub-panel-title">' + esc(tr('eggsTitle')) + '</h4>' +

@@ -1150,6 +1150,20 @@ window.WIKI_META_151 = {
   }
 };
 
+window.WIKI_META_151.secretPet = {
+  name: "Witch Cat",
+  subtitle: "Moonspell Familiar",
+  rarity: "Secret",
+  image: "pets/witch_cat.jpg",
+  maxLevel: "Lv 60 / 60 (10★ Max)",
+  buffs: [
+    { stat: "Attack", value: "+38.2%" },
+    { stat: "Health", value: "+32.3%" },
+    { stat: "Defense", value: "+32.3%" },
+    { stat: "Crit Damage", value: "+52.9%" }
+  ]
+};
+
 window.WIKI_META_151.devRules = [
   {
     title: "1. Rune Bosses (Lost Forest Hunts) vs Raid Bosses",
