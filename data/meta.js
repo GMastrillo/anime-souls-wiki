@@ -1189,6 +1189,39 @@ window.WIKI_META_151.devRules = [
 
 window.WIKI_META_151.patchNotes = [
   {
+    date: "18/12/2026 · 18:41",
+    title: "✨ Anime Souls: Update 18 December",
+    sections: [
+      {
+        heading: "New Content & Events",
+        items: [
+          "✨ 20 NEW HEROES – Every new hero has hand-painted ultimate effects and new attack moves.",
+          "🍀 DOUBLE ODDS EVENT (until Mon 21 Dec, 01:00 CET) – 2x odds on scroll summons, Soul Relic summons and the Prism Chest.",
+          "🐉 WORLD BOSS: 4 TIMES A DAY – Appears every 6 hours: 00:00, 06:00, 12:00 and 18:00 (CET).",
+          "🌈 PRISM KEYS – New Prism Keys page in Deals, showing every Unusual item you can win."
+        ]
+      },
+      {
+        heading: "Gifting, Guilds, Summons & Relics",
+        items: [
+          "🎁 GIFTING – Gift the Soul Pass, +10 Tiers, every Forever Perk and the Monthly Card (Everyone / Friends / Off; duplicates grant Soul Relics).",
+          "🏰 GUILDS – New Guild Shop and daily guild check-in rewards.",
+          "🎬 SUMMONS – New results screen, new reveal for every rarity, and preloaded summon films.",
+          "💎 RELICS – Relic summons now let you pick from 2 Unusual + 2 Secret options."
+        ]
+      },
+      {
+        heading: "Fixes",
+        items: [
+          "Battle streak lines no longer stay on screen.",
+          "A full bag no longer loses Guild Shop purchases or check-in rewards.",
+          "Items that don't fit in a full bag during a summon now arrive by mail.",
+          "The \"A DIVINE HERO!\" pop-up no longer covers the next summon."
+        ]
+      }
+    ]
+  },
+  {
     date: "15/12/2026 · 21:57",
     title: "🎄 Anime Souls – Winter Update 🎄",
     sections: [
