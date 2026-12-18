@@ -706,42 +706,42 @@ window.WIKI_HEROES = [
     "baseRarity": "Divine",
     "currentRarity": "Divine",
     "promoted": false,
-    "stars": 14,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Healer",
     "element": "Tide",
-    "power": 102801332,
-    "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "power": 1903,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
-        "base": 47916150,
-        "bonus": 13382021
+        "base": 2696,
+        "bonus": 0
       },
       "attack": {
-        "base": 3668222,
-        "bonus": 1579762
+        "base": 206,
+        "bonus": 0
       },
       "defense": {
-        "base": 2521903,
-        "bonus": 718110
+        "base": 142,
+        "bonus": 0
       },
       "speed": {
-        "base": 237,
-        "bonus": 14
+        "base": 106,
+        "bonus": 0
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1029,15 +1029,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3960,
-        "bonus": 1049
+        "bonus": 0
       },
       "attack": {
         "base": 453,
-        "bonus": 146
+        "bonus": 0
       },
       "defense": {
         "base": 198,
-        "bonus": 52
+        "bonus": 0
       },
       "speed": {
         "base": 104,
@@ -1049,7 +1049,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1183,15 +1183,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 4374,
-        "bonus": 1159
+        "bonus": 0
       },
       "attack": {
         "base": 270,
-        "bonus": 87
+        "bonus": 0
       },
       "defense": {
         "base": 267,
-        "bonus": 71
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -1203,7 +1203,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1339,15 +1339,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2453,
-        "bonus": 650
+        "bonus": 0
       },
       "attack": {
         "base": 526,
-        "bonus": 170
+        "bonus": 0
       },
       "defense": {
         "base": 126,
-        "bonus": 33
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -1359,7 +1359,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1565,34 +1565,34 @@ window.WIKI_HEROES = [
     },
     "role": "Mage DPS",
     "element": "Ember",
-    "power": 41292782,
-    "level": 262,
-    "gearCount": 7,
+    "power": 2789,
+    "level": 1,
+    "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 11899509,
-        "bonus": 3663527
+        "base": 1935,
+        "bonus": 0
       },
       "attack": {
-        "base": 2487791,
-        "bonus": 829686
+        "base": 405,
+        "bonus": 0
       },
       "defense": {
-        "base": 555310,
-        "bonus": 188260
+        "base": 90,
+        "bonus": 0
       },
       "speed": {
-        "base": 236,
+        "base": 105,
         "bonus": 0
       },
       "critRate": {
         "base": 10,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1719,34 +1719,34 @@ window.WIKI_HEROES = [
     },
     "role": "Support",
     "element": "Shadow",
-    "power": 26659406,
-    "level": 262,
-    "gearCount": 7,
+    "power": 1800,
+    "level": 1,
+    "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 15541312,
-        "bonus": 4628604
+        "base": 2527,
+        "bonus": 0
       },
       "attack": {
-        "base": 1411337,
-        "bonus": 481991
+        "base": 230,
+        "bonus": 0
       },
       "defense": {
-        "base": 913218,
-        "bonus": 283105
+        "base": 149,
+        "bonus": 0
       },
       "speed": {
-        "base": 239,
+        "base": 108,
         "bonus": 0
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1805,15 +1805,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3458,
-        "bonus": 916
+        "bonus": 0
       },
       "attack": {
         "base": 646,
-        "bonus": 209
+        "bonus": 0
       },
       "defense": {
         "base": 152,
-        "bonus": 40
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -1825,7 +1825,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -1882,15 +1882,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2528,
-        "bonus": 670
+        "bonus": 0
       },
       "attack": {
         "base": 494,
-        "bonus": 160
+        "bonus": 0
       },
       "defense": {
         "base": 112,
-        "bonus": 30
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -1902,7 +1902,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2035,15 +2035,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3263,
-        "bonus": 865
+        "bonus": 0
       },
       "attack": {
         "base": 291,
-        "bonus": 94
+        "bonus": 0
       },
       "defense": {
         "base": 188,
-        "bonus": 50
+        "bonus": 0
       },
       "speed": {
         "base": 112,
@@ -2055,7 +2055,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2345,15 +2345,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2616,
-        "bonus": 693
+        "bonus": 0
       },
       "attack": {
         "base": 450,
-        "bonus": 145
+        "bonus": 0
       },
       "defense": {
         "base": 131,
-        "bonus": 35
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -2365,7 +2365,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2493,34 +2493,34 @@ window.WIKI_HEROES = [
     },
     "role": "Assassin",
     "element": "Shadow",
-    "power": 62425455,
-    "level": 262,
-    "gearCount": 7,
+    "power": 3626,
+    "level": 1,
+    "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 18017886,
-        "bonus": 5458981
+        "base": 2930,
+        "bonus": 0
       },
       "attack": {
-        "base": 3637763,
+        "base": 592,
         "bonus": 0
       },
       "defense": {
-        "base": 603277,
-        "bonus": 209674
+        "base": 98,
+        "bonus": 0
       },
       "speed": {
-        "base": 251,
+        "base": 120,
         "bonus": 0
       },
       "critRate": {
         "base": 20,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2576,15 +2576,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2858,
-        "bonus": 757
+        "bonus": 0
       },
       "attack": {
         "base": 565,
-        "bonus": 182
+        "bonus": 0
       },
       "defense": {
         "base": 133,
-        "bonus": 35
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -2596,7 +2596,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2728,15 +2728,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3692,
-        "bonus": 978
+        "bonus": 0
       },
       "attack": {
         "base": 459,
-        "bonus": 148
+        "bonus": 0
       },
       "defense": {
         "base": 177,
-        "bonus": 47
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -2748,7 +2748,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -2881,15 +2881,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 4524,
-        "bonus": 1199
+        "bonus": 0
       },
       "attack": {
         "base": 517,
-        "bonus": 167
+        "bonus": 0
       },
       "defense": {
         "base": 218,
-        "bonus": 58
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -2901,7 +2901,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3020,42 +3020,42 @@ window.WIKI_HEROES = [
     "baseRarity": "Divine",
     "currentRarity": "Divine",
     "promoted": false,
-    "stars": 14,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Tank",
     "element": "Shadow",
-    "power": 237970614,
-    "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "power": 5311,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
-        "base": 134959114,
-        "bonus": 53385908
+        "base": 7594,
+        "bonus": 0
       },
       "attack": {
-        "base": 7197819,
+        "base": 405,
         "bonus": 0
       },
       "defense": {
-        "base": 7773645,
+        "base": 437,
         "bonus": 0
       },
       "speed": {
-        "base": 221,
-        "bonus": 15
+        "base": 90,
+        "bonus": 0
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3191,15 +3191,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3266,
-        "bonus": 865
+        "bonus": 0
       },
       "attack": {
         "base": 357,
-        "bonus": 115
+        "bonus": 0
       },
       "defense": {
         "base": 203,
-        "bonus": 54
+        "bonus": 0
       },
       "speed": {
         "base": 108,
@@ -3211,7 +3211,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3267,15 +3267,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 5071,
-        "bonus": 1344
+        "bonus": 0
       },
       "attack": {
         "base": 382,
-        "bonus": 123
+        "bonus": 0
       },
       "defense": {
         "base": 278,
-        "bonus": 74
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -3287,7 +3287,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3420,15 +3420,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2588,
-        "bonus": 686
+        "bonus": 0
       },
       "attack": {
         "base": 555,
-        "bonus": 179
+        "bonus": 0
       },
       "defense": {
         "base": 121,
-        "bonus": 32
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -3440,7 +3440,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3489,34 +3489,34 @@ window.WIKI_HEROES = [
     },
     "role": "Melee DPS",
     "element": "Shadow",
-    "power": 57858636,
-    "level": 262,
-    "gearCount": 7,
+    "power": 3434,
+    "level": 1,
+    "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 25883739,
+        "base": 4209,
         "bonus": 0
       },
       "attack": {
-        "base": 2475836,
-        "bonus": 825824
+        "base": 403,
+        "bonus": 0
       },
       "defense": {
-        "base": 1125380,
-        "bonus": 348031
+        "base": 183,
+        "bonus": 0
       },
       "speed": {
-        "base": 231,
+        "base": 100,
         "bonus": 0
       },
       "critRate": {
         "base": 10,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3729,15 +3729,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 5100,
-        "bonus": 1352
+        "bonus": 0
       },
       "attack": {
         "base": 595,
-        "bonus": 192
+        "bonus": 0
       },
       "defense": {
         "base": 255,
-        "bonus": 68
+        "bonus": 0
       },
       "speed": {
         "base": 104,
@@ -3749,7 +3749,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -3884,15 +3884,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3616,
-        "bonus": 958
+        "bonus": 0
       },
       "attack": {
         "base": 421,
-        "bonus": 136
+        "bonus": 0
       },
       "defense": {
         "base": 215,
-        "bonus": 57
+        "bonus": 0
       },
       "speed": {
         "base": 108,
@@ -3904,7 +3904,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4115,15 +4115,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 4050,
-        "bonus": 1073
+        "bonus": 0
       },
       "attack": {
         "base": 561,
-        "bonus": 181
+        "bonus": 0
       },
       "defense": {
         "base": 188,
-        "bonus": 50
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -4135,7 +4135,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4268,15 +4268,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2483,
-        "bonus": 658
+        "bonus": 0
       },
       "attack": {
         "base": 308,
-        "bonus": 99
+        "bonus": 0
       },
       "defense": {
         "base": 147,
-        "bonus": 39
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -4288,7 +4288,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4331,42 +4331,42 @@ window.WIKI_HEROES = [
     "baseRarity": "Divine",
     "currentRarity": "Divine",
     "promoted": false,
-    "stars": 18,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 3,
-      "pink": 4
+      "blue": 0,
+      "pink": 0
     },
     "role": "Ranged DPS",
     "element": "Ember",
     "power": 361256200,
     "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
         "base": 74644053,
-        "bonus": 39828254
+        "bonus": 0
       },
       "attack": {
         "base": 12829447,
-        "bonus": 16729759
+        "bonus": 0
       },
       "defense": {
         "base": 3732203,
-        "bonus": 2027669
+        "bonus": 0
       },
       "speed": {
         "base": 247,
-        "bonus": 14
+        "bonus": 0
       },
       "critRate": {
         "base": 15,
-        "bonus": 42
+        "bonus": 0
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4422,15 +4422,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 4374,
-        "bonus": 1159
+        "bonus": 0
       },
       "attack": {
         "base": 548,
-        "bonus": 177
+        "bonus": 0
       },
       "defense": {
         "base": 203,
-        "bonus": 54
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -4442,7 +4442,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4558,43 +4558,43 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Divine",
-    "promoted": true,
-    "stars": 14,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Assassin",
     "element": "Shadow",
     "power": 214507290,
     "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
         "base": 55983040,
-        "bonus": 15949696
+        "bonus": 0
       },
       "attack": {
         "base": 11876402,
-        "bonus": 4858536
+        "bonus": 0
       },
       "defense": {
         "base": 2399273,
-        "bonus": 726261
+        "bonus": 0
       },
       "speed": {
         "base": 258,
-        "bonus": 16
+        "bonus": 0
       },
       "critRate": {
         "base": 20,
-        "bonus": 38
+        "bonus": 0
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4729,15 +4729,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1436,
-        "bonus": 381
+        "bonus": 0
       },
       "attack": {
         "base": 308,
-        "bonus": 99
+        "bonus": 0
       },
       "defense": {
         "base": 67,
-        "bonus": 18
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -4749,7 +4749,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4809,11 +4809,11 @@ window.WIKI_HEROES = [
       },
       "attack": {
         "base": 379,
-        "bonus": 122
+        "bonus": 0
       },
       "defense": {
         "base": 93,
-        "bonus": 25
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -4825,7 +4825,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4882,15 +4882,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3190,
-        "bonus": 845
+        "bonus": 0
       },
       "attack": {
         "base": 372,
-        "bonus": 120
+        "bonus": 0
       },
       "defense": {
         "base": 169,
-        "bonus": 45
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -4902,7 +4902,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -4959,15 +4959,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2257,
-        "bonus": 598
+        "bonus": 0
       },
       "attack": {
         "base": 266,
-        "bonus": 86
+        "bonus": 0
       },
       "defense": {
         "base": 138,
-        "bonus": 37
+        "bonus": 0
       },
       "speed": {
         "base": 113,
@@ -4979,7 +4979,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5022,33 +5022,33 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
     "role": "Melee DPS",
     "element": "Light",
-    "power": 24609268,
-    "level": 262,
+    "power": 2500,
+    "level": 1,
     "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 14395024,
+        "base": 2090,
         "bonus": 0
       },
       "attack": {
-        "base": 1979316,
-        "bonus": 639319
+        "base": 287,
+        "bonus": 0
       },
       "defense": {
-        "base": 827714,
-        "bonus": 219344
+        "base": 120,
+        "bonus": 0
       },
       "speed": {
-        "base": 231,
+        "base": 100,
         "bonus": 0
       },
       "critRate": {
@@ -5057,7 +5057,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5114,15 +5114,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1742,
-        "bonus": 462
+        "bonus": 0
       },
       "attack": {
         "base": 370,
-        "bonus": 120
+        "bonus": 0
       },
       "defense": {
         "base": 74,
-        "bonus": 20
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -5134,7 +5134,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5193,15 +5193,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2977,
-        "bonus": 789
+        "bonus": 0
       },
       "attack": {
         "base": 198,
-        "bonus": 64
+        "bonus": 0
       },
       "defense": {
         "base": 162,
-        "bonus": 43
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -5213,7 +5213,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5346,15 +5346,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2985,
-        "bonus": 791
+        "bonus": 0
       },
       "attack": {
         "base": 356,
-        "bonus": 115
+        "bonus": 0
       },
       "defense": {
         "base": 125,
-        "bonus": 33
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -5366,7 +5366,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5421,15 +5421,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3208,
-        "bonus": 850
+        "bonus": 0
       },
       "attack": {
         "base": 386,
-        "bonus": 125
+        "bonus": 0
       },
       "defense": {
         "base": 149,
-        "bonus": 39
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -5441,7 +5441,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5480,43 +5480,43 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Divine",
-    "promoted": true,
-    "stars": 14,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Healer",
     "element": "Light",
-    "power": 92221916,
-    "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "power": 1721,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
-        "base": 41534084,
-        "bonus": 11413528
+        "base": 1714,
+        "bonus": 0
       },
       "attack": {
-        "base": 3497607,
+        "base": 144,
         "bonus": 0
       },
       "defense": {
-        "base": 2404605,
-        "bonus": 670263
+        "base": 99,
+        "bonus": 0
       },
       "speed": {
-        "base": 237,
+        "base": 106,
         "bonus": 0
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5634,43 +5634,43 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Divine",
-    "promoted": true,
-    "stars": 9,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 5,
-      "blue": 2,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Tank",
     "element": "Shadow",
-    "power": 108602799,
-    "level": 262,
-    "gearCount": 7,
+    "power": 2176,
+    "level": 1,
+    "gearCount": 0,
     "hasRelic": false,
     "stats": {
       "health": {
-        "base": 58450943,
+        "base": 3257,
         "bonus": 0
       },
       "attack": {
-        "base": 3711171,
-        "bonus": 1224837
+        "base": 207,
+        "bonus": 0
       },
       "defense": {
-        "base": 3340054,
-        "bonus": 926217
+        "base": 186,
+        "bonus": 0
       },
       "speed": {
-        "base": 221,
-        "bonus": 14
+        "base": 90,
+        "bonus": 0
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5728,15 +5728,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3871,
-        "bonus": 1026
+        "bonus": 0
       },
       "attack": {
         "base": 236,
-        "bonus": 76
+        "bonus": 0
       },
       "defense": {
         "base": 232,
-        "bonus": 61
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -5748,7 +5748,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5807,15 +5807,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3013,
-        "bonus": 798
+        "bonus": 0
       },
       "attack": {
         "base": 183,
-        "bonus": 59
+        "bonus": 0
       },
       "defense": {
         "base": 164,
-        "bonus": 43
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -5827,7 +5827,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5872,9 +5872,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -5887,15 +5887,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3819,
-        "bonus": 1012
+        "bonus": 0
       },
       "attack": {
         "base": 454,
-        "bonus": 147
+        "bonus": 0
       },
       "defense": {
         "base": 191,
-        "bonus": 51
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -5907,7 +5907,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -5960,15 +5960,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2838,
-        "bonus": 752
+        "bonus": 0
       },
       "attack": {
         "base": 406,
-        "bonus": 131
+        "bonus": 0
       },
       "defense": {
         "base": 142,
-        "bonus": 38
+        "bonus": 0
       },
       "speed": {
         "base": 108,
@@ -5980,7 +5980,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6037,15 +6037,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2200,
-        "bonus": 583
+        "bonus": 0
       },
       "attack": {
         "base": 339,
-        "bonus": 109
+        "bonus": 0
       },
       "defense": {
         "base": 110,
-        "bonus": 29
+        "bonus": 0
       },
       "speed": {
         "base": 106,
@@ -6057,7 +6057,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6115,15 +6115,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3025,
-        "bonus": 802
+        "bonus": 0
       },
       "attack": {
         "base": 393,
-        "bonus": 127
+        "bonus": 0
       },
       "defense": {
         "base": 138,
-        "bonus": 37
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -6135,7 +6135,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6346,15 +6346,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1978,
-        "bonus": 524
+        "bonus": 0
       },
       "attack": {
         "base": 403,
-        "bonus": 130
+        "bonus": 0
       },
       "defense": {
         "base": 85,
-        "bonus": 23
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -6366,7 +6366,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6497,15 +6497,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2110,
-        "bonus": 559
+        "bonus": 0
       },
       "attack": {
         "base": 394,
-        "bonus": 127
+        "bonus": 0
       },
       "defense": {
         "base": 98,
-        "bonus": 26
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -6517,7 +6517,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6572,15 +6572,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2002,
-        "bonus": 531
+        "bonus": 0
       },
       "attack": {
         "base": 425,
-        "bonus": 137
+        "bonus": 0
       },
       "defense": {
         "base": 86,
-        "bonus": 23
+        "bonus": 0
       },
       "speed": {
         "base": 120,
@@ -6592,7 +6592,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6647,15 +6647,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2002,
-        "bonus": 531
+        "bonus": 0
       },
       "attack": {
         "base": 409,
-        "bonus": 132
+        "bonus": 0
       },
       "defense": {
         "base": 86,
-        "bonus": 23
+        "bonus": 0
       },
       "speed": {
         "base": 120,
@@ -6667,7 +6667,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6722,15 +6722,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3416,
-        "bonus": 905
+        "bonus": 0
       },
       "attack": {
         "base": 343,
-        "bonus": 111
+        "bonus": 0
       },
       "defense": {
         "base": 149,
-        "bonus": 39
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -6742,7 +6742,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -6798,15 +6798,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3436,
-        "bonus": 911
+        "bonus": 0
       },
       "attack": {
         "base": 361,
-        "bonus": 117
+        "bonus": 0
       },
       "defense": {
         "base": 156,
-        "bonus": 41
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -6818,7 +6818,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7013,9 +7013,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -7028,15 +7028,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2760,
-        "bonus": 731
+        "bonus": 0
       },
       "attack": {
         "base": 585,
-        "bonus": 189
+        "bonus": 0
       },
       "defense": {
         "base": 118,
-        "bonus": 31
+        "bonus": 0
       },
       "speed": {
         "base": 126,
@@ -7048,7 +7048,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7088,9 +7088,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -7103,15 +7103,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3726,
-        "bonus": 987
+        "bonus": 0
       },
       "attack": {
         "base": 501,
-        "bonus": 162
+        "bonus": 0
       },
       "defense": {
         "base": 172,
-        "bonus": 46
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -7123,7 +7123,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7165,9 +7165,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -7180,15 +7180,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2070,
-        "bonus": 549
+        "bonus": 0
       },
       "attack": {
         "base": 444,
-        "bonus": 143
+        "bonus": 0
       },
       "defense": {
         "base": 97,
-        "bonus": 26
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -7200,7 +7200,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7333,15 +7333,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2957,
-        "bonus": 784
+        "bonus": 0
       },
       "attack": {
         "base": 176,
-        "bonus": 57
+        "bonus": 0
       },
       "defense": {
         "base": 174,
-        "bonus": 46
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -7353,7 +7353,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7412,15 +7412,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2341,
-        "bonus": 620
+        "bonus": 0
       },
       "attack": {
         "base": 479,
-        "bonus": 155
+        "bonus": 0
       },
       "defense": {
         "base": 100,
-        "bonus": 27
+        "bonus": 0
       },
       "speed": {
         "base": 130,
@@ -7432,7 +7432,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7488,15 +7488,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3265,
-        "bonus": 865
+        "bonus": 0
       },
       "attack": {
         "base": 359,
-        "bonus": 116
+        "bonus": 0
       },
       "defense": {
         "base": 154,
-        "bonus": 41
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -7508,7 +7508,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7645,15 +7645,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2233,
-        "bonus": 592
+        "bonus": 0
       },
       "attack": {
         "base": 448,
-        "bonus": 145
+        "bonus": 0
       },
       "defense": {
         "base": 96,
-        "bonus": 25
+        "bonus": 0
       },
       "speed": {
         "base": 120,
@@ -7665,7 +7665,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7707,9 +7707,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -7722,15 +7722,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3634,
-        "bonus": 963
+        "bonus": 0
       },
       "attack": {
         "base": 384,
-        "bonus": 124
+        "bonus": 0
       },
       "defense": {
         "base": 145,
-        "bonus": 38
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -7742,7 +7742,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7877,15 +7877,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2871,
-        "bonus": 761
+        "bonus": 0
       },
       "attack": {
         "base": 174,
-        "bonus": 56
+        "bonus": 0
       },
       "defense": {
         "base": 157,
-        "bonus": 42
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -7897,7 +7897,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -7942,9 +7942,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -7957,15 +7957,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1426,
-        "bonus": 378
+        "bonus": 0
       },
       "attack": {
         "base": 117,
-        "bonus": 38
+        "bonus": 0
       },
       "defense": {
         "base": 83,
-        "bonus": 22
+        "bonus": 0
       },
       "speed": {
         "base": 108,
@@ -7977,7 +7977,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8019,9 +8019,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 2,
+    "stars": 0,
     "starColors": {
-      "gold": 2,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8034,15 +8034,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2089,
-        "bonus": 554
+        "bonus": 0
       },
       "attack": {
         "base": 238,
-        "bonus": 77
+        "bonus": 0
       },
       "defense": {
         "base": 102,
-        "bonus": 27
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -8054,7 +8054,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8096,9 +8096,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8111,15 +8111,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2634,
-        "bonus": 698
+        "bonus": 0
       },
       "attack": {
         "base": 327,
-        "bonus": 106
+        "bonus": 0
       },
       "defense": {
         "base": 113,
-        "bonus": 30
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -8131,7 +8131,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8171,43 +8171,43 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Legendary",
     "currentRarity": "Divine",
-    "promoted": true,
-    "stars": 14,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Mage DPS",
     "element": "Frost",
-    "power": 191558534,
-    "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "power": 1792,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
-        "base": 54847384,
+        "base": 1543,
         "bonus": 0
       },
       "attack": {
-        "base": 12513329,
+        "base": 352,
         "bonus": 0
       },
       "defense": {
-        "base": 2369949,
-        "bonus": 661080
+        "base": 67,
+        "bonus": 0
       },
       "speed": {
-        "base": 236,
+        "base": 105,
         "bonus": 0
       },
       "critRate": {
         "base": 10,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8249,9 +8249,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 2,
+    "stars": 0,
     "starColors": {
-      "gold": 2,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8264,15 +8264,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2119,
-        "bonus": 562
+        "bonus": 0
       },
       "attack": {
         "base": 187,
-        "bonus": 60
+        "bonus": 0
       },
       "defense": {
         "base": 112,
-        "bonus": 30
+        "bonus": 0
       },
       "speed": {
         "base": 106,
@@ -8284,7 +8284,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8326,9 +8326,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8341,15 +8341,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1329,
-        "bonus": 352
+        "bonus": 0
       },
       "attack": {
         "base": 282,
-        "bonus": 91
+        "bonus": 0
       },
       "defense": {
         "base": 57,
-        "bonus": 15
+        "bonus": 0
       },
       "speed": {
         "base": 126,
@@ -8361,7 +8361,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8401,9 +8401,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 2,
+    "stars": 0,
     "starColors": {
-      "gold": 2,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8416,15 +8416,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1890,
-        "bonus": 501
+        "bonus": 0
       },
       "attack": {
         "base": 340,
-        "bonus": 110
+        "bonus": 0
       },
       "defense": {
         "base": 104,
-        "bonus": 28
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -8436,7 +8436,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8477,23 +8477,23 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Legendary",
     "currentRarity": "Divine",
-    "promoted": true,
-    "stars": 14,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
       "gold": 0,
-      "blue": 7,
+      "blue": 0,
       "pink": 0
     },
     "role": "Healer",
     "element": "Tide",
     "power": 195865361,
     "level": 262,
-    "gearCount": 7,
-    "hasRelic": true,
+    "gearCount": 0,
+    "hasRelic": false,
     "stats": {
       "health": {
         "base": 81275111,
-        "bonus": 24557792
+        "bonus": 0
       },
       "attack": {
         "base": 6783652,
@@ -8509,11 +8509,11 @@ window.WIKI_HEROES = [
       },
       "critRate": {
         "base": 5,
-        "bonus": 35
+        "bonus": 0
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8569,15 +8569,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1284,
-        "bonus": 340
+        "bonus": 0
       },
       "attack": {
         "base": 241,
-        "bonus": 78
+        "bonus": 0
       },
       "defense": {
         "base": 64,
-        "bonus": 17
+        "bonus": 0
       },
       "speed": {
         "base": 110,
@@ -8589,7 +8589,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 176,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8627,9 +8627,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8642,15 +8642,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2395,
-        "bonus": 635
+        "bonus": 0
       },
       "attack": {
         "base": 288,
-        "bonus": 93
+        "bonus": 0
       },
       "defense": {
         "base": 111,
-        "bonus": 29
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -8662,7 +8662,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8703,9 +8703,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 2,
+    "stars": 0,
     "starColors": {
-      "gold": 2,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8718,15 +8718,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2511,
-        "bonus": 665
+        "bonus": 0
       },
       "attack": {
         "base": 286,
-        "bonus": 92
+        "bonus": 0
       },
       "defense": {
         "base": 122,
-        "bonus": 32
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -8738,7 +8738,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8780,9 +8780,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 2,
+    "stars": 0,
     "starColors": {
-      "gold": 2,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8795,11 +8795,11 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2651,
-        "bonus": 703
+        "bonus": 0
       },
       "attack": {
         "base": 246,
-        "bonus": 79
+        "bonus": 0
       },
       "defense": {
         "base": 153,
@@ -8815,7 +8815,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8857,9 +8857,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -8872,15 +8872,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1814,
-        "bonus": 481
+        "bonus": 0
       },
       "attack": {
         "base": 369,
-        "bonus": 119
+        "bonus": 0
       },
       "defense": {
         "base": 91,
-        "bonus": 24
+        "bonus": 0
       },
       "speed": {
         "base": 116,
@@ -8892,7 +8892,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 160,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -8947,15 +8947,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1531,
-        "bonus": 406
+        "bonus": 0
       },
       "attack": {
         "base": 391,
-        "bonus": 126
+        "bonus": 0
       },
       "defense": {
         "base": 61,
-        "bonus": 16
+        "bonus": 0
       },
       "speed": {
         "base": 126,
@@ -8967,7 +8967,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9007,9 +9007,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9022,15 +9022,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2848,
-        "bonus": 755
+        "bonus": 0
       },
       "attack": {
         "base": 310,
-        "bonus": 100
+        "bonus": 0
       },
       "defense": {
         "base": 126,
-        "bonus": 33
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -9042,7 +9042,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9082,9 +9082,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 3,
+    "stars": 0,
     "starColors": {
-      "gold": 3,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9097,11 +9097,11 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3458,
-        "bonus": 916
+        "bonus": 0
       },
       "attack": {
         "base": 421,
-        "bonus": 136
+        "bonus": 0
       },
       "defense": {
         "base": 153,
@@ -9117,7 +9117,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9157,9 +9157,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9172,15 +9172,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2520,
-        "bonus": 668
+        "bonus": 0
       },
       "attack": {
         "base": 227,
-        "bonus": 73
+        "bonus": 0
       },
       "defense": {
         "base": 166,
-        "bonus": 44
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -9192,7 +9192,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9236,9 +9236,9 @@ window.WIKI_HEROES = [
     "baseRarity": "Legendary",
     "currentRarity": "Legendary",
     "promoted": false,
-    "stars": 1,
+    "stars": 0,
     "starColors": {
-      "gold": 1,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9251,15 +9251,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1359,
-        "bonus": 360
+        "bonus": 0
       },
       "attack": {
         "base": 298,
-        "bonus": 96
+        "bonus": 0
       },
       "defense": {
         "base": 54,
-        "bonus": 14
+        "bonus": 0
       },
       "speed": {
         "base": 126,
@@ -9271,7 +9271,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9326,15 +9326,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3038,
-        "bonus": 805
+        "bonus": 0
       },
       "attack": {
         "base": 182,
-        "bonus": 59
+        "bonus": 0
       },
       "defense": {
         "base": 210,
-        "bonus": 56
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -9346,7 +9346,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9388,10 +9388,10 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Epic",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 7,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 7,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9404,15 +9404,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2900,
-        "bonus": 769
+        "bonus": 0
       },
       "attack": {
         "base": 244,
-        "bonus": 79
+        "bonus": 0
       },
       "defense": {
         "base": 168,
-        "bonus": 45
+        "bonus": 0
       },
       "speed": {
         "base": 106,
@@ -9424,7 +9424,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9465,10 +9465,10 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Epic",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 7,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 7,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9481,15 +9481,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2760,
-        "bonus": 731
+        "bonus": 0
       },
       "attack": {
         "base": 290,
-        "bonus": 94
+        "bonus": 0
       },
       "defense": {
         "base": 125,
-        "bonus": 33
+        "bonus": 0
       },
       "speed": {
         "base": 100,
@@ -9501,7 +9501,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9540,10 +9540,10 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Epic",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 7,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 7,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9556,15 +9556,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2675,
-        "bonus": 709
+        "bonus": 0
       },
       "attack": {
         "base": 253,
-        "bonus": 82
+        "bonus": 0
       },
       "defense": {
         "base": 163,
-        "bonus": 43
+        "bonus": 0
       },
       "speed": {
         "base": 108,
@@ -9576,7 +9576,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9618,10 +9618,10 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Epic",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 7,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 7,
+      "gold": 0,
       "blue": 0,
       "pink": 0
     },
@@ -9634,15 +9634,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2490,
-        "bonus": 660
+        "bonus": 0
       },
       "attack": {
         "base": 301,
-        "bonus": 97
+        "bonus": 0
       },
       "defense": {
         "base": 124,
-        "bonus": 33
+        "bonus": 0
       },
       "speed": {
         "base": 105,
@@ -9654,7 +9654,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9695,11 +9695,11 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Rare",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 10,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 4,
-      "blue": 3,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Tank",
@@ -9711,15 +9711,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 4353,
-        "bonus": 1154
+        "bonus": 0
       },
       "attack": {
         "base": 277,
-        "bonus": 89
+        "bonus": 0
       },
       "defense": {
         "base": 237,
-        "bonus": 63
+        "bonus": 0
       },
       "speed": {
         "base": 90,
@@ -9731,7 +9731,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9775,11 +9775,11 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Rare",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 8,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 6,
-      "blue": 1,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Assassin",
@@ -9791,15 +9791,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 1889,
-        "bonus": 501
+        "bonus": 0
       },
       "attack": {
         "base": 401,
-        "bonus": 130
+        "bonus": 0
       },
       "defense": {
         "base": 81,
-        "bonus": 21
+        "bonus": 0
       },
       "speed": {
         "base": 120,
@@ -9811,7 +9811,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 175,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9851,11 +9851,11 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Rare",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 10,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 4,
-      "blue": 3,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Support",
@@ -9867,15 +9867,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 2918,
-        "bonus": 773
+        "bonus": 0
       },
       "attack": {
         "base": 331,
-        "bonus": 107
+        "bonus": 0
       },
       "defense": {
         "base": 178,
-        "bonus": 47
+        "bonus": 0
       },
       "speed": {
         "base": 117,
@@ -9887,7 +9887,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -9928,11 +9928,11 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Rare",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 8,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 6,
-      "blue": 1,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Healer",
@@ -9944,15 +9944,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3216,
-        "bonus": 852
+        "bonus": 0
       },
       "attack": {
         "base": 271,
-        "bonus": 88
+        "bonus": 0
       },
       "defense": {
         "base": 169,
-        "bonus": 45
+        "bonus": 0
       },
       "speed": {
         "base": 106,
@@ -9964,7 +9964,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
@@ -10004,11 +10004,11 @@ window.WIKI_HEROES = [
     "owned": false,
     "baseRarity": "Rare",
     "currentRarity": "Legendary",
-    "promoted": true,
-    "stars": 8,
+    "promoted": false,
+    "stars": 0,
     "starColors": {
-      "gold": 6,
-      "blue": 1,
+      "gold": 0,
+      "blue": 0,
       "pink": 0
     },
     "role": "Healer",
@@ -10020,15 +10020,15 @@ window.WIKI_HEROES = [
     "stats": {
       "health": {
         "base": 3257,
-        "bonus": 863
+        "bonus": 0
       },
       "attack": {
         "base": 261,
-        "bonus": 84
+        "bonus": 0
       },
       "defense": {
         "base": 180,
-        "bonus": 48
+        "bonus": 0
       },
       "speed": {
         "base": 106,
@@ -10040,7 +10040,7 @@ window.WIKI_HEROES = [
       },
       "critDamage": {
         "base": 150,
-        "bonus": 44.1
+        "bonus": 0
       }
     },
     "skills": [
