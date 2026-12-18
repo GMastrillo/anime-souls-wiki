@@ -1222,6 +1222,39 @@ window.WIKI_META_151.patchNotes = [
       }
     ],
     footer: "Trading is coming soon"
+  },
+  {
+    date: "11/12/2026 · 16:08",
+    title: "✨ New Rarities: SECRET & UNUSUAL",
+    sections: [
+      {
+        heading: "New Rarities: Secret & Unusual",
+        items: [
+          "Two new tiers sit above Divine.",
+          "Secret: 0.1% from Soul Relics, 0.01% from Summon Scrolls. Guaranteed by 1,500 relic pulls.",
+          "Unusual: the rarest tier in the game. 0.001% from Soul Relics, 0.0001% from Summon Scrolls. Guaranteed by 5,000 relic pulls.",
+          "Both have their own animated colours on cards and in the Collection, and pity bars on the Relic Altar.",
+          "When anyone pulls a Secret or Unusual hero, every server hears about it."
+        ]
+      },
+      {
+        heading: "Shop and VIP",
+        items: [
+          "Divine Hero Chest now always gives a Divine you don't own yet. Copies only come once you own them all.",
+          "VIP Summon Luck: VIP 1–15 get +1% to +30% better Legendary-or-higher chances on scroll and relic pulls. The odds windows show your boosted numbers.",
+          "Christmas Hoard: 3 animated frames, 3 banners, chat tags, 1,000 fragments and more.",
+          "Neon City Bundle: Neon Circuit frame + 2 banners.",
+          "VIP chat tags for VIP 1–15, with a rainbow tag and golden name at VIP 15. Several frames got new animated effects."
+        ]
+      },
+      {
+        heading: "Abyss",
+        items: [
+          "Daily Fragment rewards are 2.5x bigger.",
+          "The Daily depth drop replaces the Weekly Descent: your first win of the day pays Fragments by depth."
+        ]
+      }
+    ]
   }
 ];
 
