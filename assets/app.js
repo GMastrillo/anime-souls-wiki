@@ -127,7 +127,11 @@
   }
 
   function getHeroes() {
-    return Logic.mergeHeroOverrides(BASE_HEROES, state.overrides, HERO_I18N, ui.lang);
+    var merged = Logic.mergeHeroOverrides(BASE_HEROES, state.overrides, HERO_I18N, ui.lang);
+    return merged.map(function (h) {
+      h.communityTier = getEffectiveTier(h);
+      return h;
+    });
   }
 
   function getById(list) {
@@ -176,6 +180,15 @@
     var navMathLbl = document.getElementById('nav-lbl-math');
     if (navMathLbl) navMathLbl.textContent = tr('navMath');
     document.getElementById('nav-lbl-guide').textContent = tr('navGuide');
+    var navHomeLbl = document.getElementById('nav-lbl-home');
+    if (navHomeLbl) navHomeLbl.textContent = tr('navHome');
+    var navPatchesLbl = document.getElementById('nav-lbl-patches');
+    if (navPatchesLbl) navPatchesLbl.textContent = tr('navPatches');
+    var mobLblKeys = { home: 'mobHome', codex: 'mobCodex', builder: 'mobBuilder', tiers: 'mobTiers', math: 'mobMath', guide: 'mobGuide' };
+    document.querySelectorAll('#mobile-bottom-nav .mob-nav-btn').forEach(function (b) {
+      var sp = b.querySelector('span');
+      if (sp && mobLblKeys[b.dataset.view]) sp.textContent = tr(mobLblKeys[b.dataset.view]);
+    });
     document.getElementById('sidebar-collection-lbl').textContent = tr('collectionLabel');
     document.getElementById('btn-open-backup').textContent = tr('backupBtn');
 
@@ -570,17 +583,7 @@
     var formObj = (META.formations && META.formations[ui.formation]) || META.formations['1-2-2'];
     var formSlots = formObj.slots;
 
-    var presets = META.runeBuildPresets || [];
-    var runeOptions = presets.length ? presets.map(function (pr) {
-      return [pr.id, (pr.label && (pr.label[ui.lang] || pr.label.en)) || pr.id];
-    }) : [
-      ['fury', '7 Fury (+140% ATK)'],
-      ['mixed_fp', '4 Fury + 3 Precision (+80% ATK, +30 Crit)'],
-      ['ward', '7 Ward (+140% DEF)'],
-      ['vigor', '7 Vigor (+140% HP)'],
-      ['precision', '7 Precision (+70 Crit Rate)'],
-      ['swift', '7 Swift (+70 Speed)']
-    ];
+    var runeOptions = getRuneOptions();
 
     var boardCls = ui.formation === '1-1-1-1-1' ? 'slots-board is-line' : 'slots-board';
     var slotsHtml = formSlots.map(function (sl, idx) {
@@ -701,6 +704,15 @@
           '<button type="button" class="seg-btn' + (ui.formation === '1-1-1-1-1' ? ' is-active' : '') + '" data-set-formation="1-1-1-1-1">1-1-1-1-1</button>' +
         '</div>' +
       '</div>' +
+      '<div class="spec-panel export-panel">' +
+        '<span class="custom-export-label">' + esc(tr('teamExportLabel')) + '</span>' +
+        '<div class="action-row">' +
+          '<button type="button" class="btn-primary" id="btn-team-png">' + esc(tr('customDownloadPng')) + '</button>' +
+          '<button type="button" class="btn-primary custom-btn-alt" id="btn-team-jpg">' + esc(tr('customDownloadJpg')) + '</button>' +
+          (canShareImages() ? '<button type="button" class="btn-ghost" id="btn-team-share">' + esc(tr('customShare')) + '</button>' : '') +
+        '</div>' +
+        '<span id="team-export-status" class="custom-status export-status" role="status"></span>' +
+      '</div>' +
       '<div class="' + boardCls + '">' + slotsHtml + '</div>' +
       '<div class="workbench-lower">' +
         '<div class="spec-panel">' +
@@ -730,6 +742,718 @@
     return map[h.name] || h.communityTier || 'B';
   }
 
+  /* === CUSTOM TIER LIST IMAGE EXPORT (PNG / JPG / SHARE) === */
+  function canShareImages() {
+    try {
+      if (!navigator.share || typeof File === 'undefined') return false;
+      var probe = new File(['x'], 'probe.png', { type: 'image/png' });
+      return !!(navigator.canShare && navigator.canShare({ files: [probe] }));
+    } catch (e) { return false; }
+  }
+
+  function setExportStatus(elId, msg, isError) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('is-error', !!isError);
+  }
+
+  function setCustomStatus(msg, isError) {
+    setExportStatus('custom-maker-status', msg, isError);
+  }
+
+  function downloadBlob(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function loadImageEl(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  function canvasRoundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function canvasWrapText(ctx, text, maxW) {
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [];
+    var line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function canvasFitText(ctx, text, maxW) {
+    var s = String(text || '');
+    if (ctx.measureText(s).width <= maxW) return s;
+    var ell = '…';
+    while (s.length > 1 && ctx.measureText(s + ell).width > maxW) s = s.slice(0, -1);
+    return s + ell;
+  }
+
+  function drawCanvasCover(ctx, img, x, y, w, h) {
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var side = Math.min(iw, ih);
+    ctx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, x, y, w, h);
+  }
+
+  function buildCustomTierCanvas() {
+    return new Promise(function (resolve, reject) {
+      var heroes = getHeroes();
+      var descMap = tr('tierDesc') || {};
+      var tiers = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F'];
+      var tierColors = { SSS: '#ff7070', SS: '#ffa45b', S: '#f2d15b', A: '#6ee08e', B: '#68b8ff', C: '#73dce8', F: '#d290ff' };
+      var groups = {};
+      tiers.forEach(function (t) { groups[t] = []; });
+      var placedCount = 0;
+      heroes.forEach(function (h) {
+        var t = ui.customTiers[h.id];
+        if (t && groups[t]) { groups[t].push(h); placedCount++; }
+      });
+      var unassigned = heroes.length - placedCount;
+
+      var urls = {};
+      tiers.forEach(function (t) { groups[t].forEach(function (h) { urls[h.portrait] = true; }); });
+      var urlList = Object.keys(urls);
+
+      Promise.all(urlList.map(loadImageEl)).then(function (imgs) {
+        var imgMap = {};
+        urlList.forEach(function (u, i) { imgMap[u] = imgs[i]; });
+
+        var FONT = '"Segoe UI", system-ui, -apple-system, sans-serif';
+        var MONO = '"Cascadia Mono", Consolas, monospace';
+        var W = 1200, PAD = 36, SCALE = 2;
+        var HEAD_W = 176, CHIP_W = 168, CHIP_H = 48, GAP = 10, ROW_GAP = 12;
+        var CHIP_PAD_X = 14;
+        var contentW = W - PAD * 2;
+        var chipsAvailW = contentW - HEAD_W - CHIP_PAD_X * 2;
+        var cols = Math.max(1, Math.floor((chipsAvailW + GAP) / (CHIP_W + GAP)));
+        var HEADER_H = 128;
+
+        var measure = document.createElement('canvas').getContext('2d');
+        var rowLayouts = tiers.map(function (t) {
+          var list = groups[t];
+          var chipRows = Math.max(1, Math.ceil(list.length / cols));
+          var chipsH = chipRows * CHIP_H + (chipRows - 1) * GAP;
+          measure.font = '600 12px ' + FONT;
+          var descLines = canvasWrapText(measure, descMap[t] || '', HEAD_W - 28);
+          var headH = 40 + (descLines.length ? 8 + descLines.length * 15 : 0) + 30;
+          var rowH = Math.max(108, chipsH + 32, headH);
+          return { tier: t, list: list, descLines: descLines, rowH: rowH };
+        });
+
+        var footerH = 54;
+        var bodyH = rowLayouts.reduce(function (acc, r) { return acc + r.rowH + ROW_GAP; }, 0) - ROW_GAP;
+        var H = HEADER_H + bodyH + 18 + footerH;
+
+        var canvas = document.createElement('canvas');
+        canvas.width = W * SCALE;
+        canvas.height = H * SCALE;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('no-ctx')); return; }
+        ctx.scale(SCALE, SCALE);
+
+        // Background
+        ctx.fillStyle = '#0d1017';
+        ctx.fillRect(0, 0, W, H);
+        var bgGlow = ctx.createRadialGradient(W * 0.82, 0, 20, W * 0.82, 0, 520);
+        bgGlow.addColorStop(0, 'rgba(240, 184, 73, 0.14)');
+        bgGlow.addColorStop(1, 'rgba(240, 184, 73, 0)');
+        ctx.fillStyle = bgGlow;
+        ctx.fillRect(0, 0, W, HEADER_H + 40);
+        var topBar = ctx.createLinearGradient(0, 0, W, 0);
+        topBar.addColorStop(0, '#f0b849');
+        topBar.addColorStop(0.55, '#fbbf24');
+        topBar.addColorStop(1, 'rgba(240, 184, 73, 0)');
+        ctx.fillStyle = topBar;
+        ctx.fillRect(0, 0, W, 4);
+
+        // Header text
+        var locale = ui.lang === 'pt' ? 'pt-BR' : (ui.lang === 'es' ? 'es' : 'en-US');
+        var dateStr = new Date().toLocaleDateString(locale);
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f0b849';
+        ctx.font = '800 36px ' + FONT;
+        ctx.fillText(tr('customImageTitle'), PAD, 62);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 15px ' + FONT;
+        ctx.fillText(tr('customImageSub', { n: placedCount, total: heroes.length, date: dateStr }), PAD, 92);
+
+        // Tier rows
+        var y = HEADER_H;
+        rowLayouts.forEach(function (row) {
+          var t = row.tier;
+          var color = tierColors[t] || '#f0b849';
+          var rowH = row.rowH;
+
+          canvasRoundRect(ctx, PAD, y, contentW, rowH, 14);
+          ctx.fillStyle = '#161b27';
+          ctx.fill();
+          ctx.save();
+          canvasRoundRect(ctx, PAD, y, contentW, rowH, 14);
+          ctx.clip();
+
+          // Tier label block
+          ctx.fillStyle = '#1d2434';
+          ctx.fillRect(PAD, y, HEAD_W, rowH);
+          ctx.fillStyle = color;
+          ctx.globalAlpha = 0.16;
+          ctx.fillRect(PAD, y, HEAD_W, rowH);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = color;
+          ctx.fillRect(PAD + HEAD_W - 3, y, 3, rowH);
+
+          var textBlockH = 38 + (row.descLines.length ? 8 + row.descLines.length * 15 : 0);
+          var ty = y + Math.max(10, (rowH - textBlockH) / 2);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = color;
+          ctx.font = '900 34px ' + FONT;
+          ctx.fillText(t, PAD + (HEAD_W - 3) / 2, ty + 32);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '500 12px ' + FONT;
+          row.descLines.forEach(function (ln, li) {
+            ctx.fillText(ln, PAD + (HEAD_W - 3) / 2, ty + 32 + 22 + li * 15);
+          });
+          ctx.restore();
+
+          // Count pill (top-right of row)
+          ctx.textAlign = 'right';
+          ctx.font = '600 12px ' + MONO;
+          ctx.fillStyle = '#64748b';
+          ctx.fillText(String(row.list.length), PAD + contentW - 16, y + 22);
+
+          // Chips
+          ctx.textAlign = 'left';
+          var chipsX = PAD + HEAD_W + CHIP_PAD_X;
+          if (!row.list.length) {
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 13px ' + FONT;
+            ctx.fillText(tr('customEmptyHint'), chipsX + 4, y + rowH / 2 + 5);
+          } else {
+            var chipsTop = y + Math.max(16, (rowH - (Math.ceil(row.list.length / cols) * CHIP_H + (Math.ceil(row.list.length / cols) - 1) * GAP)) / 2);
+            row.list.forEach(function (h, idx) {
+              var col = idx % cols;
+              var line = Math.floor(idx / cols);
+              var cx = chipsX + col * (CHIP_W + GAP);
+              var cy = chipsTop + line * (CHIP_H + GAP);
+
+              canvasRoundRect(ctx, cx, cy, CHIP_W, CHIP_H, 10);
+              ctx.fillStyle = '#0f131c';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(240, 184, 73, 0.20)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              // Portrait
+              ctx.save();
+              canvasRoundRect(ctx, cx + 7, cy + 7, 34, 34, 7);
+              ctx.clip();
+              ctx.fillStyle = '#1d2434';
+              ctx.fillRect(cx + 7, cy + 7, 34, 34);
+              var img = imgMap[h.portrait];
+              if (img) drawCanvasCover(ctx, img, cx + 7, cy + 7, 34, 34);
+              ctx.restore();
+
+              // Name
+              ctx.fillStyle = '#f1f5f9';
+              ctx.font = '600 13px ' + FONT;
+              ctx.fillText(canvasFitText(ctx, h.name, CHIP_W - 7 - 34 - 9 - 10), cx + 50, cy + 29);
+            });
+          }
+
+          // Row border
+          canvasRoundRect(ctx, PAD + 0.5, y + 0.5, contentW - 1, rowH - 1, 14);
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.10)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          y += rowH + ROW_GAP;
+        });
+
+        // Footer
+        y += 6;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 12px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.fillText(unassigned > 0 ? tr('customImageUnassigned', { n: unassigned }) : tr('customImageAllPlaced'), PAD, y + 16);
+        ctx.textAlign = 'right';
+        ctx.fillText(tr('customImageFooter'), W - PAD, y + 16);
+
+        resolve(canvas);
+      }).catch(reject);
+    });
+  }
+
+  /* === SHARED IMAGE EXPORT (PNG / JPG / SHARE) === */
+  function getRuneOptions() {
+    var presets = META.runeBuildPresets || [];
+    return presets.length ? presets.map(function (pr) {
+      return [pr.id, (pr.label && (pr.label[ui.lang] || pr.label.en)) || pr.id];
+    }) : [
+      ['fury', '7 Fury (+140% ATK)'],
+      ['mixed_fp', '4 Fury + 3 Precision (+80% ATK, +30 Crit)'],
+      ['ward', '7 Ward (+140% DEF)'],
+      ['vigor', '7 Vigor (+140% HP)'],
+      ['precision', '7 Precision (+70 Crit Rate)'],
+      ['swift', '7 Swift (+70 Speed)']
+    ];
+  }
+
+  function buildTeamCanvas() {
+    return new Promise(function (resolve, reject) {
+      var heroes = getHeroes();
+      var byId = getById(heroes);
+      var formation = ui.formation === '1-1-1-1-1' ? '1-1-1-1-1' : '1-2-2';
+      var formObj = (META.formations && META.formations[formation]) || (META.formations && META.formations['1-2-2']);
+      var formSlots = (formObj && formObj.slots) || [];
+      var runeOptions = getRuneOptions();
+      var runeLabelMap = {};
+      runeOptions.forEach(function (ro) { runeLabelMap[ro[0]] = ro[1]; });
+      var diag = Logic.analyzeTeam(state.activeSlots, byId, META);
+
+      var portraitUrls = {};
+      for (var i = 0; i < formSlots.length; i++) {
+        var hid = state.activeSlots[i];
+        if (hid && byId[hid]) portraitUrls[byId[hid].portrait] = true;
+      }
+      var urlList = Object.keys(portraitUrls);
+
+      Promise.all(urlList.map(loadImageEl)).then(function (imgs) {
+        var imgMap = {};
+        urlList.forEach(function (u, idx) { imgMap[u] = imgs[idx]; });
+
+        var FONT = '"Segoe UI", system-ui, -apple-system, sans-serif';
+        var W = 1200, PAD = 36, SCALE = 2, HEADER_H = 128, TMP_H = 1500;
+        var contentW = W - PAD * 2;
+        var canvas = document.createElement('canvas');
+        canvas.width = W * SCALE;
+        canvas.height = TMP_H * SCALE;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('no-ctx')); return; }
+        ctx.scale(SCALE, SCALE);
+
+        // Background + accents (same style as tier list image)
+        ctx.fillStyle = '#0d1017';
+        ctx.fillRect(0, 0, W, TMP_H);
+        var bgGlow = ctx.createRadialGradient(W * 0.82, 0, 20, W * 0.82, 0, 520);
+        bgGlow.addColorStop(0, 'rgba(240, 184, 73, 0.14)');
+        bgGlow.addColorStop(1, 'rgba(240, 184, 73, 0)');
+        ctx.fillStyle = bgGlow;
+        ctx.fillRect(0, 0, W, HEADER_H + 40);
+        var topBar = ctx.createLinearGradient(0, 0, W, 0);
+        topBar.addColorStop(0, '#f0b849');
+        topBar.addColorStop(0.55, '#fbbf24');
+        topBar.addColorStop(1, 'rgba(240, 184, 73, 0)');
+        ctx.fillStyle = topBar;
+        ctx.fillRect(0, 0, W, 4);
+
+        // Header
+        var locale = ui.lang === 'pt' ? 'pt-BR' : (ui.lang === 'es' ? 'es' : 'en-US');
+        var dateStr = new Date().toLocaleDateString(locale);
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f0b849';
+        ctx.font = '800 36px ' + FONT;
+        ctx.fillText(tr('teamImageTitle'), PAD, 62);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 15px ' + FONT;
+        ctx.fillText(tr('teamImageSub', { formation: formation, n: diag.filledCount, date: dateStr }), PAD, 92);
+
+        // Formation cards
+        var isLine = formation === '1-1-1-1-1';
+        var boxes = [];
+        var formationH;
+        var cGap = 16, cH = 112;
+        if (isLine) {
+          var lGap = 12;
+          var lW = (contentW - lGap * 4) / 5;
+          var lH = 166;
+          for (var li = 0; li < 5; li++) boxes.push({ x: PAD + li * (lW + lGap), y: HEADER_H, w: lW, h: lH });
+          formationH = lH;
+        } else {
+          var cW = 360;
+          var rowTwoStart = PAD + (contentW - (cW * 2 + cGap)) / 2;
+          boxes.push({ x: PAD + (contentW - cW) / 2, y: HEADER_H, w: cW, h: cH });
+          boxes.push({ x: rowTwoStart, y: HEADER_H + (cH + cGap), w: cW, h: cH });
+          boxes.push({ x: rowTwoStart + cW + cGap, y: HEADER_H + (cH + cGap), w: cW, h: cH });
+          boxes.push({ x: rowTwoStart, y: HEADER_H + 2 * (cH + cGap), w: cW, h: cH });
+          boxes.push({ x: rowTwoStart + cW + cGap, y: HEADER_H + 2 * (cH + cGap), w: cW, h: cH });
+          formationH = 3 * cH + 2 * cGap;
+        }
+
+        boxes.forEach(function (box, idx) {
+          var sl = formSlots[idx] || { pos: { en: '' } };
+          var posLbl = (sl.pos && (sl.pos[ui.lang] || sl.pos.en)) || '';
+          var hid = state.activeSlots[idx];
+          var h = hid ? byId[hid] : null;
+          var x = box.x, y = box.y, w = box.w, hh = box.h;
+
+          if (!h) {
+            canvasRoundRect(ctx, x + 0.5, y + 0.5, w - 1, hh - 1, 14);
+            ctx.fillStyle = '#0f131c';
+            ctx.fill();
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.restore();
+            ctx.textAlign = 'center';
+            if (isLine) {
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = '700 10px ' + FONT;
+              ctx.fillText(canvasFitText(ctx, String(posLbl).toUpperCase(), w - 16), x + w / 2, y + 30);
+              ctx.fillStyle = '#64748b';
+              ctx.font = '600 13px ' + FONT;
+              ctx.fillText(canvasFitText(ctx, tr('teamSlotEmpty'), w - 16), x + w / 2, y + 100);
+            } else {
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = '700 10px ' + FONT;
+              ctx.fillText(canvasFitText(ctx, String(posLbl).toUpperCase(), w - 28), x + w / 2, y + hh / 2 - 10);
+              ctx.fillStyle = '#64748b';
+              ctx.font = '600 13px ' + FONT;
+              ctx.fillText(tr('teamSlotEmpty'), x + w / 2, y + hh / 2 + 12);
+            }
+            ctx.textAlign = 'left';
+            return;
+          }
+
+          // Filled card
+          canvasRoundRect(ctx, x, y, w, hh, 14);
+          ctx.fillStyle = '#161b27';
+          ctx.fill();
+          ctx.save();
+          canvasRoundRect(ctx, x, y, w, hh, 14);
+          ctx.clip();
+          ctx.fillStyle = '#f0b849';
+          ctx.fillRect(x, y, w, 3);
+          ctx.restore();
+          canvasRoundRect(ctx, x + 0.5, y + 0.5, w - 1, hh - 1, 14);
+          ctx.strokeStyle = 'rgba(240, 184, 73, 0.28)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          var img = imgMap[h.portrait];
+          var runeTxt = runeLabelMap[state.activeRunes[idx] || 'fury'] || '';
+
+          if (isLine) {
+            var pSize = 68;
+            var px = x + (w - pSize) / 2;
+            var py = y + 24;
+            ctx.save();
+            canvasRoundRect(ctx, px, py, pSize, pSize, 12);
+            ctx.clip();
+            ctx.fillStyle = '#0f131c';
+            ctx.fillRect(px, py, pSize, pSize);
+            if (img) drawCanvasCover(ctx, img, px, py, pSize, pSize);
+            ctx.restore();
+            canvasRoundRect(ctx, px + 0.5, py + 0.5, pSize - 1, pSize - 1, 12);
+            ctx.strokeStyle = 'rgba(240, 184, 73, 0.30)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 9.5px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, String(posLbl).toUpperCase(), w - 20), x + w / 2, y + 16);
+            ctx.fillStyle = '#f1f5f9';
+            ctx.font = '700 14px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, h.name, w - 20), x + w / 2, y + 116);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 11px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, h.role + ' · ' + h.element, w - 20), x + w / 2, y + 133);
+            ctx.fillStyle = '#f0b849';
+            ctx.font = '600 10.5px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, runeTxt, w - 20), x + w / 2, y + 151);
+            ctx.textAlign = 'left';
+          } else {
+            var size = 68;
+            var ix = x + 16;
+            var iy = y + (hh - size) / 2;
+            ctx.save();
+            canvasRoundRect(ctx, ix, iy, size, size, 12);
+            ctx.clip();
+            ctx.fillStyle = '#0f131c';
+            ctx.fillRect(ix, iy, size, size);
+            if (img) drawCanvasCover(ctx, img, ix, iy, size, size);
+            ctx.restore();
+            canvasRoundRect(ctx, ix + 0.5, iy + 0.5, size - 1, size - 1, 12);
+            ctx.strokeStyle = 'rgba(240, 184, 73, 0.30)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            var tx = ix + size + 16;
+            var maxTxtW = x + w - tx - 14;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 10px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, String(posLbl).toUpperCase(), maxTxtW), tx, y + 27);
+            ctx.fillStyle = '#f1f5f9';
+            ctx.font = '700 17px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, h.name, maxTxtW), tx, y + 49);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 12px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, h.role + ' · ' + h.element, maxTxtW), tx, y + 69);
+            ctx.fillStyle = '#f0b849';
+            ctx.font = '600 11.5px ' + FONT;
+            ctx.fillText(canvasFitText(ctx, runeTxt, maxTxtW), tx, y + 89);
+          }
+        });
+
+        // Summary panel: coverage, elements, bonds and warnings
+        var panelPad = 20;
+        var innerX = PAD + panelPad;
+        var innerW = contentW - panelPad * 2;
+        var checkItems = [
+          [tr('tags.damage_reduction') + ' / Tank', !!(diag.mechanics.damage_reduction || diag.mechanics.taunt || diag.roles.Tank)],
+          [tr('tags.shield'), !!diag.mechanics.shield],
+          [tr('tags.heal'), !!(diag.roles.Healer || diag.mechanics.heal)],
+          ['DPS', !!(diag.roles['Melee DPS'] || diag.roles['Ranged DPS'] || diag.roles['Mage DPS'] || diag.roles.Assassin)],
+          [tr('tags.stat_buff') + ' / ' + tr('tags.energy'), !!(diag.mechanics.stat_buff || diag.mechanics.energy || diag.roles.Support)]
+        ].map(function (c) {
+          return {
+            text: (c[1] ? '✓ ' : '· ') + c[0],
+            bg: c[1] ? 'rgba(52, 211, 153, 0.14)' : '#0f131c',
+            fg: c[1] ? '#34d399' : '#94a3b8',
+            border: c[1] ? 'rgba(52, 211, 153, 0.35)' : 'rgba(226, 232, 240, 0.10)'
+          };
+        });
+        var elColors = { Blossom: '#f28bb5', Tide: '#4eb8f0', Ember: '#f47a42', Frost: '#8ce0ff', Shadow: '#ad7ef5', Light: '#f6dc78' };
+        var elItems = Object.keys(diag.elements).map(function (el) {
+          return { text: el + ' x' + diag.elements[el], bg: '#0f131c', fg: elColors[el] || '#f0b849', border: 'rgba(226, 232, 240, 0.14)' };
+        });
+        var bondItems = [];
+        if (diag.tankAuraActive) {
+          bondItems.push({ text: '✓ ' + tr('diagTankAuraOn'), bg: 'rgba(52, 211, 153, 0.14)', fg: '#34d399', border: 'rgba(52, 211, 153, 0.35)' });
+        }
+        diag.activeElementBonds.forEach(function (eb) {
+          bondItems.push({ text: eb.element + ' ' + eb.count + 'x: ' + eb.stat + ' ' + eb.bonus, bg: 'rgba(52, 211, 153, 0.14)', fg: '#34d399', border: 'rgba(52, 211, 153, 0.35)' });
+        });
+        diag.activeComboBonds.forEach(function (cb) {
+          bondItems.push({ text: cb.name + ': ' + cb.bonus, bg: 'rgba(52, 211, 153, 0.14)', fg: '#34d399', border: 'rgba(52, 211, 153, 0.35)' });
+        });
+        var warnLines = [];
+        (diag.warningKeys || []).forEach(function (wk) { warnLines.push(tr(wk)); });
+        (diag.advisoryKeys || []).forEach(function (ak) { warnLines.push(tr(ak, { names: diag.dotHeroes.join(', ') })); });
+
+        function drawPillRow(sctx, items, cx, cy, maxW, pillH, gap) {
+          var x = cx;
+          items.forEach(function (it) {
+            sctx.font = '600 12px ' + FONT;
+            var tw = sctx.measureText(it.text).width;
+            var pw = Math.min(maxW, Math.ceil(tw + 24));
+            if (x > cx && x + pw > cx + maxW) { x = cx; cy += pillH + gap; }
+            canvasRoundRect(sctx, x, cy, pw, pillH, pillH / 2);
+            sctx.fillStyle = it.bg;
+            sctx.fill();
+            if (it.border) {
+              sctx.strokeStyle = it.border;
+              sctx.lineWidth = 1;
+              sctx.stroke();
+            }
+            sctx.fillStyle = it.fg;
+            sctx.font = '600 12px ' + FONT;
+            sctx.textAlign = 'left';
+            sctx.textBaseline = 'middle';
+            sctx.fillText(canvasFitText(sctx, it.text, pw - 20), x + 12, cy + pillH / 2 + 0.5);
+            x += pw + gap;
+          });
+          sctx.textBaseline = 'alphabetic';
+          return cy + pillH;
+        }
+
+        function drawSummary(sctx, startY, panelEndY) {
+          if (panelEndY != null) {
+            canvasRoundRect(sctx, PAD, startY, contentW, panelEndY - startY, 14);
+            sctx.fillStyle = '#161b27';
+            sctx.fill();
+            canvasRoundRect(sctx, PAD + 0.5, startY + 0.5, contentW - 1, panelEndY - startY - 1, 14);
+            sctx.strokeStyle = 'rgba(226, 232, 240, 0.10)';
+            sctx.lineWidth = 1;
+            sctx.stroke();
+          }
+          var cx = innerX;
+          var cy;
+          sctx.textAlign = 'left';
+          sctx.fillStyle = '#f0b849';
+          sctx.font = '700 18px ' + FONT;
+          sctx.fillText(tr('diagTitle', { n: diag.filledCount }), cx, startY + 38);
+          cy = startY + 54;
+          cy = drawPillRow(sctx, checkItems, cx, cy, innerW, 28, 8) + 12;
+          if (elItems.length) cy = drawPillRow(sctx, elItems, cx, cy, innerW, 26, 8) + 16;
+          else cy += 4;
+
+          sctx.fillStyle = '#f1f5f9';
+          sctx.font = '700 13px ' + FONT;
+          sctx.textAlign = 'left';
+          sctx.fillText(tr('diagBondsTitle'), cx, cy + 2);
+          cy += 14;
+          if (bondItems.length) {
+            cy = drawPillRow(sctx, bondItems, cx, cy, innerW, 28, 8);
+          } else {
+            sctx.fillStyle = '#94a3b8';
+            sctx.font = '500 12px ' + FONT;
+            sctx.fillText(tr('diagNoBonds'), cx, cy + 14);
+            cy += 18;
+          }
+
+          if (warnLines.length) {
+            cy += 12;
+            sctx.font = '500 12px ' + FONT;
+            warnLines.forEach(function (w) {
+              var lines = canvasWrapText(sctx, w, innerW - 16);
+              sctx.fillStyle = '#f87171';
+              lines.forEach(function (ln, li) {
+                if (li === 0) sctx.fillText('•', cx, cy + 13);
+                sctx.fillText(ln, cx + 14, cy + 13);
+                cy += 18;
+              });
+              cy += 3;
+            });
+          } else if (diag.filledCount === 5) {
+            cy += 12;
+            sctx.fillStyle = '#34d399';
+            sctx.font = '600 12px ' + FONT;
+            var okLines = canvasWrapText(sctx, tr('diagComplete'), innerW);
+            okLines.forEach(function (ln) {
+              sctx.fillText(ln, cx, cy + 13);
+              cy += 18;
+            });
+          }
+          return cy + 18;
+        }
+
+        var summaryStart = HEADER_H + formationH + 20;
+        var measureCtx = document.createElement('canvas').getContext('2d');
+        var summaryEnd = drawSummary(measureCtx, summaryStart, null);
+        drawSummary(ctx, summaryStart, summaryEnd);
+
+        // Footer
+        var footY = summaryEnd + 18 + 16;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 12px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.fillText(tr('teamImageFooterLeft', { formation: formation }), PAD, footY);
+        ctx.textAlign = 'right';
+        ctx.fillText(tr('customImageFooter'), W - PAD, footY);
+
+        // Crop to exact height
+        var finalH = Math.ceil(footY + 22);
+        var out = document.createElement('canvas');
+        out.width = W * SCALE;
+        out.height = finalH * SCALE;
+        var octx = out.getContext('2d');
+        octx.drawImage(canvas, 0, 0, W * SCALE, finalH * SCALE, 0, 0, W * SCALE, finalH * SCALE);
+        resolve(out);
+      }).catch(reject);
+    });
+  }
+
+  var exportBusy = {};
+  function exportCanvasImage(conf) {
+    if (exportBusy[conf.key]) return;
+    exportBusy[conf.key] = true;
+    var btns = conf.buttons.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    btns.forEach(function (b) { b.disabled = true; });
+    setExportStatus(conf.statusId, tr('customExporting'), false);
+
+    var unlock = function () {
+      exportBusy[conf.key] = false;
+      btns.forEach(function (b) { b.disabled = false; });
+    };
+
+    conf.build().then(function (canvas) {
+      var isJpeg = conf.format === 'jpeg';
+      var mime = isJpeg ? 'image/jpeg' : 'image/png';
+      var ext = isJpeg ? 'jpg' : 'png';
+      var fileName = conf.fileBase + '.' + ext;
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          unlock();
+          setExportStatus(conf.statusId, tr('customExportError'), true);
+          return;
+        }
+        if (conf.mode === 'share') {
+          var pngBlobPromise = isJpeg ? new Promise(function (res) { canvas.toBlob(function (b) { res(b || blob); }, 'image/png'); }) : Promise.resolve(blob);
+          pngBlobPromise.then(function (pngBlob) {
+            var file = new File([pngBlob], conf.fileBase + '.png', { type: 'image/png' });
+            return navigator.share({ files: [file], title: conf.shareTitle, text: conf.shareText });
+          }).then(function () {
+            unlock();
+            setExportStatus(conf.statusId, tr(conf.sharedKey || 'customShared'), false);
+          }).catch(function (err) {
+            unlock();
+            if (err && err.name === 'AbortError') { setExportStatus(conf.statusId, '', false); return; }
+            downloadBlob(blob, fileName);
+            setExportStatus(conf.statusId, tr('customShareFallback'), false);
+          });
+          return;
+        }
+        unlock();
+        downloadBlob(blob, fileName);
+        setExportStatus(conf.statusId, tr(isJpeg ? 'customJpgSaved' : 'customPngSaved'), false);
+      }, mime, 0.92);
+    }).catch(function () {
+      unlock();
+      setExportStatus(conf.statusId, tr('customExportError'), true);
+    });
+  }
+
+  function exportCustomTierImage(format, mode) {
+    exportCanvasImage({
+      key: 'tier',
+      format: format,
+      mode: mode,
+      build: buildCustomTierCanvas,
+      fileBase: 'anime-souls-tier-list',
+      statusId: 'custom-maker-status',
+      buttons: ['btn-custom-png', 'btn-custom-jpg', 'btn-custom-share'],
+      shareTitle: tr('customTitle'),
+      shareText: tr('customShareText')
+    });
+  }
+
+  function exportTeamImage(format, mode) {
+    exportCanvasImage({
+      key: 'team',
+      format: format,
+      mode: mode,
+      build: buildTeamCanvas,
+      fileBase: 'anime-souls-team-' + (ui.formation === '1-1-1-1-1' ? '1-1-1-1-1' : '1-2-2'),
+      statusId: 'team-export-status',
+      buttons: ['btn-team-png', 'btn-team-jpg', 'btn-team-share'],
+      shareTitle: tr('teamImageTitle'),
+      shareText: tr('teamShareText'),
+      sharedKey: 'teamShared'
+    });
+  }
+
   function renderTiers() {
     var heroes = getHeroes();
     syncChromeTranslations(heroes);
@@ -739,10 +1463,10 @@
 
     var tabBar =
       '<div class="segmented tier-subtabs" role="tablist" aria-label="Tier views">' +
-        '<button type="button" class="seg-btn' + (ui.tierTab === 'overall' ? ' is-active' : '') + '" data-tier-tab="overall">Overall (151)</button>' +
-        '<button type="button" class="seg-btn' + (ui.tierTab === 'class' ? ' is-active' : '') + '" data-tier-tab="class">By Class</button>' +
-        '<button type="button" class="seg-btn' + (ui.tierTab === 'modes' ? ' is-active' : '') + '" data-tier-tab="modes">By Mode</button>' +
-        '<button type="button" class="seg-btn' + (ui.tierTab === 'custom' ? ' is-active' : '') + '" data-tier-tab="custom">Custom Maker</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'overall' ? ' is-active' : '') + '" data-tier-tab="overall">' + esc(tr('tierTabOverall')) + ' (' + heroes.length + ')</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'class' ? ' is-active' : '') + '" data-tier-tab="class">' + esc(tr('tierTabClass')) + '</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'modes' ? ' is-active' : '') + '" data-tier-tab="modes">' + esc(tr('tierTabModes')) + '</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'custom' ? ' is-active' : '') + '" data-tier-tab="custom">' + esc(tr('tierTabCustom')) + '</button>' +
       '</div>';
 
     var bodyHtml = '';
@@ -817,19 +1541,29 @@
       var toolbar =
         '<div class="spec-panel custom-maker-panel">' +
           '<div class="custom-maker-top">' +
-            '<div><h3 class="panel-title">Custom Tier List Maker</h3><p class="muted-line">Pick a tier below, then tap any hero to move them. Auto-saved on your device.</p></div>' +
+            '<div class="custom-maker-title"><h3 class="panel-title">' + esc(tr('customTitle')) + '</h3><p class="muted-line">' + esc(tr('customSub')) + '</p></div>' +
             '<div class="action-row">' +
-              '<button type="button" class="btn-ghost" id="btn-custom-load-meta">Load Meta</button>' +
-              '<button type="button" class="btn-ghost" id="btn-custom-clear">Clear</button>' +
-              '<button type="button" class="btn-primary" id="btn-custom-copy">Copy JSON</button>' +
+              '<button type="button" class="btn-ghost" id="btn-custom-load-meta">' + esc(tr('customLoadMeta')) + '</button>' +
+              '<button type="button" class="btn-ghost" id="btn-custom-clear">' + esc(tr('customClear')) + '</button>' +
+              '<button type="button" class="btn-ghost" id="btn-custom-copy">' + esc(tr('customCopyJson')) + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="tier-class-chips custom-brushes">' +
-            brushes.map(function (b) {
-              return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + (b === 'NONE' ? 'Unassign' : b) + '</button>';
-            }).join('') +
+          '<div class="custom-export-row">' +
+            '<span class="custom-export-label">' + esc(tr('customExportLabel')) + '</span>' +
+            '<div class="action-row">' +
+              '<button type="button" class="btn-primary" id="btn-custom-png">' + esc(tr('customDownloadPng')) + '</button>' +
+              '<button type="button" class="btn-primary custom-btn-alt" id="btn-custom-jpg">' + esc(tr('customDownloadJpg')) + '</button>' +
+              (canShareImages() ? '<button type="button" class="btn-ghost" id="btn-custom-share">' + esc(tr('customShare')) + '</button>' : '') +
+            '</div>' +
           '</div>' +
-          '<span id="custom-maker-status" class="muted-line"></span>' +
+          '<div class="custom-brush-row">' +
+            '<div class="tier-class-chips custom-brushes">' +
+              brushes.map(function (b) {
+                return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + (b === 'NONE' ? esc(tr('customUnassign')) : b) + '</button>';
+              }).join('') +
+            '</div>' +
+            '<span id="custom-maker-status" class="custom-status" role="status"></span>' +
+          '</div>' +
         '</div>';
 
       var customBands = tiers.map(function (t) {
@@ -849,7 +1583,7 @@
                     '<span>' + esc(h.name) + '</span>' +
                   '</button>'
                 );
-              }).join('') : '<span class="muted-line" style="padding:4px 8px">Tap a hero below to place here</span>') +
+              }).join('') : '<span class="muted-line tier-band-empty">' + esc(tr('customEmptyHint')) + '</span>') +
             '</div>' +
           '</div>'
         );
@@ -858,7 +1592,7 @@
       var unassigned = heroes.filter(function (h) { return !ui.customTiers[h.id]; });
       var poolHtml =
         '<div class="spec-panel" style="margin-top:16px">' +
-          '<h4 class="sub-panel-title">Unassigned Pool (' + unassigned.length + ')</h4>' +
+          '<h4 class="sub-panel-title">' + esc(tr('customPoolTitle', { n: unassigned.length })) + '</h4>' +
           '<div class="tier-chips-grid">' +
             unassigned.map(function (h) {
               return (
@@ -875,7 +1609,7 @@
     }
 
     document.getElementById('tiers-body').innerHTML =
-      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('tiersHeading')) + '</h2><p class="page-sub">' + esc(tr('tiersSub')) + ' · Updated for 151 heroes</p></div>' + tabBar + '</div>' +
+      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('tiersHeading')) + '</h2><p class="page-sub">' + esc(tr('tiersSub')) + ' · ' + esc(tr('tiersUpdated', { n: heroes.length })) + '</p></div>' + tabBar + '</div>' +
       bodyHtml;
   }
 
@@ -1579,10 +2313,15 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(payload).catch(function () {});
         }
-        var stEl = document.getElementById('custom-maker-status');
-        if (stEl) stEl.textContent = 'Custom tier list JSON copied!';
+        setCustomStatus(tr('customJsonCopied'), false);
         return;
       }
+      if (e.target.closest('#btn-custom-png')) { exportCustomTierImage('png', 'download'); return; }
+      if (e.target.closest('#btn-custom-jpg')) { exportCustomTierImage('jpeg', 'download'); return; }
+      if (e.target.closest('#btn-custom-share')) { exportCustomTierImage('png', 'share'); return; }
+      if (e.target.closest('#btn-team-png')) { exportTeamImage('png', 'download'); return; }
+      if (e.target.closest('#btn-team-jpg')) { exportTeamImage('jpeg', 'download'); return; }
+      if (e.target.closest('#btn-team-share')) { exportTeamImage('png', 'share'); return; }
       var viewBtn = e.target.closest('#home-body [data-view]');
       if (viewBtn) {
         switchView(viewBtn.dataset.view);
