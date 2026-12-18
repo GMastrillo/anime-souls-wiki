@@ -2,33 +2,33 @@
    critique: Sidebar Codex Pro layout with clean hairline elevation, EN/PT/ES density, zero card-in-card clutter */
 
 :root {
-  --bg-void: #0b0914;
-  --bg-sidebar: #100d1c;
-  --bg-surface: #151226;
-  --bg-elevated: #1e1936;
-  --bg-well: #0f0d1b;
-  --bg-scrim: rgba(6, 5, 12, 0.78);
-  --bg-brass-wash: rgba(229, 193, 108, 0.14);
-  --bg-brass-soft: rgba(229, 193, 108, 0.08);
-  --bg-emerald-wash: rgba(92, 224, 155, 0.14);
+  --bg-void: #0d1017;
+  --bg-sidebar: #111520;
+  --bg-surface: #161b27;
+  --bg-elevated: #1d2434;
+  --bg-well: #0f131c;
+  --bg-scrim: rgba(7, 10, 16, 0.80);
+  --bg-brass-wash: rgba(240, 184, 73, 0.14);
+  --bg-brass-soft: rgba(240, 184, 73, 0.08);
+  --bg-emerald-wash: rgba(52, 211, 153, 0.14);
 
-  --border-hair: rgba(229, 193, 108, 0.20);
-  --border-subtle: rgba(244, 239, 228, 0.11);
-  --border-brass: rgba(229, 193, 108, 0.52);
-  --border-emerald: rgba(92, 224, 155, 0.44);
+  --border-hair: rgba(240, 184, 73, 0.22);
+  --border-subtle: rgba(226, 232, 240, 0.09);
+  --border-brass: rgba(240, 184, 73, 0.52);
+  --border-emerald: rgba(52, 211, 153, 0.44);
 
-  --text-ivory: #f4efe4;
-  --text-muted: #b8b1cb;
-  --text-dim: #958db0;
-  --on-brass: #120e1e;
+  --text-ivory: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --on-brass: #0f131c;
 
-  --brass: #e5c16c;
-  --brass-bright: #f5d98e;
-  --emerald: #5ce09b;
-  --crimson: #f27c84;
-  --gold-star: #f2c44d;
-  --blue-star: #6cc4ff;
-  --pink-star: #ff79c6;
+  --brass: #f0b849;
+  --brass-bright: #fbbf24;
+  --emerald: #34d399;
+  --crimson: #f87171;
+  --gold-star: #fbbf24;
+  --blue-star: #38bdf8;
+  --pink-star: #f472b6;
 
   --rar-unusual: #ff8e6e;
   --rar-secret: #93a2ff;
@@ -54,7 +54,7 @@
   --tier-c: #73dce8;
   --tier-f: #d290ff;
 
-  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-body: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Cascadia Mono", "Consolas", monospace;
 
@@ -1449,6 +1449,72 @@ mark {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.52);
   margin-top: 6px;
+}
+
+/* === PRYDWEN-STYLE SIDEBAR GROUPS & TIER ROWS === */
+.nav-group-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 12px 10px 4px;
+}
+
+.nav-group-label:first-child {
+  padding-top: 2px;
+}
+
+.tier-band {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  margin-bottom: 12px;
+}
+
+.tier-band-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 10px;
+  gap: 4px;
+  background: color-mix(in srgb, var(--tier-color) 16%, var(--bg-elevated));
+  border-right: 2px solid var(--tier-color);
+  border-bottom: 0;
+}
+
+.tier-band-letter {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--tier-color);
+  line-height: 1;
+}
+
+.tier-band-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tier-chips-grid {
+  padding: 12px;
+}
+
+@media (max-width: 720px) {
+  .tier-band {
+    grid-template-columns: 1fr;
+  }
+  .tier-band-head {
+    flex-direction: row;
+    justify-content: space-between;
+    border-right: 0;
+    border-bottom: 2px solid var(--tier-color);
+    padding: 10px 14px;
+  }
 }
 
 /* === HOME PORTAL / AFK-STYLE INTRO === */

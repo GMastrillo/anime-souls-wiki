@@ -2,6 +2,7 @@
   'use strict';
 
   var TIER_ORDER = { SSS: 0, SS: 1, S: 2, A: 3, B: 4, C: 5, F: 6 };
+  var RARITY_ORDER = { Unusual: 0, Secret: 1, Limited: 2, Divine: 3, Mythic: 4, Legendary: 5, Epic: 6, Rare: 7 };
 
   /** Merge user localStorage collection overrides & translated descriptions without mutating baseline data. */
   function mergeHeroOverrides(heroes, overrides, heroI18n, lang) {
@@ -72,7 +73,9 @@
         var tb = TIER_ORDER[b.communityTier] !== undefined ? TIER_ORDER[b.communityTier] : 99;
         return (ta - tb) || (a.id - b.id);
       }
-      return a.id - b.id;
+      var ra = RARITY_ORDER[a.baseRarity] !== undefined ? RARITY_ORDER[a.baseRarity] : 99;
+      var rb = RARITY_ORDER[b.baseRarity] !== undefined ? RARITY_ORDER[b.baseRarity] : 99;
+      return (ra - rb) || (a.id - b.id);
     });
     return list;
   }

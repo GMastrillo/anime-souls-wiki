@@ -917,39 +917,8 @@
       return '<div class="stat-row"><span><strong>' + esc(eg.name) + '</strong> · ' + esc(eg.cost) + '</span><span class="tabular-num muted-line">' + esc(eg.pool) + '</span></div>';
     }).join('');
 
-    var bg = META_151.beginnerGuide;
-    var beginnerHtml = bg ? (
-      '<div class="spec-panel" style="margin-bottom:20px">' +
-        '<h3 class="panel-title">Beginner Progression Guide · ' + esc(bg.cap) + '</h3>' +
-        '<div class="guide-callout">' + esc(bg.unlockNote) + '</div>' +
-        '<h4 class="sub-panel-title" style="margin-top:14px">UP Priority</h4>' +
-        '<div class="up-priority-grid">' +
-          (bg.upPriority || []).map(function (up) {
-            return '<div class="starter-card"><strong>' + esc(up.stage) + '</strong><p class="muted-line" style="margin:4px 0 10px">' + esc(up.note) + '</p><div class="tier-chips-grid">' +
-              up.focus.map(function (nm) {
-                var h = heroes.find(function (x) { return x.name === nm; });
-                return h ? '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>' : '';
-              }).join('') +
-            '</div></div>';
-          }).join('') +
-        '</div>' +
-        '<h4 class="sub-panel-title" style="margin-top:16px">Starter Templates (Up to Stage 20-50)</h4>' +
-        '<div class="starter-templates-grid">' +
-          (bg.starterTemplates || []).map(function (st) {
-            return '<div class="starter-card"><div class="starter-head"><strong>' + esc(st.name) + '</strong><span class="nav-badge">' + esc(st.bond) + '</span></div><div class="tier-chips-grid" style="margin-top:10px">' +
-              st.heroes.map(function (nm) {
-                var h = heroes.find(function (x) { return x.name === nm; });
-                return h ? '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>' : '';
-              }).join('') +
-            '</div></div>';
-          }).join('') +
-        '</div>' +
-      '</div>'
-    ) : '';
-
     document.getElementById('guide-body').innerHTML =
       '<div class="page-head"><div><h2 class="page-title">' + esc(tr('guideHeading')) + '</h2><p class="page-sub">' + esc(tr('guideSub')) + '</p></div></div>' +
-      beginnerHtml +
       '<div class="spec-panel" style="margin-bottom:20px">' +
         '<h3 class="panel-title">' + esc(tr('runesTitle')) + '</h3>' +
         '<div class="table-wrap">' + runesHtml + '</div>' +
@@ -1146,8 +1115,8 @@
       { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: 'Tier Lists & Custom Maker', desc: 'Overall, By Class, By Mode & tap-to-assign custom tiers.' },
       { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: 'Team Builder', desc: 'Test 1-2-2 & 1-1-1-1-1 squads with live Bonds & Tank Aura.' },
       { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: 'Combat Math', desc: 'Official dev formulas, DEF calculator & patch clarifications.' },
-      { view: 'guide', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: 'Beginner Guide & Runes', desc: 'Stage 1-1 to 20-50 roadmap, UP priority, runes & pets.' },
-      { view: 'compare', img: 'assets/banners/hero_town.jpg', badge: '1v1', title: 'Hero Comparator', desc: 'Side-by-side stat & skill comparison across all 151 heroes.' }
+      { view: 'beginner', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: 'Beginner Guide', desc: 'Stage 1-1 to 20-50 roadmap, UP priority & starter squads.' },
+      { view: 'guide', img: 'assets/banners/hero_town.jpg', badge: 'x7', title: 'Runes & Pets', desc: 'Rune tables (+10 by rarity), Pet Nest odds & Egg costs.' }
     ];
 
     var newest = heroes.slice(-8).reverse();
@@ -1227,6 +1196,47 @@
       '</div>';
   }
 
+  function renderBeginnerGuide() {
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var bg = META_151.beginnerGuide || { cap: 'Stage 1-1 to 20-50', unlockNote: '', upPriority: [], starterTemplates: [] };
+
+    var upHtml = (bg.upPriority || []).map(function (up) {
+      return (
+        '<div class="starter-card">' +
+          '<strong>' + esc(up.stage) + '</strong>' +
+          '<p class="muted-line" style="margin:4px 0 10px">' + esc(up.note) + '</p>' +
+          '<div class="tier-chips-grid">' +
+            up.focus.map(function (nm) {
+              var h = heroes.find(function (x) { return x.name === nm; });
+              return h ? '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>' : '';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    var templatesHtml = (bg.starterTemplates || []).map(function (st) {
+      return (
+        '<div class="starter-card">' +
+          '<div class="starter-head"><strong>' + esc(st.name) + '</strong><span class="nav-badge">' + esc(st.bond) + '</span></div>' +
+          '<div class="tier-chips-grid" style="margin-top:10px">' +
+            st.heroes.map(function (nm) {
+              var h = heroes.find(function (x) { return x.name === nm; });
+              return h ? '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>' : '';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    document.getElementById('beginner-body').innerHTML =
+      '<div class="page-head"><div><h2 class="page-title">Beginner Progression Guide</h2><p class="page-sub">Roadmap, UP priority &amp; early templates for ' + esc(bg.cap) + ' (no endgame comps spoiled).</p></div></div>' +
+      '<div class="guide-callout" style="margin-bottom:18px"><strong>Key Milestones:</strong> ' + esc(bg.unlockNote) + '</div>' +
+      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">UP Priority</h3><div class="up-priority-grid" style="margin-top:12px">' + upHtml + '</div></div>' +
+      '<div class="spec-panel"><h3 class="panel-title">Starter Templates (Up to Stage 20-50)</h3><div class="starter-templates-grid" style="margin-top:12px">' + templatesHtml + '</div></div>';
+  }
+
   function renderPatches() {
     var heroes = getHeroes();
     syncChromeTranslations(heroes);
@@ -1280,6 +1290,7 @@
     else if (viewName === 'tiers') renderTiers();
     else if (viewName === 'math') renderCombatMath();
     else if (viewName === 'guide') renderGuide();
+    else if (viewName === 'beginner') renderBeginnerGuide();
     else if (viewName === 'patches') renderPatches();
     if (window.WikiMotion && window.WikiMotion.onViewChange) {
       requestAnimationFrame(function () { window.WikiMotion.onViewChange(viewName); });
@@ -1296,6 +1307,7 @@
     else if (ui.activeView === 'tiers') renderTiers();
     else if (ui.activeView === 'math') renderCombatMath();
     else if (ui.activeView === 'guide') renderGuide();
+    else if (ui.activeView === 'beginner') renderBeginnerGuide();
     else if (ui.activeView === 'patches') renderPatches();
   }
 
