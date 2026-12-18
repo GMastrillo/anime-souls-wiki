@@ -46,7 +46,11 @@
       </div>
 
       <nav class="side-nav" id="side-nav">
-        <button type="button" class="nav-link is-active" data-view="codex">
+        <button type="button" class="nav-link is-active" data-view="home">
+          <span id="nav-lbl-home">Home</span>
+          <span class="nav-badge">NEW</span>
+        </button>
+        <button type="button" class="nav-link" data-view="codex">
           <span id="nav-lbl-codex">Hero Codex</span>
           <span class="nav-badge" id="nav-hero-count">151</span>
         </button>
@@ -84,8 +88,13 @@
 
     <!-- Main Workspace -->
     <main class="workspace" id="workspace">
+      <!-- VIEW 0: HOME / PORTAL INTRO -->
+      <section id="view-home" class="view-panel">
+        <div id="home-body"></div>
+      </section>
+
       <!-- VIEW 1: HERO CODEX -->
-      <section id="view-codex" class="view-panel">
+      <section id="view-codex" class="view-panel" hidden>
         <div class="page-head">
           <div>
             <h2 class="page-title" id="codex-heading">Hero Codex</h2>
@@ -176,7 +185,11 @@
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Quick navigation">
-    <button type="button" class="mob-nav-btn is-active" data-view="codex">
+    <button type="button" class="mob-nav-btn is-active" data-view="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="codex">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span>Codex</span>
     </button>

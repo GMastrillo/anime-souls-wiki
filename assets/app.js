@@ -19,7 +19,7 @@
   var state = loadState();
   var ui = {
     lang: state.lang || 'en',
-    activeView: 'codex',
+    activeView: 'home',
     codexMode: 'grid',
     search: '',
     ownership: 'all',
@@ -1135,6 +1135,97 @@
     updateMathCalculatorReadouts();
   }
 
+  function renderHome() {
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var el = document.getElementById('home-body');
+    if (!el) return;
+
+    var portals = [
+      { view: 'codex', img: 'assets/banners/hero_town.jpg', badge: '151', title: 'Hero Codex', desc: 'Stats, skills, elements, roles & full hero sheets.' },
+      { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: 'Tier Lists & Custom Maker', desc: 'Overall, By Class, By Mode & tap-to-assign custom tiers.' },
+      { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: 'Team Builder', desc: 'Test 1-2-2 & 1-1-1-1-1 squads with live Bonds & Tank Aura.' },
+      { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: 'Combat Math', desc: 'Official dev formulas, DEF calculator & patch clarifications.' },
+      { view: 'guide', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: 'Beginner Guide & Runes', desc: 'Stage 1-1 to 20-50 roadmap, UP priority, runes & pets.' },
+      { view: 'compare', img: 'assets/banners/hero_town.jpg', badge: '1v1', title: 'Hero Comparator', desc: 'Side-by-side stat & skill comparison across all 151 heroes.' }
+    ];
+
+    var newest = heroes.slice(-8).reverse();
+
+    el.innerHTML =
+      '<div class="home-hero">' +
+        '<img class="home-hero-bg" src="assets/banners/hero_group.jpg" alt="Anime Souls official key art">' +
+        '<div class="home-hero-overlay">' +
+          '<span class="home-kicker">COMMUNITY WIKI · PATCH 151 HEROES</span>' +
+          '<h2 class="home-title">Anime Souls Wiki</h2>' +
+          '<p class="home-lead">Everything you need in one fast, mobile-first hub: all 151 heroes, official dev Combat Math, Tier Lists, Team Builder, and beginner guide up to Stage 20-50.</p>' +
+          '<div class="home-cta-row">' +
+            '<button type="button" class="btn-primary home-btn-lg" data-view="codex">Explore 151 Heroes</button>' +
+            '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">Play on Roblox</a>' +
+            '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">Join Discord</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="home-stats-strip">' +
+        '<div class="home-stat"><strong>151</strong><span>Total Heroes</span></div>' +
+        '<div class="home-stat"><strong>7</strong><span>Classes</span></div>' +
+        '<div class="home-stat"><strong>6</strong><span>Elements</span></div>' +
+        '<div class="home-stat"><strong>8</strong><span>Rarities</span></div>' +
+      '</div>' +
+
+      '<div class="home-section-head"><h3>Quick Navigation</h3><span class="muted-line">Jump straight into any tool</span></div>' +
+      '<div class="home-portal-grid">' +
+        portals.map(function (p) {
+          return (
+            '<button type="button" class="portal-card" data-view="' + p.view + '">' +
+              '<div class="portal-card-media">' +
+                '<img src="' + p.img + '" alt="' + esc(p.title) + '" loading="lazy">' +
+                '<span class="portal-badge">' + esc(p.badge) + '</span>' +
+              '</div>' +
+              '<div class="portal-card-body">' +
+                '<strong>' + esc(p.title) + '</strong>' +
+                '<span>' + esc(p.desc) + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>' +
+
+      '<div class="home-section-head"><h3>Featured New Heroes (Patch Dec 18)</h3><button type="button" class="btn-ghost" data-view="codex">View all</button></div>' +
+      '<div class="home-new-strip">' +
+        newest.map(function (h) {
+          return (
+            '<button type="button" class="home-new-card" data-open-hero="' + h.id + '">' +
+              '<img src="' + esc(h.cleanArt || h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
+              '<div><strong>' + esc(h.name) + '</strong><span class="muted-line">' + esc(h.baseRarity) + ' · ' + esc(h.element) + '</span></div>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>' +
+
+      '<div class="spec-panel home-links-panel">' +
+        '<div class="home-links-grid">' +
+          '<div>' +
+            '<h3 class="panel-title">Latest Patch Highlights</h3>' +
+            '<ul class="home-patch-list">' +
+              '<li><strong>+20 New Heroes:</strong> 4 Unusuals, 4 Secrets, 7 Divines, 5 Mythics + <strong>Limited</strong> rarity (151 total).</li>' +
+              '<li><strong>Official Combat Math:</strong> Rune Bosses use real DEF &amp; elements; Exposed × Freeze × Curses multiply!</li>' +
+              '<li><strong>Progression Ready:</strong> Beginner guide covers Stage 1-1 to 20-50, UP priority &amp; Maharoth (Tower 100).</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="home-community-box">' +
+            '<h3 class="panel-title">Official Links</h3>' +
+            '<p class="muted-line" style="margin:6px 0 12px">Play the game on Roblox or join the community Discord for updates and discussions.</p>' +
+            '<div class="action-row" style="flex-direction:column;align-items:stretch">' +
+              '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">Open Anime Souls on Roblox ↗</a>' +
+              '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">Join Official Discord ↗</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
   function switchView(viewName) {
     ui.activeView = viewName;
     closeMobileDrawer();
@@ -1145,7 +1236,11 @@
     document.querySelectorAll('#mobile-bottom-nav .mob-nav-btn').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.dataset.view === viewName);
     });
-    if (viewName === 'codex') renderCodex();
+    document.querySelectorAll('#side-nav .nav-link').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.dataset.view === viewName);
+    });
+    if (viewName === 'home') renderHome();
+    else if (viewName === 'codex') renderCodex();
     else if (viewName === 'hero-detail') renderHeroDetail();
     else if (viewName === 'compare') renderCompare();
     else if (viewName === 'builder') renderBuilder();
@@ -1159,7 +1254,8 @@
   }
 
   function renderCurrentView() {
-    if (ui.activeView === 'codex') renderCodex();
+    if (ui.activeView === 'home') renderHome();
+    else if (ui.activeView === 'codex') renderCodex();
     else if (ui.activeView === 'hero-detail') renderHeroDetail();
     else if (ui.activeView === 'compare') renderCompare();
     else if (ui.activeView === 'builder') renderBuilder();
@@ -1428,6 +1524,11 @@
         if (stEl) stEl.textContent = 'Custom tier list JSON copied!';
         return;
       }
+      var viewBtn = e.target.closest('#home-body [data-view]');
+      if (viewBtn) {
+        switchView(viewBtn.dataset.view);
+        return;
+      }
       var delCompBtn = e.target.closest('[data-del-comp]');
       if (delCompBtn) {
         state.savedComps.splice(Number(delCompBtn.dataset.delComp), 1);
@@ -1543,5 +1644,5 @@
   }
 
   bindEvents();
-  switchView('codex');
+  switchView('home');
 })();

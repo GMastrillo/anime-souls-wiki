@@ -1364,6 +1364,311 @@ mark {
   }
 }
 
+/* === HOME PORTAL / AFK-STYLE INTRO === */
+.home-hero {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0b1a;
+  margin-bottom: 18px;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: brightness(0.76) saturate(1.1);
+}
+
+.home-hero-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(10, 8, 22, 0.08) 0%, rgba(10, 8, 22, 0.82) 55%, rgba(10, 8, 22, 0.96) 100%);
+}
+
+.home-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--accent, #facc15);
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.home-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  line-height: 1.08;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.home-lead {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-btn-lg {
+  padding: 11px 18px;
+  font-weight: 700;
+}
+
+.btn-roblox,
+.btn-discord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  border: 1px solid transparent;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.btn-roblox {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+.btn-discord {
+  background: linear-gradient(135deg, #5865f2, #4752c4);
+  border-color: rgba(165, 180, 252, 0.45);
+}
+
+.btn-roblox:hover,
+.btn-discord:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.home-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.home-stat strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--accent, #facc15);
+  line-height: 1.1;
+}
+
+.home-stat span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 4px;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+
+.home-section-head h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.home-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.55);
+}
+
+.portal-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.portal-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.portal-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(12, 10, 24, 0.86);
+  color: var(--accent, #facc15);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.portal-card-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.portal-card-body strong {
+  font-size: 1rem;
+}
+
+.portal-card-body span {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.home-new-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.home-new-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  cursor: pointer;
+}
+
+.home-new-card:hover {
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+.home-new-card img {
+  width: 54px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.home-new-card strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.home-links-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+
+.home-patch-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+@media (max-width: 1120px) {
+  .home-portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-new-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .home-hero {
+    min-height: 300px;
+  }
+  .home-hero-overlay {
+    padding: 18px;
+  }
+  .home-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-portal-grid,
+  .home-links-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-new-strip {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .home-new-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .home-new-card {
+    flex: 0 0 210px;
+  }
+}
+
 /* === 151 TIERS, CUSTOM MAKER, BEGINNER GUIDE & MOBILE-FIRST NAV === */
 html, body {
   overflow-x: clip;
@@ -1459,7 +1764,7 @@ html, body {
     bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     background: rgba(16, 14, 28, 0.94);
     backdrop-filter: blur(14px);

@@ -18,7 +18,7 @@
       { opacity: 0, x: -12 },
       { opacity: 1, x: 0, duration: 0.34, stagger: 0.035, ease: 'power3.out', clearProps: 'transform,opacity' }
     );
-    animateView('codex');
+    animateView('home');
   }
 
   function animateView(viewName) {
@@ -34,7 +34,7 @@
       { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out', clearProps: 'transform,opacity' }
     );
 
-    var cards = panel.querySelectorAll('.hero-card, .tier-band, .mode-card, .starter-card, .spec-panel, .slot-card');
+    var cards = panel.querySelectorAll('.home-stat, .portal-card, .home-new-card, .hero-card, .tier-band, .mode-card, .starter-card, .spec-panel, .slot-card');
     if (cards.length) {
       var list = Array.prototype.slice.call(cards, 0, 24);
       g.killTweensOf(list);
