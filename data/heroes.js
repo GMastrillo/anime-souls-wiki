@@ -10075,12 +10075,17 @@ window.WIKI_HEROES = [
     "statNote": "lv1_index"
   },
   {
-    "tags": [],
+    "tags": [
+      "heal",
+      "revive",
+      "aoe",
+      "single-target"
+    ],
     "tier": "SS",
     "id": 132,
     "name": "Daimonar",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/132.jpg",
+    "portrait": "portraits/132.jpg",
     "owned": false,
     "baseRarity": "Unusual",
     "currentRarity": "Unusual",
@@ -10143,15 +10148,20 @@ window.WIKI_HEROES = [
         "desc": "240% ATK to all enemies. For 2 turns every heal on an enemy HURTS it instead (max 5% of its max HP per heal, can't defeat it). Bosses still heal."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/132.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "heal",
+      "aoe",
+      "dr",
+      "energy"
+    ],
     "tier": "SS",
     "id": 133,
     "name": "Eschael",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/133.jpg",
+    "portrait": "portraits/133.jpg",
     "owned": false,
     "baseRarity": "Unusual",
     "currentRarity": "Unusual",
@@ -10214,15 +10224,19 @@ window.WIKI_HEROES = [
         "desc": "80% ATK to all enemies. Once per battle your most hurt ally and the healthiest enemy then SWAP their HP%. A boss can't be swapped: it takes 300% ATK more, every time."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/133.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "shield",
+      "revive",
+      "aoe"
+    ],
     "tier": "SSS",
     "id": 134,
     "name": "Lirith & Naema",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/134.jpg",
+    "portrait": "portraits/134.jpg",
     "owned": false,
     "baseRarity": "Unusual",
     "currentRarity": "Unusual",
@@ -10285,15 +10299,21 @@ window.WIKI_HEROES = [
         "desc": "The sisters fuse for 2 turns and hit all enemies for 120% ATK. While fused every basic attack, claw and ultimate hit is ice and fire at once, so every one of them shatters."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/134.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "heal",
+      "aoe",
+      "single-target",
+      "cc",
+      "buff"
+    ],
     "tier": "SSS",
     "id": 135,
     "name": "Zaindros",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/135.jpg",
+    "portrait": "portraits/135.jpg",
     "owned": false,
     "baseRarity": "Unusual",
     "currentRarity": "Unusual",
@@ -10356,15 +10376,18 @@ window.WIKI_HEROES = [
         "desc": "His armour flies apart and every ally wears a piece for 2 turns: no single hit can take more than 8% of HIS max HP from them (2% in Arena fights, 20% from a boss). Then the pieces return: everything they blocked hits all enemies as light (100% to 300% ATK each, ignores DEF) and, while an ally still stands, he regains 6% of his max HP."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/135.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe",
+      "dr"
+    ],
     "tier": "SS",
     "id": 136,
     "name": "Gerhardt",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/136.jpg",
+    "portrait": "portraits/136.jpg",
     "owned": false,
     "baseRarity": "Secret",
     "currentRarity": "Secret",
@@ -10427,15 +10450,18 @@ window.WIKI_HEROES = [
         "desc": "240% ATK to all enemies, +30% ATK for every size he has grown."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/136.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe",
+      "single-target"
+    ],
     "tier": "S",
     "id": 137,
     "name": "Bernhard",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/137.jpg",
+    "portrait": "portraits/137.jpg",
     "owned": false,
     "baseRarity": "Secret",
     "currentRarity": "Secret",
@@ -10498,15 +10524,21 @@ window.WIKI_HEROES = [
         "desc": "260% ATK to all enemies and he jumps straight to Heat Stage 5. If he is already there it is 360% ATK."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/137.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "shield",
+      "aoe",
+      "single-target",
+      "dr",
+      "buff"
+    ],
     "tier": "SSS",
     "id": 138,
     "name": "Haswald",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/138.jpg",
+    "portrait": "portraits/138.jpg",
     "owned": false,
     "baseRarity": "Secret",
     "currentRarity": "Secret",
@@ -10569,15 +10601,18 @@ window.WIKI_HEROES = [
         "desc": "280% ATK to all enemies. Then he takes their ATK, DEF and damage cut buffs for your team (2 turns, damage cut max 35%) and hands your team's debuffs, burns and poisons to them (debuffs 1 turn)."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/138.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "cleanse",
+      "aoe"
+    ],
     "tier": "SSS",
     "id": 139,
     "name": "Megira",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/139.jpg",
+    "portrait": "portraits/139.jpg",
     "owned": false,
     "baseRarity": "Secret",
     "currentRarity": "Secret",
@@ -10640,15 +10675,17 @@ window.WIKI_HEROES = [
         "desc": "200% ATK to all enemies, +40% ATK for every Curse on the target."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/139.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe"
+    ],
     "tier": "S",
     "id": 140,
     "name": "Enjiro",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/140.jpg",
+    "portrait": "portraits/140.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -10711,15 +10748,17 @@ window.WIKI_HEROES = [
         "desc": "380% ATK to all enemies. Then every Burn, Wound and Poison still on them goes off at once for 200% of the damage it had left."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/140.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe"
+    ],
     "tier": "S",
     "id": 141,
     "name": "Naumea",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/141.jpg",
+    "portrait": "portraits/141.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -10782,15 +10821,19 @@ window.WIKI_HEROES = [
         "desc": "Wires all enemies for 2 turns, then hits them all for 260% ATK."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/141.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe",
+      "single-target",
+      "dr"
+    ],
     "tier": "S",
     "id": 142,
     "name": "Nyle",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/142.jpg",
+    "portrait": "portraits/142.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -10853,15 +10896,18 @@ window.WIKI_HEROES = [
         "desc": "400% ATK to all enemies. With 100 Trust it is 550% ATK."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/142.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe",
+      "single-target"
+    ],
     "tier": "SS",
     "id": 143,
     "name": "Moshan",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/143.jpg",
+    "portrait": "portraits/143.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -10924,15 +10970,20 @@ window.WIKI_HEROES = [
         "desc": "320% ATK to all enemies, then 380% ATK to the lowest HP enemy. If that cut defeats it he cuts the next one (max 4 cuts)."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/143.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "heal",
+      "cleanse",
+      "aoe",
+      "single-target"
+    ],
     "tier": "SS",
     "id": 144,
     "name": "Valdric",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/144.jpg",
+    "portrait": "portraits/144.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -10995,15 +11046,19 @@ window.WIKI_HEROES = [
         "desc": "380% ATK and 3 Violet Flames on all enemies."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/144.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "shield",
+      "single-target",
+      "dr"
+    ],
     "tier": "S",
     "id": 145,
     "name": "Sakamori",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/145.jpg",
+    "portrait": "portraits/145.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -11066,15 +11121,19 @@ window.WIKI_HEROES = [
         "desc": "Turns Slim at once, with 4 fresh moves. 600% ATK to the enemy with the most HP and 300% ATK to all others."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/145.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "shield",
+      "aoe",
+      "single-target"
+    ],
     "tier": "SS",
     "id": 146,
     "name": "Shoro",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/146.jpg",
+    "portrait": "portraits/146.jpg",
     "owned": false,
     "baseRarity": "Divine",
     "currentRarity": "Divine",
@@ -11137,15 +11196,18 @@ window.WIKI_HEROES = [
         "desc": "340% ATK to all enemies, and time resumes at once: every cut he has stored lands together with it."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/146.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "aoe",
+      "cc"
+    ],
     "tier": "S",
     "id": 147,
     "name": "Dex & Caprice",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/147.jpg",
+    "portrait": "portraits/147.jpg",
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
@@ -11208,15 +11270,17 @@ window.WIKI_HEROES = [
         "desc": "400% ATK to all enemies, +40% ATK for every turn of Jam that enemy has had in this battle (counts up to 6 turns)."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/147.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "single-target"
+    ],
     "tier": "S",
     "id": 148,
     "name": "Chozen",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/148.jpg",
+    "portrait": "portraits/148.jpg",
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
@@ -11279,15 +11343,18 @@ window.WIKI_HEROES = [
         "desc": "10 bursts hit random enemies for 160% ATK each."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/148.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "heal",
+      "aoe"
+    ],
     "tier": "S",
     "id": 149,
     "name": "Jaxen Asaro",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/149.jpg",
+    "portrait": "portraits/149.jpg",
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
@@ -11350,15 +11417,20 @@ window.WIKI_HEROES = [
         "desc": "200% ATK to all enemies, +60% ATK for every affliction on the target. Then he eats them all: each one heals him and your most hurt other ally for 25% ATK."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/149.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "revive",
+      "aoe",
+      "single-target",
+      "cc"
+    ],
     "tier": "S",
     "id": 150,
     "name": "Rajeel",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/150.jpg",
+    "portrait": "portraits/150.jpg",
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
@@ -11421,15 +11493,17 @@ window.WIKI_HEROES = [
         "desc": "260% ATK to all enemies. A sandstorm covers your team for 2 turns: 20% of enemy hits miss."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/150.jpg"
   },
   {
-    "tags": [],
+    "tags": [
+      "energy"
+    ],
     "tier": "S",
     "id": 151,
     "name": "Bastian Star",
-    "file": "updates/friday_preview.jpg",
-    "portrait": "updates/friday_preview.jpg",
+    "file": "art/151.jpg",
+    "portrait": "portraits/151.jpg",
     "owned": false,
     "baseRarity": "Mythic",
     "currentRarity": "Mythic",
@@ -11492,6 +11566,6 @@ window.WIKI_HEROES = [
         "desc": "Hits every enemy twice for 140% ATK, then sets 5 traps."
       }
     ],
-    "cleanArt": "updates/friday_preview.jpg"
+    "cleanArt": "art/151.jpg"
   }
 ];

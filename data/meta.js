@@ -751,7 +751,7 @@ window.WIKI_META = {
     ]
   },
   "upcomingUpdate": {
-    "image": "updates/friday_preview.jpg",
+    "image": "",
     "heroCountTeased": 20,
     "title": {
       "en": "Upcoming Patch Teaser (+20 Heroes & Possible New Element)",
