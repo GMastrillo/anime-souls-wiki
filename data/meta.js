@@ -1173,3 +1173,55 @@ window.WIKI_META_151.devRules = [
   }
 ];
 
+window.WIKI_META_151.patchNotes = [
+  {
+    date: "15/12/2026 · 21:57",
+    title: "🎄 Anime Souls – Winter Update 🎄",
+    sections: [
+      {
+        heading: "New Content",
+        items: [
+          "🌈 Chapters 31–40 – You're back in the first maps, but the enemies have rainbow buffs! Farm Aurora Fragments → craft Aurora Cores → give your heroes up to 3 Aurora Stars",
+          "⚔️ Chapters 41–50 – The Three-Team Trial – Build 3 teams, each wave needs a fresh one",
+          "💀 Co-op EXTREME is LIVE – Play solo or with friends (no AI). Every win can drop a Prism Key (70% solo, +10% per extra player, up to 90%). No limit on runs, so you need to be active!",
+          "🏟️ Draft Arena – Both players pick heroes from the same pool. Wins give Prism Keys!",
+          "🌲 Lost Forest Hunts VI–X – Harder hunts with Secret & Unusual runes + 3 new unique runes"
+        ]
+      },
+      {
+        heading: "Advent Calendar 🎁",
+        items: [
+          "Opens Dec 20! Every door gives a free Christmas hero skin + gifts. Missed a day? Claim it until Dec 31!"
+        ]
+      },
+      {
+        heading: "Shop",
+        items: [
+          "🔑 Prism Keys now in Deals",
+          "🐾 Pet Reset – Get back 100% of essence & copies for 100M gold"
+        ]
+      },
+      {
+        heading: "Changes",
+        items: [
+          "Hell Co-op: 15 runs a day (runs 11–15 give half essence)",
+          "New Arena menu with all modes + a full rewards page",
+          "Loot table shows real icons + daily drop limits",
+          "Borders show how you unlocked them",
+          "New setting: hide your team in Winning Teams",
+          "New home music + a Christmas track (pick it in Settings)"
+        ]
+      },
+      {
+        heading: "Fixes",
+        items: [
+          "Hero select screens load much faster in every mode",
+          "Pet menu no longer freezes after a reset",
+          "Lots of small fixes"
+        ]
+      }
+    ],
+    footer: "Trading is coming soon"
+  }
+];
+

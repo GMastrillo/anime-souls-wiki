@@ -1209,10 +1209,11 @@
           '<div>' +
             '<h3 class="panel-title">Latest Patch Highlights</h3>' +
             '<ul class="home-patch-list">' +
+              '<li><strong>Winter Update (Dec 15):</strong> Chapters 31–50, Co-op EXTREME, Draft Arena, Hunts VI–X &amp; Advent Calendar.</li>' +
               '<li><strong>+20 New Heroes:</strong> 4 Unusuals, 4 Secrets, 7 Divines, 5 Mythics + <strong>Limited</strong> rarity (151 total).</li>' +
               '<li><strong>Official Combat Math:</strong> Rune Bosses use real DEF &amp; elements; Exposed × Freeze × Curses multiply!</li>' +
-              '<li><strong>Progression Ready:</strong> Beginner guide covers Stage 1-1 to 20-50, UP priority &amp; Maharoth (Tower 100).</li>' +
             '</ul>' +
+            '<button type="button" class="btn-ghost" data-view="patches" style="margin-top:12px">Read Full Patch Notes →</button>' +
           '</div>' +
           '<div class="home-community-box">' +
             '<h3 class="panel-title">Official Links</h3>' +
@@ -1224,6 +1225,38 @@
           '</div>' +
         '</div>' +
       '</div>';
+  }
+
+  function renderPatches() {
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var notes = META_151.patchNotes || [];
+    var cards = notes.map(function (pn) {
+      var secs = (pn.sections || []).map(function (s) {
+        return (
+          '<div class="starter-card" style="margin-top:12px">' +
+            '<h4 class="sub-panel-title" style="margin:0 0 8px">' + esc(s.heading) + '</h4>' +
+            '<ul class="home-patch-list">' +
+              (s.items || []).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>'
+        );
+      }).join('');
+      return (
+        '<div class="spec-panel" style="margin-bottom:18px">' +
+          '<div class="starter-head">' +
+            '<h3 class="panel-title">' + esc(pn.title) + '</h3>' +
+            '<span class="nav-badge">' + esc(pn.date) + '</span>' +
+          '</div>' +
+          secs +
+          (pn.footer ? '<div class="guide-callout" style="margin-top:14px"><strong>' + esc(pn.footer) + '</strong></div>' : '') +
+        '</div>'
+      );
+    }).join('');
+
+    document.getElementById('patches-body').innerHTML =
+      '<div class="page-head"><div><h2 class="page-title">Patch Notes</h2><p class="page-sub">Official Anime Souls update log and upcoming features.</p></div></div>' +
+      (cards || '<p class="muted-line">No patch notes yet.</p>');
   }
 
   function switchView(viewName) {
@@ -1247,6 +1280,7 @@
     else if (viewName === 'tiers') renderTiers();
     else if (viewName === 'math') renderCombatMath();
     else if (viewName === 'guide') renderGuide();
+    else if (viewName === 'patches') renderPatches();
     if (window.WikiMotion && window.WikiMotion.onViewChange) {
       requestAnimationFrame(function () { window.WikiMotion.onViewChange(viewName); });
     }
@@ -1262,6 +1296,7 @@
     else if (ui.activeView === 'tiers') renderTiers();
     else if (ui.activeView === 'math') renderCombatMath();
     else if (ui.activeView === 'guide') renderGuide();
+    else if (ui.activeView === 'patches') renderPatches();
   }
 
   function openMobileDrawer() {
