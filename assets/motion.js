@@ -59,6 +59,48 @@
     window.gsap.fromTo(el, { scale: 0.95 }, { scale: 1, duration: 0.22, ease: 'back.out(2.2)', clearProps: 'transform' });
   }
 
+  function playIntroSplash() {
+    var splash = document.getElementById('wiki-intro');
+    if (!splash) { animateIntro(); return; }
+    var seen = false;
+    try { seen = sessionStorage.getItem('as_wiki_intro_seen') === '1'; } catch (e) {}
+    if (seen || reduced) {
+      splash.classList.add('is-done');
+      animateIntro();
+      return;
+    }
+    var dismissed = false;
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      try { sessionStorage.setItem('as_wiki_intro_seen', '1'); } catch (e) {}
+      if (hasGsap()) {
+        window.gsap.to(splash, {
+          opacity: 0,
+          scale: 1.04,
+          duration: 0.35,
+          ease: 'power2.out',
+          onComplete: function () {
+            splash.classList.add('is-done');
+            animateIntro();
+          }
+        });
+      } else {
+        splash.classList.add('is-done');
+        animateIntro();
+      }
+    }
+    splash.addEventListener('click', dismiss);
+    if (hasGsap()) {
+      var tl = window.gsap.timeline();
+      tl.fromTo('.wiki-intro-kicker, .wiki-intro-title, .wiki-intro-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.08, ease: 'power3.out' })
+        .to('#wiki-intro-fill', { scaleX: 1, duration: 1.05, ease: 'power2.inOut' }, '-=0.15')
+        .add(dismiss);
+    } else {
+      setTimeout(dismiss, 900);
+    }
+  }
+
   window.WikiMotion = {
     animateIntro: animateIntro,
     onViewChange: animateView,
@@ -67,9 +109,9 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      requestAnimationFrame(animateIntro);
+      requestAnimationFrame(playIntroSplash);
     });
   } else {
-    requestAnimationFrame(animateIntro);
+    requestAnimationFrame(playIntroSplash);
   }
 })();
