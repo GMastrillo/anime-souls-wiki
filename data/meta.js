@@ -1106,6 +1106,8 @@ window.WIKI_META = {
   }
 };
 
+
+
 // === 151-HERO META TIERS (BY CLASS & MODE) + BEGINNER GUIDE (1-1 TO 20-50) ===
 window.WIKI_META_151 = {
   version: "2026-12-18 (151 Heroes)",
@@ -1147,3 +1149,27 @@ window.WIKI_META_151 = {
     ]
   }
 };
+
+window.WIKI_META_151.devRules = [
+  {
+    title: "1. Rune Bosses (Lost Forest Hunts) vs Raid Bosses",
+    body: "Rune Bosses are normal fights with real DEF and real element counters (just like campaign bosses). Only Raid Bosses and the World Boss have 0 DEF and ignore elements."
+  },
+  {
+    title: "2. Damage Taken & Damage Reduction Stacking",
+    body: "Different \"takes X% more damage\" types multiply: Exposed (only 1 active; a weaker one replaces a stronger one and resets the timer) × Freeze shatter (+25%) × stacking Curses. Damage reduction and the Tank aura also multiply (nothing is added together)."
+  },
+  {
+    title: "3. Per-Hit Max HP Cap (8% / 2% Arena / 20% Boss)",
+    body: "Order inside a single hit: Tank aura → Damage Reduction → Exposed / shatter → Max HP cap → Shields. Caps every individual hit (not the whole skill), including damage-over-time ticks."
+  },
+  {
+    title: "4. \"Skill Recharges Twice As Fast\" & Speed",
+    body: "Cooldowns run on battle time (real seconds), not turns. The 2× effect halves the cooldown of skills used while it is active (running cooldowns do not speed up). Speed does not shorten cooldowns; it grants more actions so heroes cast sooner once ready."
+  },
+  {
+    title: "5. Permanent & Stacking Debuffs / DoTs",
+    body: "The \"1 DoT per target\" cap only applies to Wound / Burn / Poison ticks (one slot, new replaces old). Per-turn ATK/DEF down and stacking Curses are tracked separately and bypass that rule. Stacking \"more damage taken\" effects work on Raid Bosses; only % HP damage, HP swaps, and \"healing hurts\" are disabled on bosses."
+  }
+];
+

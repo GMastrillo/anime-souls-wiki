@@ -1120,7 +1120,17 @@
             '<img class="guide-img" src="' + esc(up.image) + '" alt="Upcoming Friday Heroes Preview">' +
           '</div>'
         ) : '') +
-      '</div>';
+      '</div>' +
+      ((META_151.devRules && META_151.devRules.length) ? (
+        '<div class="spec-panel" style="margin-top:20px">' +
+          '<h3 class="panel-title">Official Dev Clarifications · Patch 151 Heroes (Dec 18, 2026)</h3>' +
+          '<div class="skills-stack" style="margin-top:10px">' +
+            META_151.devRules.map(function (dr) {
+              return '<div class="starter-card"><strong>' + esc(dr.title) + '</strong><p class="muted-line" style="margin:6px 0 0;line-height:1.5">' + esc(dr.body) + '</p></div>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      ) : '');
 
     updateMathCalculatorReadouts();
   }
