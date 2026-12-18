@@ -1305,3 +1305,27 @@ window.WIKI_META_151.patchNotes = [
   }
 ];
 
+
+window.WIKI_META_151.events = [
+  {
+    id: "double_odds",
+    name: { en: "Double Odds Event", pt: "Evento de Chances em Dobro", es: "Evento de Probabilidades Dobles" },
+    desc: {
+      en: "2x odds on scroll summons, Soul Relic summons and the Prism Chest (from the Dec 18 patch notes).",
+      pt: "Chances em dobro nas invocações de scroll, Soul Relics e no Prism Chest (das notas do patch de 18/12).",
+      es: "Probabilidades x2 en invocaciones de scroll, Soul Relics y el Prism Chest (de las notas del parche del 18/12)."
+    },
+    endsAt: "2026-12-21T01:00:00+01:00"
+  },
+  {
+    id: "world_boss",
+    name: { en: "World Boss: 4 Times a Day", pt: "World Boss: 4 Vezes por Dia", es: "World Boss: 4 Veces al Día" },
+    desc: {
+      en: "World Boss appears every 6 hours: 00:00, 06:00, 12:00 and 18:00 (CET).",
+      pt: "O World Boss aparece a cada 6 horas: 00:00, 06:00, 12:00 e 18:00 (CET).",
+      es: "El World Boss aparece cada 6 horas: 00:00, 06:00, 12:00 y 18:00 (CET)."
+    },
+    schedule: "00:00 · 06:00 · 12:00 · 18:00 CET"
+  }
+];
+window.WIKI_META_151.codes = [];

@@ -58,16 +58,17 @@
   }
 
   /** Sort a hero list copy by index, stars, power, base stats, or community tier. */
-  function sortHeroes(heroes, sortBy) {
+  function sortHeroes(heroes, sortBy, dir) {
     var list = heroes.slice();
     var key = sortBy || 'index';
+    var asc = dir === 'asc';
     list.sort(function (a, b) {
-      if (key === 'stars') return (b.stars - a.stars) || (a.id - b.id);
-      if (key === 'power') return (b.power - a.power) || (a.id - b.id);
-      if (key === 'baseAttack') return (b.stats.attack.base - a.stats.attack.base) || (a.id - b.id);
-      if (key === 'baseHealth') return (b.stats.health.base - a.stats.health.base) || (a.id - b.id);
-      if (key === 'baseDefense') return (b.stats.defense.base - a.stats.defense.base) || (a.id - b.id);
-      if (key === 'baseSpeed') return (b.stats.speed.base - a.stats.speed.base) || (a.id - b.id);
+      if (key === 'stars') return ((asc ? a.stars - b.stars : b.stars - a.stars)) || (a.id - b.id);
+      if (key === 'power') return ((asc ? a.power - b.power : b.power - a.power)) || (a.id - b.id);
+      if (key === 'baseAttack') return ((asc ? a.stats.attack.base - b.stats.attack.base : b.stats.attack.base - a.stats.attack.base)) || (a.id - b.id);
+      if (key === 'baseHealth') return ((asc ? a.stats.health.base - b.stats.health.base : b.stats.health.base - a.stats.health.base)) || (a.id - b.id);
+      if (key === 'baseDefense') return ((asc ? a.stats.defense.base - b.stats.defense.base : b.stats.defense.base - a.stats.defense.base)) || (a.id - b.id);
+      if (key === 'baseSpeed') return ((asc ? a.stats.speed.base - b.stats.speed.base : b.stats.speed.base - a.stats.speed.base)) || (a.id - b.id);
       if (key === 'tier') {
         var ta = TIER_ORDER[a.communityTier] !== undefined ? TIER_ORDER[a.communityTier] : 99;
         var tb = TIER_ORDER[b.communityTier] !== undefined ? TIER_ORDER[b.communityTier] : 99;

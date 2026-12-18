@@ -46,7 +46,11 @@
     tierTab: 'overall',
     tierClassFilter: 'ALL',
     customBrush: 'SSS',
-    customTiers: loadCustomTiers()
+    customTiers: loadCustomTiers(),
+    sortDir: 'desc',
+    tierFilterRole: 'ALL',
+    tierFilterElement: 'ALL',
+    tierFilterRarity: 'ALL'
   };
 
   function tr(key, vars) {
@@ -126,6 +130,14 @@
     return 'var(--tier-' + String(t || 'c').toLowerCase() + ')';
   }
 
+  var MODE_DEFS = [
+    { key: 'campaign', title: 'modeCampaign', sub: 'modeCampaignSub', formation: '1-2-2' },
+    { key: 'pvp', title: 'modePvp', sub: 'modePvpSub', formation: '1-2-2' },
+    { key: 'raid', title: 'modeRaid', sub: 'modeRaidSub', formation: '1-1-1-1-1' },
+    { key: 'abyss', title: 'modeAbyss', sub: 'modeAbyssSub', formation: '1-1-1-1-1' },
+    { key: 'tower', title: 'modeTower', sub: 'modeTowerSub', formation: '1-2-2' }
+  ];
+
   function getHeroes() {
     var merged = Logic.mergeHeroOverrides(BASE_HEROES, state.overrides, HERO_I18N, ui.lang);
     return merged.map(function (h) {
@@ -184,6 +196,17 @@
     if (navHomeLbl) navHomeLbl.textContent = tr('navHome');
     var navPatchesLbl = document.getElementById('nav-lbl-patches');
     if (navPatchesLbl) navPatchesLbl.textContent = tr('navPatches');
+    var navEventsLbl = document.getElementById('nav-lbl-events');
+    if (navEventsLbl) navEventsLbl.textContent = tr('navEvents');
+    var navBegLbl = document.getElementById('nav-lbl-beginner');
+    if (navBegLbl) navBegLbl.textContent = tr('navBeginner');
+    var navGrpMap = { 'nav-grp-general': 'navGroupGeneral', 'nav-grp-database': 'navGroupDatabase', 'nav-grp-tools': 'navGroupTools' };
+    Object.keys(navGrpMap).forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) e.textContent = tr(navGrpMap[id]);
+    });
+    var searchLbl = document.getElementById('sidebar-search-lbl');
+    if (searchLbl) searchLbl.textContent = tr('searchBtn');
     var mobLblKeys = { home: 'mobHome', codex: 'mobCodex', builder: 'mobBuilder', tiers: 'mobTiers', math: 'mobMath', guide: 'mobGuide' };
     document.querySelectorAll('#mobile-bottom-nav .mob-nav-btn').forEach(function (b) {
       var sp = b.querySelector('span');
@@ -281,8 +304,9 @@
       communityTier: ui.communityTier,
       tag: ui.tag
     });
-    var sorted = Logic.sortHeroes(filtered, ui.sort);
+    var sorted = Logic.sortHeroes(filtered, ui.sort, ui.sortDir);
     document.getElementById('results-count').textContent = tr('showingCount', { shown: sorted.length, total: heroes.length });
+    syncUrlState();
 
     var box = document.getElementById('codex-results');
     if (sorted.length === 0) {
@@ -291,6 +315,11 @@
     }
 
     var tagLabels = tr('tags');
+    var sortTh = function (col, label) {
+      var active = ui.sort === col;
+      var arrow = active ? (ui.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+      return '<th class="num-col th-sortable' + (active ? ' is-sorted' : '') + '" data-sort-col="' + col + '" title="' + esc(tr('thSortHint')) + '"><span class="th-sort-inner">' + esc(label) + arrow + '</span></th>';
+    };
     if (ui.codexMode === 'table') {
       box.innerHTML =
         '<div class="table-wrap">' +
@@ -302,10 +331,10 @@
               '<th>' + esc(tr('thClass')) + '</th>' +
               '<th>' + esc(tr('thElement')) + '</th>' +
               '<th>' + esc(tr('thTier')) + '</th>' +
-              '<th class="num-col">' + esc(tr('stats.health')) + '</th>' +
-              '<th class="num-col">' + esc(tr('stats.attack')) + '</th>' +
-              '<th class="num-col">' + esc(tr('stats.defense')) + '</th>' +
-              '<th class="num-col">' + esc(tr('stats.speed')) + '</th>' +
+              sortTh('baseHealth', tr('stats.health')) +
+              sortTh('baseAttack', tr('stats.attack')) +
+              sortTh('baseDefense', tr('stats.defense')) +
+              sortTh('baseSpeed', tr('stats.speed')) +
               '<th></th>' +
             '</tr></thead>' +
             '<tbody>' +
@@ -398,6 +427,52 @@
     }).join('');
 
     var tagLabels = tr('tags');
+    var tierOrdOf = function (tier) { var o = Logic.TIER_ORDER[tier]; return o === undefined ? 9 : o; };
+    var mhMap = META_151.modeHighlights || {};
+    var isModeHero = function (md) { return (mhMap[md.key] || []).indexOf(h.name) !== -1; };
+    var heroModes = MODE_DEFS.filter(isModeHero);
+    var modeChipsHtml = MODE_DEFS.map(function (md) {
+      var on = isModeHero(md);
+      return '<span class="mode-chip' + (on ? ' is-active' : '') + '">' + (on ? '✓ ' : '· ') + esc(tr(md.title)) + '</span>';
+    }).join('');
+    var runeOpts = getRuneOptions();
+    var runeLabelFor = function (id) {
+      for (var i = 0; i < runeOpts.length; i++) { if (runeOpts[i][0] === id) return runeOpts[i][1]; }
+      return id;
+    };
+    var roleRuneMap = { 'Tank': ['ward', 'roleReasonTank'], 'Healer': ['vigor', 'roleReasonHealer'], 'Support': ['swift', 'roleReasonSupport'] };
+    var roleRune = roleRuneMap[h.role] || ['mixed_fp', 'roleReasonDps'];
+    var mechanicsList = (h.tags || []).map(function (t) { return tagLabels[t] || t; }).join(', ');
+    var prosH = [tr('heroTierLine', { tier: h.communityTier })];
+    if (heroModes.length) prosH.push(tr('heroModesLine', { modes: heroModes.map(function (md) { return tr(md.title); }).join(', ') }));
+    if (mechanicsList) prosH.push(tr('heroTagLine', { list: mechanicsList }));
+    var consH = [];
+    if (tierOrdOf(h.communityTier) >= 4) consH.push(tr('heroWatchLowTier'));
+    if (!heroModes.length) consH.push(tr('heroWatchNoHighlights'));
+    var tagSet = {};
+    (h.tags || []).forEach(function (t) { tagSet[t] = true; });
+    if (!tagSet.shield && !tagSet.heal && !tagSet.damage_reduction) consH.push(tr('heroWatchNoDefense'));
+    if (!tagSet.cc) consH.push(tr('heroWatchNoCc'));
+    if (!consH.length) consH.push(tr('heroOkBalanced'));
+    var synergyHeroes = heroes.filter(function (x) { return x.element === h.element && x.id !== h.id; }).sort(function (a, b) {
+      return (tierOrdOf(a.communityTier) - tierOrdOf(b.communityTier)) || (a.id - b.id);
+    }).slice(0, 6);
+    var synergyHtml = synergyHeroes.map(function (x) {
+      return '<button type="button" class="tier-hero-chip" data-open-hero="' + x.id + '"><img src="' + esc(x.portrait) + '" alt="' + esc(x.name) + '" loading="lazy"><span>' + esc(x.name) + '</span></button>';
+    }).join('');
+    var lastPatchH = (META_151.patchNotes || [])[0];
+    var updatedLineH = lastPatchH ? ((META_151.version || '') + ' · ' + lastPatchH.date) : (META_151.version || '');
+    var quickPanelHtml =
+      '<div class="spec-panel quick-panel">' +
+        '<div class="spec-panel-head"><h3 class="panel-title">' + esc(tr('heroQuickTitle')) + '</h3><span class="muted-line">' + esc(updatedLineH) + '</span></div>' +
+        '<div class="quick-block"><div class="field-label">' + esc(tr('heroModesTitle')) + '</div><div class="mode-chip-row">' + modeChipsHtml + '</div></div>' +
+        '<div class="quick-cols">' +
+          '<div class="quick-block"><div class="field-label stat-up">' + esc(tr('heroProsTitle')) + '</div><ul class="quick-list">' + prosH.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="quick-block"><div class="field-label">' + esc(tr('heroConsTitle')) + '</div><ul class="quick-list quick-list-warn">' + consH.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' +
+        '</div>' +
+        '<div class="quick-block"><div class="field-label">' + esc(tr('heroRunesTitle')) + '</div><div class="rune-suggest"><span class="mini-tag">' + esc(runeLabelFor(roleRune[0])) + '</span><span class="muted-line">' + esc(tr(roleRune[1])) + '</span></div><p class="muted-line" style="margin:4px 0 0">' + esc(tr('heroRunesNote')) + '</p></div>' +
+        '<div class="quick-block"><div class="field-label">' + esc(tr('heroSynergyTitle')) + '</div><p class="muted-line" style="margin:2px 0 8px">' + esc(tr('heroSynergyNote')) + '</p><div class="tier-chips-grid">' + synergyHtml + '</div></div>' +
+      '</div>';
     var skillsHtml = h.displaySkills.map(function (sk) {
       var desc = ui.showEnSkill ? sk.enDesc : sk.desc;
       return (
@@ -443,7 +518,7 @@
               '<span class="meta-chip" style="color:' + elementVar(h.element) + '">' + esc(h.element) + '</span>' +
             '</div>' +
             renderStarsHtml(h) +
-            '<div class="tabular-num muted-line">#' + String(h.id).padStart(3, '0') + ' · Power ' + fmtNum(h.power) + ' · Lv ' + h.level + '</div>' +
+            '<div class="tabular-num muted-line">#' + String(h.id).padStart(3, '0') + ' · ' + esc(tr('powerLabel')) + ' ' + fmtNum(h.power) + ' · Lv ' + h.level + '</div>' +
             '<div class="card-tags">' + h.tags.map(function (t) { return '<span class="mini-tag">' + esc(tagLabels[t] || t) + '</span>'; }).join('') + '</div>' +
             '<div class="action-row">' +
               '<button type="button" class="btn-primary" id="btn-detail-owned">' + esc(h.owned ? tr('unmarkOwned') : tr('markOwned')) + '</button>' +
@@ -470,6 +545,8 @@
             '</div>' +
             '<div class="stats-grid">' + statsHtml + '</div>' +
           '</div>' +
+
+          quickPanelHtml +
 
           '<div class="spec-panel">' +
             '<div class="spec-panel-head">' +
@@ -537,7 +614,7 @@
               '<span class="meta-chip" style="color:' + elementVar(h.element) + '">' + esc(h.element) + '</span>' +
               '<span class="tier-chip" style="color:' + tierVar(h.communityTier) + '">' + esc(h.communityTier) + '</span>' +
             '</div>' +
-            '<div class="muted-line tabular-num">Lv ' + h.level + ' · Power ' + fmtNum(h.power) + '</div>' +
+            '<div class="muted-line tabular-num">Lv ' + h.level + ' · ' + esc(tr('powerLabel')) + ' ' + fmtNum(h.power) + '</div>' +
           '</div>' +
         '</div>'
       );
@@ -1460,63 +1537,96 @@
     var descMap = tr('tierDesc');
     var tiers = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F'];
     var roles = ['ALL', 'Tank', 'Melee DPS', 'Ranged DPS', 'Mage DPS', 'Assassin', 'Support', 'Healer'];
+    var mh = META_151.modeHighlights || {};
 
     var tabBar =
       '<div class="segmented tier-subtabs" role="tablist" aria-label="Tier views">' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'overall' ? ' is-active' : '') + '" data-tier-tab="overall">' + esc(tr('tierTabOverall')) + ' (' + heroes.length + ')</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'class' ? ' is-active' : '') + '" data-tier-tab="class">' + esc(tr('tierTabClass')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'modes' ? ' is-active' : '') + '" data-tier-tab="modes">' + esc(tr('tierTabModes')) + '</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'teams' ? ' is-active' : '') + '" data-tier-tab="teams">' + esc(tr('tierTabTeams')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'custom' ? ' is-active' : '') + '" data-tier-tab="custom">' + esc(tr('tierTabCustom')) + '</button>' +
       '</div>';
 
     var bodyHtml = '';
+    var lastPatch = (META_151.patchNotes || [])[0] || null;
+    var updatedDate = lastPatch ? lastPatch.date : (META_151.version || META.version || '');
+    var groupForTier = function (t) {
+      if (t === 'SSS' || t === 'SS') return 'tierGroupMeta';
+      if (t === 'S' || t === 'A') return 'tierGroupGood';
+      return 'tierGroupOff';
+    };
+    var infoHtml =
+      '<details class="spec-panel tier-info">' +
+        '<summary>' + esc(tr('tierInfoTitle')) + '</summary>' +
+        '<p class="muted-line">' + esc(tr('tierInfo1')) + '</p>' +
+        '<p class="muted-line">' + esc(tr('tierInfo2')) + '</p>' +
+        '<p class="muted-line">' + esc(tr('tierInfo3')) + '</p>' +
+        '<p class="muted-line">' + esc(tr('tierLastUpdated', { date: updatedDate })) + '</p>' +
+        ((META_151.patchNotes || []).length ? '<h4 class="sub-panel-title">' + esc(tr('tierChangelogTitle')) + '</h4><ul class="home-patch-list">' + META_151.patchNotes.slice(0, 3).map(function (pn) { return '<li><strong>' + esc(pn.date) + ':</strong> ' + esc(pn.title) + '</li>'; }).join('') + '</ul>' : '') +
+      '</details>';
 
     if (ui.tierTab === 'overall' || ui.tierTab === 'class') {
-      var filterBar = ui.tierTab === 'class' ? (
+      var roleListT = uniqueField(heroes, 'role', ['Tank', 'Healer', 'Support', 'Melee DPS', 'Ranged DPS', 'Mage DPS', 'Assassin']);
+      var elListT = uniqueField(heroes, 'element', (META.elements || []).map(function (e) { return e.id; }));
+      var rarListT = uniqueField(heroes, 'baseRarity', ['Unusual', 'Secret', 'Limited', 'Divine', 'Mythic', 'Legendary', 'Epic', 'Rare']);
+      var selOpts = function (arr, cur) {
+        return [['ALL', tr('allOpt')]].concat(arr.map(function (x) { return [x, x]; })).map(function (p) {
+          return '<option value="' + esc(p[0]) + '"' + (p[0] === cur ? ' selected' : '') + '>' + esc(p[1]) + '</option>';
+        }).join('');
+      };
+      var classChips = ui.tierTab === 'class' ? (
         '<div class="tier-class-chips">' +
           roles.map(function (r) {
-            return '<button type="button" class="tag-chip' + (ui.tierClassFilter === r ? ' is-active' : '') + '" data-tier-class="' + esc(r) + '">' + esc(r === 'ALL' ? 'All Classes' : r) + '</button>';
+            return '<button type="button" class="tag-chip' + (ui.tierClassFilter === r ? ' is-active' : '') + '" data-tier-class="' + esc(r) + '">' + esc(r === 'ALL' ? tr('allOpt') : r) + '</button>';
           }).join('') +
         '</div>'
       ) : '';
+      var hasTierFilters = (ui.tierTab === 'overall' && ui.tierFilterRole !== 'ALL') || ui.tierFilterElement !== 'ALL' || ui.tierFilterRarity !== 'ALL';
+      var filterBar = classChips +
+        '<div class="facets-row tier-filter-row">' +
+          (ui.tierTab === 'overall' ? '<label class="select-field"><span class="field-label">' + esc(tr('roleLabel')) + '</span><select id="tier-filter-role">' + selOpts(roleListT, ui.tierFilterRole) + '</select></label>' : '') +
+          '<label class="select-field"><span class="field-label">' + esc(tr('elementLabel')) + '</span><select id="tier-filter-element">' + selOpts(elListT, ui.tierFilterElement) + '</select></label>' +
+          '<label class="select-field"><span class="field-label">' + esc(tr('rarityLabel')) + '</span><select id="tier-filter-rarity">' + selOpts(rarListT, ui.tierFilterRarity) + '</select></label>' +
+          (hasTierFilters ? '<button type="button" class="btn-ghost" id="btn-tier-clear-filters">' + esc(tr('clearFilters')) + '</button>' : '') +
+        '</div>';
 
-      var pool = ui.tierTab === 'class' && ui.tierClassFilter !== 'ALL'
-        ? heroes.filter(function (h) { return h.role === ui.tierClassFilter; })
-        : heroes;
+      var pool = heroes.filter(function (h) {
+        if (ui.tierTab === 'class' && ui.tierClassFilter !== 'ALL' && h.role !== ui.tierClassFilter) return false;
+        if (ui.tierTab === 'overall' && ui.tierFilterRole !== 'ALL' && h.role !== ui.tierFilterRole) return false;
+        if (ui.tierFilterElement !== 'ALL' && h.element !== ui.tierFilterElement) return false;
+        if (ui.tierFilterRarity !== 'ALL' && h.baseRarity !== ui.tierFilterRarity) return false;
+        return true;
+      });
 
-      bodyHtml = filterBar + tiers.map(function (t) {
-        var grp = pool.filter(function (h) { return getEffectiveTier(h) === t; });
-        if (ui.tierTab === 'class' && !grp.length) return '';
-        return (
-          '<div class="tier-band">' +
-            '<div class="tier-band-head" style="--tier-color:' + tierVar(t) + '">' +
-              '<span class="tier-band-letter">' + t + '</span>' +
-              '<span class="tier-band-desc">' + esc(descMap[t] || '') + '</span>' +
-              '<span class="tabular-num muted-line">' + grp.length + '</span>' +
-            '</div>' +
-            '<div class="tier-chips-grid">' +
-              grp.map(function (h) {
-                return (
-                  '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '">' +
-                    '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
-                    '<span>' + esc(h.name) + '</span>' +
-                  '</button>'
-                );
-              }).join('') +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
+      bodyHtml = infoHtml + filterBar + (pool.length === 0
+        ? '<div class="empty-state">' + esc(tr('emptyCodex')) + '</div>'
+        : tiers.map(function (t) {
+            var grp = pool.filter(function (h) { return getEffectiveTier(h) === t; });
+            if ((ui.tierTab === 'class' && ui.tierClassFilter !== 'ALL') && !grp.length) return '';
+            return (
+              '<div class="tier-band">' +
+                '<div class="tier-band-head" style="--tier-color:' + tierVar(t) + '">' +
+                  '<span class="tier-band-letter">' + t + '</span>' +
+                  '<span class="tier-band-tag">' + esc(tr(groupForTier(t))) + '</span>' +
+                  '<span class="tier-band-desc">' + esc(descMap[t] || '') + '</span>' +
+                  '<span class="tabular-num muted-line">' + grp.length + '</span>' +
+                '</div>' +
+                '<div class="tier-chips-grid">' +
+                  (grp.length ? grp.map(function (h) {
+                    return (
+                      '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '">' +
+                        '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
+                        '<span>' + esc(h.name) + '</span>' +
+                      '</button>'
+                    );
+                  }).join('') : '<span class="muted-line tier-band-empty">—</span>') +
+                '</div>' +
+              '</div>'
+            );
+          }).join(''));
     } else if (ui.tierTab === 'modes') {
-      var mh = META_151.modeHighlights || {};
-      var modeDefs = [
-        { key: 'campaign', title: 'Campaign (1-2-2)', sub: 'Progression, survival & anti-shield' },
-        { key: 'pvp', title: 'PvP / Arena (1-2-2)', sub: 'Burst, anti-revive & CC immunity' },
-        { key: 'raid', title: 'Raid Boss (1-1-1-1-1)', sub: '90s DPS, vulnerability & haste' },
-        { key: 'abyss', title: 'Abyss (1-1-1-1-1)', sub: 'High DEF enemies & sustain' },
-        { key: 'tower', title: 'The Tower (1-2-2)', sub: 'Fast clear & elemental safety' }
-      ];
-      bodyHtml = '<div class="mode-cards-grid">' + modeDefs.map(function (md) {
+      bodyHtml = infoHtml + '<div class="mode-cards-grid">' + MODE_DEFS.map(function (md) {
         var names = mh[md.key] || [];
         var chips = names.map(function (nm) {
           var h = heroes.find(function (x) { return x.name === nm; });
@@ -1530,12 +1640,61 @@
         }).join('');
         return (
           '<div class="spec-panel mode-card">' +
-            '<h3 class="panel-title">' + esc(md.title) + '</h3>' +
-            '<p class="muted-line" style="margin:2px 0 12px">' + esc(md.sub) + '</p>' +
+            '<h3 class="panel-title">' + esc(tr(md.title)) + '</h3>' +
+            '<p class="muted-line" style="margin:2px 0 12px">' + esc(tr(md.sub)) + '</p>' +
             '<div class="tier-chips-grid">' + chips + '</div>' +
           '</div>'
         );
       }).join('') + '</div>';
+    } else if (ui.tierTab === 'teams') {
+      var avgGrade = function (grp) {
+        if (!grp.length) return '-';
+        var sum = 0;
+        grp.forEach(function (h) { var o = Logic.TIER_ORDER[getEffectiveTier(h)]; sum += (o === undefined ? 6 : o); });
+        return tiers[Math.round(sum / grp.length)] || '-';
+      };
+      var findHeroByName = function (nm) { return heroes.find(function (x) { return x.name === nm; }); };
+      var teamCard = function (team) {
+        var chips = team.heroes.map(function (h) {
+          return '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>';
+        }).join('');
+        return '<div class="spec-panel team-card">' +
+          '<div class="team-card-head"><h3 class="panel-title">' + esc(team.title) + '</h3>' +
+            (team.bond ? '<span class="nav-badge">' + esc(team.bond) + '</span>' : '') +
+            '<span class="mini-tag">' + esc(tr('avgStrength', { grade: team.grade })) + '</span>' +
+          '</div>' +
+          '<div class="tier-chips-grid team-chips">' + chips + '</div>' +
+          '<div class="action-row team-card-foot"><button type="button" class="btn-primary" data-load-team="' + team.ids.join(',') + '" data-team-formation="' + team.formation + '">' + esc(tr('openInBuilder')) + '</button></div>' +
+        '</div>';
+      };
+      var starterTeams = ((META_151.beginnerGuide && META_151.beginnerGuide.starterTemplates) || []).map(function (st) {
+        var grp = (st.heroes || []).map(findHeroByName).filter(Boolean);
+        return { title: st.name, bond: st.bond || '', heroes: grp, ids: grp.map(function (h) { return h.id; }), formation: '1-2-2', grade: avgGrade(grp) };
+      });
+      var modeTeams = MODE_DEFS.map(function (md) {
+        var list = (mh[md.key] || []).map(findHeroByName).filter(Boolean);
+        var picked = [];
+        var take = function (pred) {
+          for (var i = 0; i < list.length && picked.length < 5; i++) {
+            if (picked.indexOf(list[i]) === -1 && pred(list[i])) { picked.push(list[i]); break; }
+          }
+        };
+        take(function (h) { return h.role === 'Tank'; });
+        take(function (h) { return h.role === 'Healer'; });
+        take(function (h) { return ['Melee DPS', 'Ranged DPS', 'Mage DPS', 'Assassin'].indexOf(h.role) !== -1; });
+        take(function (h) { return h.role === 'Support'; });
+        list.forEach(function (h) { if (picked.length < 5 && picked.indexOf(h) === -1) picked.push(h); });
+        picked.sort(function (a, b) {
+          var pa = a.role === 'Tank' ? 0 : (a.role === 'Healer' ? 2 : 1);
+          var pb = b.role === 'Tank' ? 0 : (b.role === 'Healer' ? 2 : 1);
+          return pa - pb;
+        });
+        return { title: tr(md.title), bond: '', heroes: picked, ids: picked.map(function (h) { return h.id; }), formation: md.formation, grade: avgGrade(picked) };
+      });
+      bodyHtml = infoHtml +
+        '<p class="page-sub tier-teams-sub">' + esc(tr('tierTeamsSub')) + '</p>' +
+        '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsStarter')) + '</h3><div class="teams-grid">' + starterTeams.map(teamCard).join('') + '</div></section>' +
+        '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsModes')) + '</h3><p class="muted-line" style="margin:0 0 12px">' + esc(tr('tierTeamsModeNote')) + '</p><div class="teams-grid">' + modeTeams.map(teamCard).join('') + '</div></section>';
     } else if (ui.tierTab === 'custom') {
       var brushes = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F', 'NONE'];
       var toolbar =
@@ -1572,6 +1731,7 @@
           '<div class="tier-band">' +
             '<div class="tier-band-head" style="--tier-color:' + tierVar(t) + '">' +
               '<span class="tier-band-letter">' + t + '</span>' +
+              '<span class="tier-band-tag">' + esc(tr(groupForTier(t))) + '</span>' +
               '<span class="tier-band-desc">' + esc(descMap[t] || '') + '</span>' +
               '<span class="tabular-num muted-line">' + grp.length + '</span>' +
             '</div>' +
@@ -1611,6 +1771,7 @@
     document.getElementById('tiers-body').innerHTML =
       '<div class="page-head"><div><h2 class="page-title">' + esc(tr('tiersHeading')) + '</h2><p class="page-sub">' + esc(tr('tiersSub')) + ' · ' + esc(tr('tiersUpdated', { n: heroes.length })) + '</p></div>' + tabBar + '</div>' +
       bodyHtml;
+    syncUrlState();
   }
 
   function renderGuide() {
@@ -1636,9 +1797,9 @@
       '</table>';
 
     var raritiesTableHtml = rRarities ? (
-      '<h4 class="sub-panel-title" style="margin-top:16px">Runes at +10 (By Rarity · No Set Bonus)</h4>' +
+      '<h4 class="sub-panel-title" style="margin-top:16px">' + esc(tr('runesMetaTitle')) + '</h4>' +
       '<div class="table-wrap"><table class="codex-table">' +
-        '<thead><tr><th>Rarity</th><th>Fury/Ward/Vigor (x1)</th><th>x7</th><th>Precision/Swift (x1)</th><th>x7</th></tr></thead>' +
+        '<thead><tr><th>' + esc(tr('thRarity')) + '</th><th>Fury/Ward/Vigor (x1)</th><th>x7</th><th>Precision/Swift (x1)</th><th>x7</th></tr></thead>' +
         '<tbody>' + rRarities + '</tbody>' +
       '</table></div>'
     ) : '';
@@ -1657,7 +1818,7 @@
         '<img src="' + esc(secPet.image) + '" alt="' + esc(secPet.name) + '">' +
         '<div>' +
           '<div class="panel-title">' + esc(secPet.name) + ' · ' + esc(secPet.rarity) + ' <span class="nav-badge">' + esc(secPet.maxLevel) + '</span></div>' +
-          '<div class="muted-line">' + esc(secPet.subtitle) + ' · Every hero: ' + esc(secPet.buffs.map(function (b) { return b.value + ' ' + b.stat; }).join(' · ')) + '</div>' +
+          '<div class="muted-line">' + esc(secPet.subtitle) + ' · ' + esc(tr('everyHero', { list: secPet.buffs.map(function (b) { return b.value + ' ' + b.stat; }).join(' · ') })) + '</div>' +
         '</div>' +
       '</div>'
     ) : '';
@@ -1689,7 +1850,7 @@
           '<div class="stats-grid">' + eggsHtml + '</div>' +
         '</div>' +
         '<div class="spec-panel">' +
-          '<h3 class="panel-title">Pet Nest Preview</h3>' +
+          '<h3 class="panel-title">' + esc(tr('petNestPreview')) + '</h3>' +
           '<img class="guide-img" src="' + esc(pets.screenshot || 'pets/pet_eggs.jpg') + '" alt="Pet Nest Eggs Overview">' +
           '<p class="muted-line" style="margin-top:8px">' + esc((pets.pityNote && (pets.pityNote[ui.lang] || pets.pityNote.en)) || '') + '</p>' +
         '</div>' +
@@ -1707,7 +1868,7 @@
     var outMult = document.getElementById('calc-out-mult');
     if (outTaken) outTaken.textContent = takenPct.toFixed(1) + '%';
     if (outMit) outMit.textContent = mitPct.toFixed(1) + '%';
-    if (outMult) outMult.textContent = 'x' + mult.toFixed(3) + ' (+' + (prec * 10) + ' Crit Rate pts)';
+    if (outMult) outMult.textContent = 'x' + mult.toFixed(3) + ' (' + tr('calcCritPts', { n: prec * 10 }) + ')';
   }
 
   function renderCombatMath() {
@@ -1787,7 +1948,7 @@
         '<div class="spec-panel">' +
           '<h3 class="panel-title">' + esc(tr('mathDefCurveTitle')) + '</h3>' +
           '<pre class="math-code">' + esc(cm.defFormulaCode || '') + '</pre>' +
-          '<div class="table-wrap" style="margin-bottom:8px"><table class="codex-table"><thead><tr><th>HP</th><th>DEF</th><th>Taken</th></tr></thead><tbody>' + defRows + '</tbody></table></div>' +
+          '<div class="table-wrap" style="margin-bottom:8px"><table class="codex-table"><thead><tr><th>HP</th><th>DEF</th><th>' + esc(tr('thTaken')) + '</th></tr></thead><tbody>' + defRows + '</tbody></table></div>' +
           '<p class="lore-copy">' + esc(tr('mathDefRuleNote')) + '</p>' +
         '</div>' +
       '</div>' +
@@ -1795,7 +1956,7 @@
       '<div class="spec-panel" style="margin-bottom:16px">' +
         '<h3 class="panel-title">' + esc(tr('mathRaidTitle')) + '</h3>' +
         '<p class="page-sub" style="margin-bottom:12px">' + esc(tr('mathRaidSub')) + '</p>' +
-        '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Effect</th><th>Status</th><th>Detail</th></tr></thead><tbody>' + raidRows + '</tbody></table></div>' +
+        '<div class="table-wrap"><table class="codex-table"><thead><tr><th>' + esc(tr('thEffect')) + '</th><th>' + esc(tr('thStatus')) + '</th><th>' + esc(tr('thDetail')) + '</th></tr></thead><tbody>' + raidRows + '</tbody></table></div>' +
       '</div>' +
 
       '<div class="guide-split" style="margin-bottom:16px">' +
@@ -1804,7 +1965,7 @@
           '<pre class="math-code">' + esc(cm.speedFormulaCode || '') + '</pre>' +
           '<p class="lore-copy" style="margin-bottom:12px">' + esc(tr('mathSpeedNote')) + '</p>' +
           '<div class="skills-stack" style="margin-bottom:12px">' + energyRows + '</div>' +
-          '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Speed (Elowen 90s)</th><th>Turn</th><th>Basics</th><th>Actives</th><th>Ults</th></tr></thead><tbody>' + elowenRows + '</tbody></table></div>' +
+          '<div class="table-wrap"><table class="codex-table"><thead><tr><th>' + esc(tr('thSpeedElowen')) + '</th><th>' + esc(tr('thTurn')) + '</th><th>' + esc(tr('thBasics')) + '</th><th>' + esc(tr('thActives')) + '</th><th>' + esc(tr('thUlts')) + '</th></tr></thead><tbody>' + elowenRows + '</tbody></table></div>' +
         '</div>' +
         '<div class="spec-panel">' +
           '<h3 class="panel-title">' + esc(tr('mathStatHealTitle')) + '</h3>' +
@@ -1818,15 +1979,15 @@
       '<div class="spec-panel" style="margin-bottom:16px">' +
         '<h3 class="panel-title">' + esc(tr('mathElementsTitle')) + '</h3>' +
         '<p class="page-sub" style="margin-bottom:12px">' + esc(tr('mathElemCycleNote')) + '</p>' +
-        '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>Element</th><th>Resists (-30%)</th><th>Bond Stat (Element Only)</th><th>2 / 3 / 4+</th></tr></thead><tbody>' + elBondsRows + '</tbody></table></div>' +
-        '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>Combo Bond (Whole Team)</th><th>Requirement</th><th>Bonus</th></tr></thead><tbody>' + comboRows + '</tbody></table></div>' +
+        '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('elementLabel')) + '</th><th>' + esc(tr('thResists')) + '</th><th>' + esc(tr('thBondStat')) + '</th><th>' + esc(tr('thBondTiers')) + '</th></tr></thead><tbody>' + elBondsRows + '</tbody></table></div>' +
+        '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('thComboBond')) + '</th><th>' + esc(tr('thRequirement')) + '</th><th>' + esc(tr('thBonus')) + '</th></tr></thead><tbody>' + comboRows + '</tbody></table></div>' +
         '<div class="skills-stack">' + modesHtml + '</div>' +
       '</div>' +
 
       '<div class="guide-split">' +
         '<div class="spec-panel">' +
           '<h3 class="panel-title">' + esc(tr('mathRolesTitle')) + '</h3>' +
-          '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Role</th><th class="num-col">HP</th><th class="num-col">ATK</th><th class="num-col">DEF</th><th class="num-col">SPD</th><th class="num-col">CR</th><th class="num-col">CD</th></tr></thead><tbody>' + roleRows + '</tbody></table></div>' +
+          '<div class="table-wrap"><table class="codex-table"><thead><tr><th>' + esc(tr('thRole')) + '</th><th class="num-col">HP</th><th class="num-col">ATK</th><th class="num-col">DEF</th><th class="num-col">SPD</th><th class="num-col">CR</th><th class="num-col">CD</th></tr></thead><tbody>' + roleRows + '</tbody></table></div>' +
         '</div>' +
         (up.image ? (
           '<div class="spec-panel">' +
@@ -1838,7 +1999,7 @@
       '</div>' +
       ((META_151.devRules && META_151.devRules.length) ? (
         '<div class="spec-panel" style="margin-top:20px">' +
-          '<h3 class="panel-title">Official Dev Clarifications · Patch 151 Heroes (Dec 18, 2026)</h3>' +
+          '<h3 class="panel-title">' + esc(tr('devClarTitle')) + '</h3>' +
           '<div class="skills-stack" style="margin-top:10px">' +
             META_151.devRules.map(function (dr) {
               return '<div class="starter-card"><strong>' + esc(dr.title) + '</strong><p class="muted-line" style="margin:6px 0 0;line-height:1.5">' + esc(dr.body) + '</p></div>';
@@ -1857,12 +2018,12 @@
     if (!el) return;
 
     var portals = [
-      { view: 'codex', img: 'assets/banners/hero_town.jpg', badge: '151', title: 'Hero Codex', desc: 'Stats, skills, elements, roles & full hero sheets.' },
-      { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: 'Tier Lists & Custom Maker', desc: 'Overall, By Class, By Mode & tap-to-assign custom tiers.' },
-      { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: 'Team Builder', desc: 'Test 1-2-2 & 1-1-1-1-1 squads with live Bonds & Tank Aura.' },
-      { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: 'Combat Math', desc: 'Official dev formulas, DEF calculator & patch clarifications.' },
-      { view: 'beginner', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: 'Beginner Guide', desc: 'Stage 1-1 to 20-50 roadmap, UP priority & starter squads.' },
-      { view: 'guide', img: 'assets/banners/hero_town.jpg', badge: 'x7', title: 'Runes & Pets', desc: 'Rune tables (+10 by rarity), Pet Nest odds & Egg costs.' }
+      { view: 'codex', img: 'assets/banners/hero_town.jpg', badge: '151', title: tr('portalCodexTitle'), desc: tr('portalCodexDesc') },
+      { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: tr('portalTiersTitle'), desc: tr('portalTiersDesc') },
+      { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: tr('portalBuilderTitle'), desc: tr('portalBuilderDesc') },
+      { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: tr('portalMathTitle'), desc: tr('portalMathDesc') },
+      { view: 'beginner', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: tr('portalBeginnerTitle'), desc: tr('portalBeginnerDesc') },
+      { view: 'guide', img: 'assets/banners/hero_town.jpg', badge: 'x7', title: tr('portalGuideTitle'), desc: tr('portalGuideDesc') }
     ];
 
     var newest = heroes.slice(-8).reverse();
@@ -1871,25 +2032,25 @@
       '<div class="home-hero">' +
         '<img class="home-hero-bg" src="assets/banners/hero_group.jpg" alt="Anime Souls official key art">' +
         '<div class="home-hero-overlay">' +
-          '<span class="home-kicker">COMMUNITY WIKI · PATCH 151 HEROES</span>' +
-          '<h2 class="home-title">Anime Souls Wiki</h2>' +
-          '<p class="home-lead">Everything you need in one fast, mobile-first hub: all 151 heroes, official dev Combat Math, Tier Lists, Team Builder, and beginner guide up to Stage 20-50.</p>' +
+          '<span class="home-kicker">' + esc(tr('homeKicker')) + '</span>' +
+          '<h2 class="home-title">' + esc(tr('homeTitle')) + '</h2>' +
+          '<p class="home-lead">' + esc(tr('homeLead')) + '</p>' +
           '<div class="home-cta-row">' +
-            '<button type="button" class="btn-primary home-btn-lg" data-view="codex">Explore 151 Heroes</button>' +
-            '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">Play on Roblox</a>' +
-            '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">Join Discord</a>' +
+            '<button type="button" class="btn-primary home-btn-lg" data-view="codex">' + esc(tr('homeExplore')) + '</button>' +
+            '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">' + esc(tr('homePlayRoblox')) + '</a>' +
+            '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">' + esc(tr('homeJoinDiscord')) + '</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="home-stats-strip">' +
-        '<div class="home-stat"><strong>151</strong><span>Total Heroes</span></div>' +
-        '<div class="home-stat"><strong>7</strong><span>Classes</span></div>' +
-        '<div class="home-stat"><strong>6</strong><span>Elements</span></div>' +
-        '<div class="home-stat"><strong>8</strong><span>Rarities</span></div>' +
+        '<div class="home-stat"><strong>' + heroes.length + '</strong><span>' + esc(tr('statHeroes')) + '</span></div>' +
+        '<div class="home-stat"><strong>7</strong><span>' + esc(tr('statClasses')) + '</span></div>' +
+        '<div class="home-stat"><strong>6</strong><span>' + esc(tr('statElements')) + '</span></div>' +
+        '<div class="home-stat"><strong>8</strong><span>' + esc(tr('statRarities')) + '</span></div>' +
       '</div>' +
 
-      '<div class="home-section-head"><h3>Quick Navigation</h3><span class="muted-line">Jump straight into any tool</span></div>' +
+      '<div class="home-section-head"><h3>' + esc(tr('homeQuickNav')) + '</h3><span class="muted-line">' + esc(tr('homeQuickNavSub')) + '</span></div>' +
       '<div class="home-portal-grid">' +
         portals.map(function (p) {
           return (
@@ -1907,7 +2068,7 @@
         }).join('') +
       '</div>' +
 
-      '<div class="home-section-head"><h3>Featured New Heroes (Patch Dec 18)</h3><button type="button" class="btn-ghost" data-view="codex">View all</button></div>' +
+      '<div class="home-section-head"><h3>' + esc(tr('homeFeatured')) + '</h3><button type="button" class="btn-ghost" data-view="codex">' + esc(tr('viewAll')) + '</button></div>' +
       '<div class="home-new-strip">' +
         newest.map(function (h) {
           return (
@@ -1922,20 +2083,20 @@
       '<div class="spec-panel home-links-panel">' +
         '<div class="home-links-grid">' +
           '<div>' +
-            '<h3 class="panel-title">Latest Patch Highlights</h3>' +
+            '<h3 class="panel-title">' + esc(tr('homePatchTitle')) + '</h3>' +
             '<ul class="home-patch-list">' +
-              '<li><strong>Winter Update (Dec 15):</strong> Chapters 31–50, Co-op EXTREME, Draft Arena, Hunts VI–X &amp; Advent Calendar.</li>' +
-              '<li><strong>+20 New Heroes:</strong> 4 Unusuals, 4 Secrets, 7 Divines, 5 Mythics + <strong>Limited</strong> rarity (151 total).</li>' +
-              '<li><strong>Official Combat Math:</strong> Rune Bosses use real DEF &amp; elements; Exposed × Freeze × Curses multiply!</li>' +
+              '<li>' + tr('homePatch1') + '</li>' +
+              '<li>' + tr('homePatch2') + '</li>' +
+              '<li>' + tr('homePatch3') + '</li>' +
             '</ul>' +
-            '<button type="button" class="btn-ghost" data-view="patches" style="margin-top:12px">Read Full Patch Notes →</button>' +
+            '<button type="button" class="btn-ghost" data-view="patches" style="margin-top:12px">' + esc(tr('homeReadPatches')) + '</button>' +
           '</div>' +
           '<div class="home-community-box">' +
-            '<h3 class="panel-title">Official Links</h3>' +
-            '<p class="muted-line" style="margin:6px 0 12px">Play the game on Roblox or join the community Discord for updates and discussions.</p>' +
+            '<h3 class="panel-title">' + esc(tr('homeOfficialTitle')) + '</h3>' +
+            '<p class="muted-line" style="margin:6px 0 12px">' + esc(tr('homeOfficialDesc')) + '</p>' +
             '<div class="action-row" style="flex-direction:column;align-items:stretch">' +
-              '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">Open Anime Souls on Roblox ↗</a>' +
-              '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">Join Official Discord ↗</a>' +
+              '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">' + esc(tr('homeRobloxBtn')) + '</a>' +
+              '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">' + esc(tr('homeDiscordBtn')) + '</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1977,10 +2138,10 @@
     }).join('');
 
     document.getElementById('beginner-body').innerHTML =
-      '<div class="page-head"><div><h2 class="page-title">Beginner Progression Guide</h2><p class="page-sub">Roadmap, UP priority &amp; early templates for ' + esc(bg.cap) + ' (no endgame comps spoiled).</p></div></div>' +
-      '<div class="guide-callout" style="margin-bottom:18px"><strong>Key Milestones:</strong> ' + esc(bg.unlockNote) + '</div>' +
-      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">UP Priority</h3><div class="up-priority-grid" style="margin-top:12px">' + upHtml + '</div></div>' +
-      '<div class="spec-panel"><h3 class="panel-title">Starter Templates (Up to Stage 20-50)</h3><div class="starter-templates-grid" style="margin-top:12px">' + templatesHtml + '</div></div>';
+      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('beginnerHeading')) + '</h2><p class="page-sub">' + esc(tr('beginnerSub', { cap: bg.cap })) + '</p></div></div>' +
+      '<div class="guide-callout" style="margin-bottom:18px"><strong>' + esc(tr('beginnerMilestones')) + '</strong> ' + esc(bg.unlockNote) + '</div>' +
+      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3><div class="up-priority-grid" style="margin-top:12px">' + upHtml + '</div></div>' +
+      '<div class="spec-panel"><h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3><div class="starter-templates-grid" style="margin-top:12px">' + templatesHtml + '</div></div>';
   }
 
   function renderPatches() {
@@ -2011,8 +2172,8 @@
     }).join('');
 
     document.getElementById('patches-body').innerHTML =
-      '<div class="page-head"><div><h2 class="page-title">Patch Notes</h2><p class="page-sub">Official Anime Souls update log and upcoming features.</p></div></div>' +
-      (cards || '<p class="muted-line">No patch notes yet.</p>');
+      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('patchesHeading')) + '</h2><p class="page-sub">' + esc(tr('patchesSub')) + '</p></div></div>' +
+      (cards || '<p class="muted-line">' + esc(tr('patchesEmpty')) + '</p>');
   }
 
   function switchView(viewName) {
@@ -2038,6 +2199,8 @@
     else if (viewName === 'guide') renderGuide();
     else if (viewName === 'beginner') renderBeginnerGuide();
     else if (viewName === 'patches') renderPatches();
+    else if (viewName === 'events') renderEvents();
+    syncUrlState();
     if (window.WikiMotion && window.WikiMotion.onViewChange) {
       requestAnimationFrame(function () { window.WikiMotion.onViewChange(viewName); });
     }
@@ -2055,6 +2218,125 @@
     else if (ui.activeView === 'guide') renderGuide();
     else if (ui.activeView === 'beginner') renderBeginnerGuide();
     else if (ui.activeView === 'patches') renderPatches();
+    else if (ui.activeView === 'events') renderEvents();
+  }
+
+  function formatCountdown(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    return (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm ' + s + 's';
+  }
+
+  function updateCountdowns() {
+    var nodes = document.querySelectorAll('[data-countdown-end]');
+    if (!nodes.length) return;
+    var now = Date.now();
+    nodes.forEach(function (el) {
+      var end = Date.parse(el.dataset.countdownEnd);
+      if (isNaN(end)) return;
+      if (end - now <= 0) { el.textContent = tr('eventEnded'); el.classList.add('is-ended'); return; }
+      el.textContent = tr('eventEndsIn', { time: formatCountdown(end - now) });
+    });
+  }
+
+  function renderEvents() {
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var loc = function (obj) { return (obj && (obj[ui.lang] || obj.en)) || ''; };
+    var codes = META_151.codes || [];
+    var codesHtml = codes.length ? codes.map(function (c) {
+      return '<div class="code-row"><code class="code-value">' + esc(c.code) + '</code>' +
+        (c.reward ? '<span class="muted-line">' + esc(loc(c.reward)) + '</span>' : '') +
+        (c.expiresAt ? '<span class="muted-line">' + esc(tr('codesExpires', { date: c.expiresAt })) + '</span>' : '') +
+        '<button type="button" class="btn-mini" data-copy-code="' + esc(c.code) + '">' + esc(tr('codesCopy')) + '</button></div>';
+    }).join('') : '<div class="empty-state">' + esc(tr('codesEmpty')) + '</div>';
+    var events = META_151.events || [];
+    var eventsHtml = events.map(function (ev) {
+      return '<div class="event-card">' +
+        '<div class="event-card-head"><h4 class="sub-panel-title" style="margin:0">' + esc(loc(ev.name)) + '</h4>' +
+          (ev.endsAt ? '<span class="countdown tabular-num" data-countdown-end="' + esc(ev.endsAt) + '"></span>' : '') +
+        '</div>' +
+        '<p class="muted-line" style="margin:6px 0 0">' + esc(loc(ev.desc)) + '</p>' +
+        (ev.schedule ? '<p class="event-schedule tabular-num">' + esc(tr('eventSchedule', { schedule: ev.schedule })) + '</p>' : '') +
+      '</div>';
+    }).join('');
+    document.getElementById('events-body').innerHTML =
+      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('eventsHeading')) + '</h2><p class="page-sub">' + esc(tr('eventsSub')) + '</p></div></div>' +
+      '<div class="spec-panel" style="margin-bottom:16px"><h3 class="panel-title">' + esc(tr('eventsActiveTitle')) + '</h3><div class="events-stack">' + eventsHtml + '</div><p class="muted-line" style="margin-top:12px">' + esc(tr('eventsNote')) + '</p></div>' +
+      '<div class="spec-panel"><h3 class="panel-title">' + esc(tr('codesTitle')) + '</h3><div class="codes-stack">' + codesHtml + '</div></div>';
+    updateCountdowns();
+    if (ui._countdownTimer) clearInterval(ui._countdownTimer);
+    ui._countdownTimer = setInterval(function () {
+      if (ui.activeView !== 'events') { clearInterval(ui._countdownTimer); ui._countdownTimer = null; return; }
+      updateCountdowns();
+    }, 1000);
+  }
+
+  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events'];
+  var URL_FIELDS = [
+    ['q', 'search', ''],
+    ['own', 'ownership', 'all'],
+    ['sort', 'sort', 'index'],
+    ['dir', 'sortDir', 'desc'],
+    ['rar', 'baseRarity', 'ALL'],
+    ['role', 'role', 'ALL'],
+    ['el', 'element', 'ALL'],
+    ['tier', 'communityTier', 'ALL'],
+    ['tag', 'tag', 'ALL'],
+    ['cmode', 'codexMode', 'grid'],
+    ['ttab', 'tierTab', 'overall'],
+    ['tcf', 'tierClassFilter', 'ALL'],
+    ['trf', 'tierFilterRole', 'ALL'],
+    ['tef', 'tierFilterElement', 'ALL'],
+    ['trar', 'tierFilterRarity', 'ALL']
+  ];
+  var URL_ENUMS = {
+    own: ['all', 'mine', 'locked'],
+    dir: ['asc', 'desc'],
+    cmode: ['table', 'grid'],
+    ttab: ['overall', 'class', 'modes', 'teams', 'custom']
+  };
+  function syncUrlState() {
+    try {
+      var p = new URLSearchParams();
+      p.set('v', ui.activeView);
+      URL_FIELDS.forEach(function (f) {
+        var val = ui[f[1]];
+        if (val !== f[2] && val !== '' && val != null) p.set(f[0], val);
+      });
+      if (ui.activeView === 'hero-detail' && ui.detailHeroId) p.set('hero', String(ui.detailHeroId));
+      var str = p.toString();
+      history.replaceState(null, '', str ? ('#' + str) : (location.pathname + location.search));
+    } catch (e) {}
+  }
+  function loadUrlState(reset) {
+    try {
+      if (reset) {
+        ui.activeView = 'home';
+        URL_FIELDS.forEach(function (f) { ui[f[1]] = f[2]; });
+        var searchInp = document.getElementById('search-input');
+        if (searchInp) searchInp.value = '';
+      }
+      var raw = (location.hash || '').replace(/^#/, '');
+      if (!raw) return;
+      var p = new URLSearchParams(raw);
+      var v = p.get('v');
+      if (v && HASH_VIEWS.indexOf(v) !== -1) ui.activeView = v;
+      URL_FIELDS.forEach(function (f) {
+        var val = p.get(f[0]);
+        if (val == null || val === '') return;
+        if (URL_ENUMS[f[0]] && URL_ENUMS[f[0]].indexOf(val) === -1) return;
+        ui[f[1]] = val;
+        if (f[0] === 'q') {
+          var inp = document.getElementById('search-input');
+          if (inp) inp.value = val;
+        }
+      });
+      var hv = p.get('hero');
+      if (hv) { var n = Number(hv); if (n > 0) ui.detailHeroId = n; }
+    } catch (e) {}
   }
 
   function openMobileDrawer() {
@@ -2103,7 +2385,7 @@
       renderCodex();
     });
 
-    document.getElementById('sort-select').addEventListener('change', function (e) { ui.sort = e.target.value; renderCodex(); });
+    document.getElementById('sort-select').addEventListener('change', function (e) { ui.sort = e.target.value; ui.sortDir = 'desc'; renderCodex(); });
     document.getElementById('filter-rarity').addEventListener('change', function (e) { ui.baseRarity = e.target.value; renderCodex(); });
     document.getElementById('filter-role').addEventListener('change', function (e) { ui.role = e.target.value; renderCodex(); });
     document.getElementById('filter-element').addEventListener('change', function (e) { ui.element = e.target.value; renderCodex(); });
@@ -2120,6 +2402,7 @@
       ui.search = '';
       ui.ownership = 'all';
       ui.sort = 'index';
+      ui.sortDir = 'desc';
       ui.baseRarity = 'ALL';
       ui.role = 'ALL';
       ui.element = 'ALL';
@@ -2129,7 +2412,40 @@
       renderCodex();
     });
 
+    var globalSearchBtn = document.getElementById('btn-global-search');
+    if (globalSearchBtn) {
+      globalSearchBtn.addEventListener('click', function () {
+        if (ui.activeView !== 'codex') switchView('codex');
+        var inp = document.getElementById('search-input');
+        if (inp) { inp.focus(); inp.select(); }
+      });
+    }
+    window.addEventListener('hashchange', function () {
+      loadUrlState(true);
+      switchView(ui.activeView || 'home');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+      var modal = document.getElementById('backup-modal');
+      if (modal && modal.open) return;
+      e.preventDefault();
+      if (ui.activeView !== 'codex') switchView('codex');
+      var inp = document.getElementById('search-input');
+      if (inp) inp.focus();
+    });
+
     document.addEventListener('click', function (e) {
+      var sortColEl = e.target.closest('[data-sort-col]');
+      if (sortColEl) {
+        var scol = sortColEl.dataset.sortCol;
+        if (ui.sort === scol) ui.sortDir = ui.sortDir === 'asc' ? 'desc' : 'asc';
+        else { ui.sort = scol; ui.sortDir = 'desc'; }
+        renderCodex();
+        return;
+      }
       var langBtn = e.target.closest('[data-lang]');
       if (langBtn) {
         ui.lang = langBtn.dataset.lang;
@@ -2279,6 +2595,34 @@
         renderTiers();
         return;
       }
+      if (e.target.closest('#btn-tier-clear-filters')) {
+        ui.tierClassFilter = 'ALL';
+        ui.tierFilterRole = 'ALL';
+        ui.tierFilterElement = 'ALL';
+        ui.tierFilterRarity = 'ALL';
+        renderTiers();
+        return;
+      }
+      var loadTeamBtn = e.target.closest('[data-load-team]');
+      if (loadTeamBtn) {
+        var teamIds = (loadTeamBtn.dataset.loadTeam || '').split(',').map(Number).filter(function (n) { return n > 0; }).slice(0, 5);
+        var teamSlots = [null, null, null, null, null];
+        teamIds.forEach(function (id, i) { teamSlots[i] = id; });
+        state.activeSlots = teamSlots;
+        ui.formation = loadTeamBtn.dataset.teamFormation === '1-1-1-1-1' ? '1-1-1-1-1' : '1-2-2';
+        saveState();
+        switchView('builder');
+        return;
+      }
+      var copyCodeBtn = e.target.closest('[data-copy-code]');
+      if (copyCodeBtn) {
+        var codeVal = copyCodeBtn.dataset.copyCode || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codeVal).catch(function () {});
+        }
+        copyCodeBtn.textContent = tr('codesCopied');
+        return;
+      }
       var brushBtn = e.target.closest('[data-custom-brush]');
       if (brushBtn) {
         ui.customBrush = brushBtn.dataset.customBrush;
@@ -2338,6 +2682,9 @@
     document.addEventListener('change', function (e) {
       if (e.target.id === 'sel-cmp-a') { ui.compareA = Number(e.target.value); renderCompare(); }
       else if (e.target.id === 'sel-cmp-b') { ui.compareB = Number(e.target.value); renderCompare(); }
+      else if (e.target.id === 'tier-filter-role') { ui.tierFilterRole = e.target.value; renderTiers(); }
+      else if (e.target.id === 'tier-filter-element') { ui.tierFilterElement = e.target.value; renderTiers(); }
+      else if (e.target.id === 'tier-filter-rarity') { ui.tierFilterRarity = e.target.value; renderTiers(); }
       else if (e.target.id === 'picker-only-owned') { ui.pickerOnlyOwned = e.target.checked; renderBuilder(); }
       else if (e.target.dataset && e.target.dataset.slotRune !== undefined) {
         state.activeRunes[Number(e.target.dataset.slotRune)] = e.target.value;
@@ -2395,6 +2742,7 @@
       document.getElementById('btn-copy-json').textContent = tr('copyJson');
       document.getElementById('btn-import-json').textContent = tr('importJson');
       document.getElementById('btn-close-backup').textContent = tr('closeBtn');
+      document.getElementById('backup-textarea').placeholder = tr('backupPlaceholder');
       document.getElementById('backup-textarea').value = JSON.stringify(state, null, 2);
       document.getElementById('backup-status').textContent = '';
       document.getElementById('backup-modal').showModal();
@@ -2442,5 +2790,6 @@
   }
 
   bindEvents();
-  switchView('home');
+  loadUrlState();
+  switchView(ui.activeView || 'home');
 })();

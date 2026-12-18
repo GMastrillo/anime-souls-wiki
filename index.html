@@ -45,8 +45,14 @@
         </div>
       </div>
 
+      <button type="button" class="sidebar-search" id="btn-global-search" aria-label="Search heroes">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="sidebar-search-lbl">Search heroes…</span>
+        <kbd>/</kbd>
+      </button>
+
       <nav class="side-nav" id="side-nav">
-        <div class="nav-group-label">General</div>
+        <div class="nav-group-label" id="nav-grp-general">General</div>
         <button type="button" class="nav-link is-active" data-view="home">
           <span id="nav-lbl-home">Home</span>
         </button>
@@ -54,8 +60,12 @@
           <span id="nav-lbl-patches">Patch Notes</span>
           <span class="nav-badge">UPD</span>
         </button>
+        <button type="button" class="nav-link" data-view="events">
+          <span id="nav-lbl-events">Codes &amp; Events</span>
+          <span class="nav-badge">NEW</span>
+        </button>
 
-        <div class="nav-group-label">Database</div>
+        <div class="nav-group-label" id="nav-grp-database">Database</div>
         <button type="button" class="nav-link" data-view="codex">
           <span id="nav-lbl-codex">Hero Codex</span>
           <span class="nav-badge" id="nav-hero-count">151</span>
@@ -69,7 +79,7 @@
           <span class="nav-badge">1v1</span>
         </button>
 
-        <div class="nav-group-label">Tools &amp; Guides</div>
+        <div class="nav-group-label" id="nav-grp-tools">Tools &amp; Guides</div>
         <button type="button" class="nav-link" data-view="builder">
           <span id="nav-lbl-builder">Team Builder</span>
           <span class="nav-badge" id="nav-team-count">0/5</span>
@@ -201,6 +211,11 @@
       <!-- VIEW 9: PATCH NOTES -->
       <section id="view-patches" class="view-panel" hidden>
         <div id="patches-body"></div>
+      </section>
+
+      <!-- VIEW 10: CODES & EVENTS -->
+      <section id="view-events" class="view-panel" hidden>
+        <div id="events-body"></div>
       </section>
     </main>
   </div>
