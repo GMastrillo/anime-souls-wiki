@@ -1,0 +1,1149 @@
+// Public Runes, Formations & Pets reference
+window.WIKI_META = {
+  "gameName": "Anime Souls",
+  "wikiVersion": "2026.12.17",
+  "elements": [
+    {
+      "id": "Ember",
+      "resists": "Blossom",
+      "bondStat": "ATK",
+      "bondTiers": [
+        "+5%",
+        "+10%",
+        "+15%"
+      ]
+    },
+    {
+      "id": "Blossom",
+      "resists": "Light",
+      "bondStat": "HP",
+      "bondTiers": [
+        "+6%",
+        "+12%",
+        "+18%"
+      ]
+    },
+    {
+      "id": "Light",
+      "resists": "Shadow",
+      "bondStat": "Crit Rate",
+      "bondTiers": [
+        "+4 pts",
+        "+8 pts",
+        "+12 pts"
+      ]
+    },
+    {
+      "id": "Shadow",
+      "resists": "Frost",
+      "bondStat": "Crit Damage",
+      "bondTiers": [
+        "+10 pts",
+        "+20 pts",
+        "+30 pts"
+      ]
+    },
+    {
+      "id": "Frost",
+      "resists": "Tide",
+      "bondStat": "DEF",
+      "bondTiers": [
+        "+8%",
+        "+15%",
+        "+22%"
+      ]
+    },
+    {
+      "id": "Tide",
+      "resists": "Ember",
+      "bondStat": "Speed",
+      "bondTiers": [
+        "+4%",
+        "+8%",
+        "+12%"
+      ]
+    }
+  ],
+  "comboBonds": [
+    {
+      "id": "twilight",
+      "name": "Twilight",
+      "needs": "2 Light + 2 Shadow",
+      "bonus": "ATK +3%",
+      "check": {
+        "Light": 2,
+        "Shadow": 2
+      }
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "needs": "2 Ember + 2 Tide",
+      "bonus": "Speed +3%",
+      "check": {
+        "Ember": 2,
+        "Tide": 2
+      }
+    },
+    {
+      "id": "winter_bloom",
+      "name": "Winter Bloom",
+      "needs": "2 Frost + 2 Blossom",
+      "bonus": "DEF +4%",
+      "check": {
+        "Frost": 2,
+        "Blossom": 2
+      }
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "needs": "5 different elements",
+      "bonus": "ATK +4%, HP +4%",
+      "uniqueElements": 5
+    }
+  ],
+  "runeBuildPresets": [
+    {
+      "id": "fury",
+      "label": {
+        "en": "7 Fury (+140% ATK)",
+        "pt": "7 Fury (+140% ATK)",
+        "es": "7 Fury (+140% ATK)"
+      },
+      "counts": {
+        "fury": 7,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 0,
+        "swift": 0
+      }
+    },
+    {
+      "id": "fury_5_prec_2",
+      "label": {
+        "en": "5 Fury + 2 Precision (+100% ATK, +20 Crit)",
+        "pt": "5 Fury + 2 Precision (+100% ATK, +20 Crit)",
+        "es": "5 Fury + 2 Precision (+100% ATK, +20 Crit)"
+      },
+      "counts": {
+        "fury": 5,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 2,
+        "swift": 0
+      }
+    },
+    {
+      "id": "mixed_fp",
+      "label": {
+        "en": "4 Fury + 3 Precision (+80% ATK, +30 Crit)",
+        "pt": "4 Fury + 3 Precision (+80% ATK, +30 Crit)",
+        "es": "4 Fury + 3 Precision (+80% ATK, +30 Crit)"
+      },
+      "counts": {
+        "fury": 4,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 3,
+        "swift": 0
+      }
+    },
+    {
+      "id": "fury_3_prec_4",
+      "label": {
+        "en": "3 Fury + 4 Precision (+60% ATK, +40 Crit)",
+        "pt": "3 Fury + 4 Precision (+60% ATK, +40 Crit)",
+        "es": "3 Fury + 4 Precision (+60% ATK, +40 Crit)"
+      },
+      "counts": {
+        "fury": 3,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 4,
+        "swift": 0
+      }
+    },
+    {
+      "id": "precision",
+      "label": {
+        "en": "7 Precision (+70 Crit Rate)",
+        "pt": "7 Precision (+70 Taxa Crítica)",
+        "es": "7 Precision (+70 Prob. Crítica)"
+      },
+      "counts": {
+        "fury": 0,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 7,
+        "swift": 0
+      }
+    },
+    {
+      "id": "ward",
+      "label": {
+        "en": "7 Ward (+140% DEF)",
+        "pt": "7 Ward (+140% DEF)",
+        "es": "7 Ward (+140% DEF)"
+      },
+      "counts": {
+        "fury": 0,
+        "ward": 7,
+        "vigor": 0,
+        "prec": 0,
+        "swift": 0
+      }
+    },
+    {
+      "id": "ward_4_vigor_3",
+      "label": {
+        "en": "4 Ward + 3 Vigor (+80% DEF, +60% HP)",
+        "pt": "4 Ward + 3 Vigor (+80% DEF, +60% HP)",
+        "es": "4 Ward + 3 Vigor (+80% DEF, +60% HP)"
+      },
+      "counts": {
+        "fury": 0,
+        "ward": 4,
+        "vigor": 3,
+        "prec": 0,
+        "swift": 0
+      }
+    },
+    {
+      "id": "vigor",
+      "label": {
+        "en": "7 Vigor (+140% HP)",
+        "pt": "7 Vigor (+140% HP)",
+        "es": "7 Vigor (+140% HP)"
+      },
+      "counts": {
+        "fury": 0,
+        "ward": 0,
+        "vigor": 7,
+        "prec": 0,
+        "swift": 0
+      }
+    },
+    {
+      "id": "swift",
+      "label": {
+        "en": "7 Swift (+70 Speed)",
+        "pt": "7 Swift (+70 Speed)",
+        "es": "7 Swift (+70 Speed)"
+      },
+      "counts": {
+        "fury": 0,
+        "ward": 0,
+        "vigor": 0,
+        "prec": 0,
+        "swift": 7
+      }
+    }
+  ],
+  "runes": [
+    {
+      "id": "fury",
+      "name": "Fury",
+      "stat": "Atk +140%",
+      "perSlot": "+20% ATK / slot",
+      "rarity": "Divine",
+      "level": "+10",
+      "slots": 7,
+      "useFor": {
+        "en": "DPS carries and ATK-scaling Healers (boosts both damage and \"% ATK\" heals). Can mix 4 Fury + 3 Precision safely.",
+        "pt": "DPS e Healers de ATK (aumenta dano e curas \"% ATK\"). Pode misturar 4 Fury + 3 Precision sem penalidade.",
+        "es": "DPS y Sanadores de ATK (aumenta daño y curaciones \"% ATK\"). Se puede mezclar 4 Fury + 3 Precision sin penalización."
+      }
+    },
+    {
+      "id": "ward",
+      "name": "Ward",
+      "stat": "Def +140%",
+      "perSlot": "+20% DEF / slot",
+      "rarity": "Divine",
+      "level": "+10",
+      "slots": 7,
+      "useFor": {
+        "en": "Frontline Tanks and durable melee units using the DEF curve HP / (HP + 20 x DEF).",
+        "pt": "Tanks de vanguarda e frontline usando a curva de DEF HP / (HP + 20 x DEF).",
+        "es": "Tanques de vanguardia usando la curva de DEF HP / (HP + 20 x DEF)."
+      }
+    },
+    {
+      "id": "vigor",
+      "name": "Vigor",
+      "stat": "Hp +140%",
+      "perSlot": "+20% HP / slot",
+      "rarity": "Divine",
+      "level": "+10",
+      "slots": 7,
+      "useFor": {
+        "en": "Max-HP Shielders (shields stack infinitely in one pool with no timer) and backline Buffers needing survival.",
+        "pt": "Shielders por HP máximo (escudos somam num pool único sem timer) e Suportes de retaguarda.",
+        "es": "Escuderos por HP máximo (escudos se acumulan sin temporizador) y Soportes de retaguardia."
+      }
+    },
+    {
+      "id": "precision",
+      "name": "Precision",
+      "stat": "Crit +70",
+      "perSlot": "+10 pts / slot",
+      "rarity": "Divine",
+      "level": "+10",
+      "slots": 7,
+      "useFor": {
+        "en": "Mixed with Fury on DPS carries (4 Fury + 3 Precision = +80% ATK, +30 Crit Rate). No set bonus required.",
+        "pt": "Misturada com Fury em DPS carries (4 Fury + 3 Precision = +80% ATK, +30 Crit). Sem bônus de set.",
+        "es": "Mezclada con Fury en carries DPS (4 Fury + 3 Precision = +80% ATK, +30 Crit). Sin bono de set."
+      }
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "stat": "Spd +70",
+      "perSlot": "+10 pts / slot",
+      "rarity": "Divine",
+      "level": "+10",
+      "slots": 7,
+      "useFor": {
+        "en": "Reduces turn interval (200 / Speed) for faster Basic Attacks (+18 Energy) and earlier Ultimates. Does not shorten skill seconds.",
+        "pt": "Reduz tempo entre turnos (200 / Speed) gerando mais Básicos (+18 Energia) e Ultimates. Não reduz CD em segundos.",
+        "es": "Reduce intervalo de turno (200 / Speed) dando más Básicos (+18 Energía) y Definitivas. No reduce CD en segundos."
+      }
+    }
+  ],
+  "runeRarities": [
+    {
+      "rarity": "Rare",
+      "pctOne": "+3.75%",
+      "pctSeven": "+26.25%",
+      "flatOne": "+2.5 pts",
+      "flatSeven": "+17.5"
+    },
+    {
+      "rarity": "Epic",
+      "pctOne": "+6.25%",
+      "pctSeven": "+43.75%",
+      "flatOne": "+3.75 pts",
+      "flatSeven": "+26.25"
+    },
+    {
+      "rarity": "Legendary",
+      "pctOne": "+10%",
+      "pctSeven": "+70%",
+      "flatOne": "+5 pts",
+      "flatSeven": "+35"
+    },
+    {
+      "rarity": "Mythic",
+      "pctOne": "+15%",
+      "pctSeven": "+105%",
+      "flatOne": "+7.5 pts",
+      "flatSeven": "+52.5"
+    },
+    {
+      "rarity": "Divine",
+      "pctOne": "+20%",
+      "pctSeven": "+140%",
+      "flatOne": "+10 pts",
+      "flatSeven": "+70"
+    }
+  ],
+  "roleBaseStats": [
+    {
+      "role": "Melee",
+      "hp": 1000,
+      "atk": 110,
+      "def": 50,
+      "speed": 100,
+      "cr": "10%",
+      "cd": "150%"
+    },
+    {
+      "role": "Assassin",
+      "hp": 700,
+      "atk": 135,
+      "def": 30,
+      "speed": 120,
+      "cr": "20%",
+      "cd": "175%"
+    },
+    {
+      "role": "Ranged",
+      "hp": 800,
+      "atk": 125,
+      "def": 40,
+      "speed": 110,
+      "cr": "15%",
+      "cd": "160%"
+    },
+    {
+      "role": "Mage",
+      "hp": 750,
+      "atk": 140,
+      "def": 35,
+      "speed": 105,
+      "cr": "10%",
+      "cd": "160%"
+    },
+    {
+      "role": "Tank",
+      "hp": 1500,
+      "atk": 100,
+      "def": 90,
+      "speed": 90,
+      "cr": "5%",
+      "cd": "150%"
+    },
+    {
+      "role": "Healer",
+      "hp": 950,
+      "atk": 80,
+      "def": 55,
+      "speed": 106,
+      "cr": "5%",
+      "cd": "150%"
+    },
+    {
+      "role": "Support",
+      "hp": 900,
+      "atk": 85,
+      "def": 55,
+      "speed": 108,
+      "cr": "5%",
+      "cd": "150%"
+    }
+  ],
+  "combatMath": {
+    "verifiedDate": "17 Dec 2026",
+    "hitOrderCode": "Damage = ATK x skill % x DEF factor x random 0.95-1.05\n  x element x bonus effects x crit\n  x tank aura x damage reduction x damage-taken debuffs\nThen shields absorb, and the rest hits HP.",
+    "defFormulaCode": "Damage taken = max HP / (max HP + 20 x DEF)",
+    "speedFormulaCode": "Seconds between turns = 200 / Speed   (1 turn = 2 seconds)",
+    "statOrderSteps": [
+      "1. Base = role stats x rarity x level x stars x hero tuning",
+      "2. Add gear (flat numbers)",
+      "3. x (1 + rune % + pet %)",
+      "4. x (1 + 5% per Awakening rank)",
+      "5. x (1 + Bond %)"
+    ],
+    "defTable": [
+      {
+        "hp": "1,000",
+        "def": "25",
+        "taken": "67%"
+      },
+      {
+        "hp": "1,000",
+        "def": "50",
+        "taken": "50%"
+      },
+      {
+        "hp": "1,000",
+        "def": "100",
+        "taken": "33%"
+      },
+      {
+        "hp": "1,000",
+        "def": "200",
+        "taken": "20%"
+      }
+    ],
+    "energySources": [
+      {
+        "source": {
+          "en": "Basic attack",
+          "pt": "Ataque Básico",
+          "es": "Ataque Básico"
+        },
+        "gain": "+18"
+      },
+      {
+        "source": {
+          "en": "Active skill",
+          "pt": "Skill Ativa",
+          "es": "Habilidad Activa"
+        },
+        "gain": "+7"
+      },
+      {
+        "source": {
+          "en": "Being hit",
+          "pt": "Ao ser atingido",
+          "es": "Al recibir golpe"
+        },
+        "gain": "+7 per hit"
+      },
+      {
+        "source": {
+          "en": "Ultimate cost",
+          "pt": "Custo de Ultimate",
+          "es": "Costo de Definitiva"
+        },
+        "gain": "100 (resets to 0)"
+      }
+    ],
+    "elowenTest": [
+      {
+        "spd": "267",
+        "turn": "0.75 s",
+        "basics": 87,
+        "actives": 12,
+        "ults": 14
+      },
+      {
+        "spd": "337 (+70)",
+        "turn": "0.59 s",
+        "basics": 119,
+        "actives": 12,
+        "ults": 19
+      }
+    ],
+    "raidMatrix": [
+      {
+        "effect": {
+          "en": "Stun, Freeze",
+          "pt": "Stun, Freeze",
+          "es": "Aturdir, Congelar"
+        },
+        "works": {
+          "en": "Yes",
+          "pt": "Sim",
+          "es": "Sí"
+        },
+        "note": {
+          "en": "Boss skips turn. Afterwards immune to Stun/Freeze/Silence for 2 turns (4s) — applies to all units.",
+          "pt": "Chefe perde o turno. Depois fica imune a Stun/Freeze/Silence por 2 turnos (4s) — vale para toda unidade.",
+          "es": "El jefe pierde el turno. Luego es inmune a Stun/Freeze/Silence 2 turnos (4s) en todos los modos."
+        }
+      },
+      {
+        "effect": {
+          "en": "\"Frozen enemies take +25% dmg\"",
+          "pt": "\"Inimigos congelados +25% dano\"",
+          "es": "\"Congelados reciben +25% daño\""
+        },
+        "works": {
+          "en": "Yes",
+          "pt": "Sim",
+          "es": "Sí"
+        },
+        "note": {
+          "en": "Active while the boss is genuinely Frozen.",
+          "pt": "Funciona enquanto o chefe estiver realmente congelado.",
+          "es": "Funciona mientras el jefe esté realmente congelado."
+        }
+      },
+      {
+        "effect": {
+          "en": "Burn, Poison, Curse, Wound",
+          "pt": "Queima, Veneno, Maldição, Ferida",
+          "es": "Quemadura, Veneno, Maldición, Herida"
+        },
+        "works": {
+          "en": "Yes (1 max)",
+          "pt": "Sim (máx. 1)",
+          "es": "Sí (máx. 1)"
+        },
+        "note": {
+          "en": "Only 1 DoT effect per target. New DoT replaces old one. Ticks every 2s, cannot crit, gives 0 Energy.",
+          "pt": "Apenas 1 DoT por alvo. O novo substitui o antigo. Bate a cada 2s, não crita e não gera Energia.",
+          "es": "Solo 1 DoT por objetivo. El nuevo reemplaza al anterior. Actúa cada 2s, no hace crítico ni da Energía."
+        }
+      },
+      {
+        "effect": {
+          "en": "ATK down",
+          "pt": "Redução de ATK",
+          "es": "Reducción de ATK"
+        },
+        "works": {
+          "en": "Yes",
+          "pt": "Sim",
+          "es": "Sí"
+        },
+        "note": {
+          "en": "Reduces boss outgoing damage.",
+          "pt": "Faz o chefe bater mais fraco.",
+          "es": "Reduce el daño del jefe."
+        }
+      },
+      {
+        "effect": {
+          "en": "\"Takes more damage\" debuffs",
+          "pt": "Debuffs de \"+% dano recebido\"",
+          "es": "Debuffs de \"+% daño recibido\""
+        },
+        "works": {
+          "en": "Yes",
+          "pt": "Sim",
+          "es": "Sí"
+        },
+        "note": {
+          "en": "Multiplies total damage dealt.",
+          "pt": "Multiplica seu dano causado.",
+          "es": "Multiplica el daño infligido."
+        }
+      },
+      {
+        "effect": {
+          "en": "DEF down, ignore DEF",
+          "pt": "Reduzir / Ignorar DEF",
+          "es": "Bajar / Ignorar DEF"
+        },
+        "works": {
+          "en": "No effect",
+          "pt": "Sem efeito",
+          "es": "Sin efecto"
+        },
+        "note": {
+          "en": "Raid Bosses have 0 DEF. Campaign bosses have real DEF so DEF down works there.",
+          "pt": "Raid Bosses têm 0 DEF. Chefes de Campanha têm DEF real, onde funciona.",
+          "es": "Los Raid Bosses tienen 0 DEF. Los jefes de Campaña sí tienen DEF real."
+        }
+      },
+      {
+        "effect": {
+          "en": "Silence",
+          "pt": "Silence (Silenciar)",
+          "es": "Silencio"
+        },
+        "works": {
+          "en": "No effect",
+          "pt": "Sem efeito",
+          "es": "Sin efecto"
+        },
+        "note": {
+          "en": "Boss moves are not blocked by Silence.",
+          "pt": "Golpes de chefe não são bloqueados por Silence.",
+          "es": "Los movimientos del jefe no se bloquean con Silencio."
+        }
+      },
+      {
+        "effect": {
+          "en": "Inverted, Controlled, Mad",
+          "pt": "Invertido, Controlado, Loucura",
+          "es": "Invertido, Controlado, Locura"
+        },
+        "works": {
+          "en": "No effect",
+          "pt": "Sem efeito",
+          "es": "Sin efecto"
+        },
+        "note": {
+          "en": "Boss has no allies to attack, so it hits your squad normally.",
+          "pt": "O chefe não tem aliados para atacar, então bate normal no seu time.",
+          "es": "El jefe no tiene aliados a los que atacar."
+        }
+      },
+      {
+        "effect": {
+          "en": "Energy drain",
+          "pt": "Dreno de Energia",
+          "es": "Drenaje de Energía"
+        },
+        "works": {
+          "en": "No effect",
+          "pt": "Sem efeito",
+          "es": "Sin efecto"
+        },
+        "note": {
+          "en": "Bosses do not use Energy for big moves.",
+          "pt": "Chefes não usam Energia para seus golpes fortes.",
+          "es": "Los jefes no usan Energía."
+        }
+      },
+      {
+        "effect": {
+          "en": "% max / lost HP damage",
+          "pt": "Dano por % HP máx/perdido",
+          "es": "Daño % HP máx/perdido"
+        },
+        "works": {
+          "en": "Yes (capped)",
+          "pt": "Sim (com limite)",
+          "es": "Sí (con tope)"
+        },
+        "note": {
+          "en": "Sukuro Cleave capped at +300% ATK. Shunrai Ultimate capped at +400% ATK.",
+          "pt": "Cleave de Sukuro limitado a +300% ATK. Ultimate de Shunrai limitada a +400% ATK.",
+          "es": "Cleave de Sukuro limitado a +300% ATK. Definitiva de Shunrai a +400% ATK."
+        }
+      },
+      {
+        "effect": {
+          "en": "Instant kills",
+          "pt": "Abate instantâneo",
+          "es": "Muerte instantánea"
+        },
+        "works": {
+          "en": "No",
+          "pt": "Não",
+          "es": "No"
+        },
+        "note": {
+          "en": "Malgrave Grasp Heart only kills non-boss enemies.",
+          "pt": "Grasp Heart de Malgrave só executa inimigos comuns.",
+          "es": "Grasp Heart de Malgrave solo elimina enemigos no jefes."
+        }
+      },
+      {
+        "effect": {
+          "en": "Elemental advantage",
+          "pt": "Vantagem elemental",
+          "es": "Ventaja elemental"
+        },
+        "works": {
+          "en": "Off",
+          "pt": "Desligada",
+          "es": "Desactivada"
+        },
+        "note": {
+          "en": "Raid Bosses have no element.",
+          "pt": "Raid Bosses não possuem elemento.",
+          "es": "Los Raid Bosses no tienen elemento."
+        }
+      }
+    ],
+    "atkHealBoosters": [
+      "Marisel +150%",
+      "Yoon Ju-Ah +83%",
+      "Floriane +60%",
+      "Tsubaki +23%",
+      "Irisel +15%"
+    ],
+    "modesWaves": [
+      {
+        "mode": {
+          "en": "3-Team Arena (3v3)",
+          "pt": "Arena 3v3",
+          "es": "Arena 3v3"
+        },
+        "rule": {
+          "en": "Full reset every round. Team 1 vs 1, 2 vs 2, 3 vs 3. Best of 3 ends at 2:0. Pets are OFF in Arena; HP is stretched (~20s fights).",
+          "pt": "Reset total entre lutas. Time 1x1, 2x2, 3x3. MD3 termina em 2:0. Pets NÃO contam na Arena; HP esticado (~20s).",
+          "es": "Reinicio total en cada ronda. Equipo 1v1, 2v2, 3v3. Al mejor de 3 termina en 2:0. Mascotas OFF en Arena."
+        }
+      },
+      {
+        "mode": {
+          "en": "Campaign 16 to 20 (2 waves)",
+          "pt": "Campanha 16 a 20 (2 ondas)",
+          "es": "Campaña 16 a 20 (2 oleadas)"
+        },
+        "rule": {
+          "en": "Winning squad continues to Wave 2 with remaining HP and Energy (shields/buffs/CDs reset). On defeat, surviving enemies keep HP and Energy vs Team 2.",
+          "pt": "O time vencedor vai para a Wave 2 mantendo HP e Energia (escudos/buffs/CDs resetam). Se perder, inimigos mantêm HP/Energia contra o Time 2.",
+          "es": "El ganador sigue a Oleada 2 con su HP y Energía restantes. Si pierde, los enemigos conservan su HP y Energía."
+        }
+      },
+      {
+        "mode": {
+          "en": "Campaign 21 to 30 (2 waves)",
+          "pt": "Campanha 21 a 30 (2 ondas)",
+          "es": "Campaña 21 a 30 (2 oleadas)"
+        },
+        "rule": {
+          "en": "Wave 1 winner rests! Your Team 2 fights Wave 2 100% fresh. Every fight has a 90s time limit.",
+          "pt": "O time que vence a Wave 1 descansa! Seu Time 2 enfrenta a Wave 2 100% fresco. Toda luta tem limite de 90s.",
+          "es": "¡El ganador de Oleada 1 descansa! Tu Equipo 2 lucha Oleada 2 al 100%. Límite de 90s por combate."
+        }
+      }
+    ]
+  },
+  "upcomingUpdate": {
+    "image": "updates/friday_preview.jpg",
+    "heroCountTeased": 20,
+    "title": {
+      "en": "Upcoming Patch Teaser (+20 Heroes & Possible New Element)",
+      "pt": "Prévia do Próximo Patch (+20 Heróis e Possível Novo Elemento)",
+      "es": "Avance de Próxima Actualización (+20 Héroes y Posible Nuevo Elemento)"
+    },
+    "desc": {
+      "en": "Confirmed dev spoiler for the upcoming Friday update: 20 new hero portraits teased alongside a possible new element. This wiki discovers elements and roles dynamically so new units plug straight in once stats go live.",
+      "pt": "Spoiler oficial para a atualização de sexta-feira: 20 novos heróis mostrados e possível novo elemento. A wiki já lê elementos e classes dinamicamente para receber o patch.",
+      "es": "Adelanto confirmado para la actualización del viernes: 20 nuevos héroes mostrados y un posible nuevo elemento. La wiki lee elementos y clases dinámicamente."
+    }
+  },
+  "formations": {
+    "1-2-2": {
+      "name": "1-2-2 (Campaign & PvP)",
+      "slots": [
+        {
+          "slotId": "front1",
+          "pos": {
+            "en": "Front 1",
+            "pt": "Frente 1",
+            "es": "Frente 1"
+          },
+          "hint": {
+            "en": "Solo vanguard absorbing front-line and row pressure (DEF / DR / Taunt)",
+            "pt": "Vanguarda solo absorvendo pressão frontal (DEF / Redução de Dano / Taunt)",
+            "es": "Vanguardia sola absorbiendo presión frontal (DEF / Reducción / Taunt)"
+          }
+        },
+        {
+          "slotId": "mid1",
+          "pos": {
+            "en": "Middle 1",
+            "pt": "Meio 1",
+            "es": "Medio 1"
+          },
+          "hint": {
+            "en": "Secondary frontline / shielder (shields stack in one pool with no timer)",
+            "pt": "Segunda linha / shielder (escudos acumulam num pool único sem timer)",
+            "es": "Segunda línea / escudo (los escudos se acumulan sin temporizador)"
+          }
+        },
+        {
+          "slotId": "mid2",
+          "pos": {
+            "en": "Middle 2",
+            "pt": "Meio 2",
+            "es": "Medio 2"
+          },
+          "hint": {
+            "en": "Primary DPS carry (e.g. 4 Fury + 3 Precision)",
+            "pt": "DPS carry principal (ex: 4 Fury + 3 Precision)",
+            "es": "DPS principal (ej: 4 Fury + 3 Precision)"
+          }
+        },
+        {
+          "slotId": "back1",
+          "pos": {
+            "en": "Back 1",
+            "pt": "Atrás 1",
+            "es": "Atrás 1"
+          },
+          "hint": {
+            "en": "Main Healer (Fury ATK runes boost \"% ATK\" heals; heals never crit)",
+            "pt": "Healer principal (runas Fury aumentam curas \"% ATK\"; curas não critam)",
+            "es": "Sanador principal (runas Fury mejoran curaciones \"% ATK\"; sin crítico)"
+          }
+        },
+        {
+          "slotId": "back2",
+          "pos": {
+            "en": "Back 2",
+            "pt": "Atrás 2",
+            "es": "Atrás 2"
+          },
+          "hint": {
+            "en": "Support buffer / energy / control / secondary DPS",
+            "pt": "Suporte de buff / energia / controle / 2º DPS",
+            "es": "Soporte de mejora / energía / control / 2.º DPS"
+          }
+        }
+      ]
+    },
+    "1-1-1-1-1": {
+      "name": "1-1-1-1-1 (Raid Boss & Abyss)",
+      "slots": [
+        {
+          "slotId": "pos1",
+          "pos": {
+            "en": "Position 1",
+            "pt": "Posição 1",
+            "es": "Posición 1"
+          },
+          "hint": {
+            "en": "Lead position (Tank provides -20% Tank Aura while alive)",
+            "pt": "Posição líder (1 Tank vivo garante Aura de -20% dano aos não-Tanks)",
+            "es": "Posición líder (1 Tanque vivo da Aura -20% daño a no-Tanques)"
+          }
+        },
+        {
+          "slotId": "pos2",
+          "pos": {
+            "en": "Position 2",
+            "pt": "Posição 2",
+            "es": "Posición 2"
+          },
+          "hint": {
+            "en": "Second slot (Shielder / off-tank / utility)",
+            "pt": "Segunda posição (Shielder / off-tank / utilidade)",
+            "es": "Segunda posición (Escudo / utilidad)"
+          }
+        },
+        {
+          "slotId": "pos3",
+          "pos": {
+            "en": "Position 3",
+            "pt": "Posição 3",
+            "es": "Posición 3"
+          },
+          "hint": {
+            "en": "Third slot (Single-target carry DPS)",
+            "pt": "Terceira posição (DPS carry de alvo único)",
+            "es": "Tercera posición (DPS de objetivo único)"
+          }
+        },
+        {
+          "slotId": "pos4",
+          "pos": {
+            "en": "Position 4",
+            "pt": "Posição 4",
+            "es": "Posición 4"
+          },
+          "hint": {
+            "en": "Fourth slot (Healer / sustain / CD haste)",
+            "pt": "Quarta posição (Healer / sustentação / aceleração)",
+            "es": "Cuarta posición (Sanador / aceleración)"
+          }
+        },
+        {
+          "slotId": "pos5",
+          "pos": {
+            "en": "Position 5",
+            "pt": "Posição 5",
+            "es": "Posición 5"
+          },
+          "hint": {
+            "en": "Rear slot (ATK buffer / Freeze / Takes-more-dmg amplifier)",
+            "pt": "Posição final (Buff de ATK / Freeze / debuff +dano recebido)",
+            "es": "Posición final (Buff ATK / Congelación / debuff +daño)"
+          }
+        }
+      ]
+    }
+  },
+  "compTemplate": [
+    {
+      "slotId": "front1",
+      "position": "Front 1",
+      "title": "Frontline / Tank",
+      "recommendedRunes": [
+        "Ward (Def +140%)"
+      ],
+      "goal": "Activate -20% Tank Aura for non-Tanks and absorb hits using DEF + DR.",
+      "matchRoles": [
+        "Tank",
+        "Melee DPS"
+      ],
+      "preferTags": [
+        "damage_reduction",
+        "taunt"
+      ]
+    },
+    {
+      "slotId": "front2",
+      "position": "Middle 1",
+      "title": "Shield / Secondary Front",
+      "recommendedRunes": [
+        "Vigor (Hp +140%)"
+      ],
+      "goal": "Stack unlimited-duration team shields into one shared pool.",
+      "matchRoles": [
+        "Tank",
+        "Support"
+      ],
+      "preferTags": [
+        "shield"
+      ]
+    },
+    {
+      "slotId": "middle3",
+      "position": "Middle 2",
+      "title": "Primary DPS",
+      "recommendedRunes": [
+        "4 Fury + 3 Precision",
+        "7 Fury"
+      ],
+      "goal": "Maximize ATK x Skill% x Crit without wasting extra DoT slots (1 DoT max/target).",
+      "matchRoles": [
+        "Melee DPS",
+        "Ranged DPS",
+        "Assassin",
+        "Mage DPS"
+      ],
+      "preferTags": [
+        "single_target"
+      ]
+    },
+    {
+      "slotId": "back4",
+      "position": "Back 1",
+      "title": "Main Healer",
+      "recommendedRunes": [
+        "Fury (Atk +140%)"
+      ],
+      "goal": "Sustain HP (\"% ATK\" heals scale directly with Fury).",
+      "matchRoles": [
+        "Healer"
+      ],
+      "preferTags": [
+        "heal",
+        "cleanse",
+        "revive"
+      ]
+    },
+    {
+      "slotId": "back5",
+      "position": "Back 2",
+      "title": "Buffer / Control / Flex",
+      "recommendedRunes": [
+        "Vigor (Hp +140%)",
+        "Swift (Spd +70)"
+      ],
+      "goal": "Multiply carry output via ATK buffs, Energy (+18/+7), Freeze (+25%), or Vulnerability.",
+      "matchRoles": [
+        "Support",
+        "Healer"
+      ],
+      "preferTags": [
+        "stat_buff",
+        "heal",
+        "energy"
+      ]
+    }
+  ],
+  "pets": {
+    "screenshot": "pets/pet_eggs.jpg",
+    "gnashmawArt": "pets/gnashmaw.jpg",
+    "pityNote": {
+      "en": "Divine pet guaranteed on pity (every egg hatched counts toward pity). Active pet buffs add onto Rune % before Awakening and Bonds. Pets are OFF in Arena.",
+      "pt": "Pet Divine garantido no pity (todo ovo aberto conta para o pity). Bônus do pet somam aos % de Runa antes de Awakening e Bonds. Pets NÃO contam na Arena.",
+      "es": "Mascota Divine garantizada en el pity. Los bonos de mascota se suman al % de Runa antes de Awakening y Bonds. Las mascotas están desactivadas en Arena."
+    },
+    "samplePet": {
+      "name": "Gnashmaw",
+      "title": "The Hungry Void",
+      "rarity": "Divine",
+      "stars": 10,
+      "starColors": {
+        "gold": 7,
+        "blue": 3,
+        "pink": 0
+      },
+      "level": "60 / 60",
+      "buffs": [
+        {
+          "stat": "Attack",
+          "value": "+32.3%"
+        },
+        {
+          "stat": "Health",
+          "value": "+26.5%"
+        },
+        {
+          "stat": "Defense",
+          "value": "+26.5%"
+        },
+        {
+          "stat": "Crit damage",
+          "value": "+44.1%"
+        }
+      ],
+      "note": {
+        "en": "Reference stats at Lv 60/60 Divine 10★. Active companion buffs apply globally outside Arena.",
+        "pt": "Status de referência em Lv 60/60 Divine 10★. Aplica a todos os heróis fora da Arena.",
+        "es": "Estadísticas de referencia a Nv 60/60 Divine 10★. Aplica fuera de la Arena."
+      }
+    },
+    "prismheartEgg": [
+      {
+        "name": "Vesper",
+        "rarity": "Mythic",
+        "chance": "95.9%"
+      },
+      {
+        "name": "Gnashmaw",
+        "rarity": "Divine",
+        "chance": "3%"
+      },
+      {
+        "name": "Witch Cat",
+        "rarity": "Secret",
+        "chance": "1%"
+      },
+      {
+        "name": "Pochito",
+        "rarity": "Unusual",
+        "chance": "0.1%"
+      },
+      {
+        "name": "Sir Hopsworth",
+        "rarity": "Other Egg",
+        "chance": "Not in this egg"
+      },
+      {
+        "name": "Gold Ring Pet",
+        "rarity": "Other Egg",
+        "chance": "Not in this egg"
+      }
+    ],
+    "eggs": [
+      {
+        "name": "Spirit Egg",
+        "cost": "Drop / Event",
+        "pool": "Rare to Divine"
+      },
+      {
+        "name": "Epic Egg",
+        "cost": "340 Candy",
+        "pool": "Epic to Divine"
+      },
+      {
+        "name": "Legendary Egg",
+        "cost": "745 Candy",
+        "pool": "Legendary to Divine"
+      },
+      {
+        "name": "Mythic Egg",
+        "cost": "1,750 Candy",
+        "pool": "Mythic+ · Secret chance"
+      },
+      {
+        "name": "Divine Egg",
+        "cost": "1,940 Candy",
+        "pool": "Mythic+ · Best odds"
+      },
+      {
+        "name": "Prismheart Egg",
+        "cost": "Prism Chest only",
+        "pool": "Cannot be bought or traded"
+      }
+    ]
+  }
+};
+
+// === 151-HERO META TIERS (BY CLASS & MODE) + BEGINNER GUIDE (1-1 TO 20-50) ===
+window.WIKI_META_151 = {
+  version: "2026-12-18 (151 Heroes)",
+  tiersByHero: {
+    "Zaindros": "SSS", "Lirith & Naema": "SSS", "Yujin": "SSS", "Varek": "SSS",
+    "Megira": "SSS", "Haswald": "SSS", "Helior": "SSS", "Velune": "SSS",
+    "Jehanne": "SSS", "Tessai": "SSS", "Kairo & Lumi": "SSS",
+    "Daimonar": "SS", "Eschael": "SS", "Seraphel": "SS", "Sorin": "SS", "Kageo": "SS",
+    "Kolgrim": "SS", "Gerhardt": "SS", "Moshan": "SS", "Shoro": "SS",
+    "Lucan": "SS", "Elvira": "SS", "Irisel": "SS", "Hinae": "SS", "Hoshimi": "SS",
+    "Rosalind": "SS", "Asena": "SS", "Elowen": "SS", "Emperor Zheng": "SS", "Ecrina": "SS",
+    "Aurum": "S", "Aurelia Quill": "S", "Gryffen": "S", "Valdric": "S", "Rodrigo": "S",
+    "Bernhard": "S", "Pyrra": "S", "Maharoth": "S", "Aurelian": "S", "Aquelle": "S",
+    "Kazen": "S", "Sukuro": "S", "Teshin": "S", "Igrath": "S", "Kael Shade": "S",
+    "Akari": "S", "Noctra": "S", "Tate": "S", "Elisande": "S", "Shunrai": "S",
+    "Enjiro": "A", "Naumea": "A", "Nyle": "A", "Sakamori": "A", "Caelan": "A",
+    "Hayato": "A", "Dex & Caprice": "A", "Chozen": "A", "Jaxen Asaro": "A",
+    "Rajeel": "A", "Bastian Star": "A", "Corvin": "A", "Starric": "A"
+  },
+  modeHighlights: {
+    campaign: ["Zaindros", "Varek", "Lirith & Naema", "Velune", "Jehanne", "Megira", "Haswald", "Helior", "Hoshimi", "Irisel", "Lucan"],
+    pvp: ["Zaindros", "Daimonar", "Moshan", "Varek", "Yujin", "Velune", "Haswald", "Tessai", "Helior", "Hinae"],
+    raid: ["Varek", "Emperor Zheng", "Ecrina", "Helior", "Asena", "Irisel", "Lucan", "Valdric", "Enjiro"],
+    abyss: ["Zaindros", "Varek", "Jehanne", "Megira", "Haswald", "Shoro", "Helior", "Lucan", "Hoshimi"],
+    tower: ["Velune", "Varek", "Tessai", "Zaindros", "Lirith & Naema", "Jehanne", "Hoshimi", "Hinae"]
+  },
+  beginnerGuide: {
+    cap: "Stage 1-1 to 20-50",
+    unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes.",
+    upPriority: [
+      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Noctra", "Tate", "Elisande", "Igrath"], note: "Mythic + Legendary core clears fast up to Chapter 20." },
+      { stage: "Mid (16-1 to 20-50)", focus: ["Varek", "Irisel", "Jehanne", "Rosalind", "Elowen"], note: "Transition to Divine carries + ATK% Healers + DEF/HP Tanks." }
+    ],
+    starterTemplates: [
+      { name: "Easy Start (Mythic + Legendary)", heroes: ["Igrath", "Tate", "Akari", "Noctra", "Elisande"], bond: "+20 Crit DMG +6% HP" },
+      { name: "Beginner Endurance", heroes: ["Tate", "Elisande", "Rosalind", "Akari", "Shunrai"], bond: "+18% HP" },
+      { name: "Early Divine Core", heroes: ["Ravenna", "Maharoth", "Akari", "Varek", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
+      { name: "Light Progression", heroes: ["Igrath", "Joren", "Haru Jin", "Noctra", "Lindar"], bond: "+8 Crit +10 Crit DMG (Twilight)" }
+    ]
+  }
+};

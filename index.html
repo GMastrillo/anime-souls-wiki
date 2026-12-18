@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anime Souls · Community Wiki &amp; Team Builder</title>
+  <meta name="description" content="Anime Souls multilingual community wiki (EN / PT / ES) with all heroes, Combat Math formulas, 1v1 stat comparator, 1-2-2 &amp; 1-1-1-1-1 team builder, community tiers, and runes &amp; pets guide.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="data/heroes.js" defer></script>
+  <script src="data/heroes_i18n.js" defer></script>
+  <script src="data/meta.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/logic.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-bar">
+      <button type="button" class="btn-icon" id="btn-mobile-menu" aria-label="Toggle navigation">☰</button>
+      <div class="mobile-brand" id="mobile-brand-title">Anime Souls</div>
+      <div class="lang-switch" role="group" aria-label="Language" id="mobile-lang-switch">
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </header>
+
+    <!-- Persistent Left Sidebar (Codex Pro) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-head">
+        <div>
+          <h1 class="brand-title" id="brand-title">Anime Souls</h1>
+          <p class="brand-sub" id="brand-sub">Community Wiki · 151 Heroes</p>
+        </div>
+      </div>
+
+      <div class="sidebar-lang-wrap">
+        <div class="lang-switch" role="group" aria-label="Language selector" id="desktop-lang-switch">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav">
+        <button type="button" class="nav-link is-active" data-view="codex">
+          <span id="nav-lbl-codex">Hero Codex</span>
+          <span class="nav-badge" id="nav-hero-count">151</span>
+        </button>
+        <button type="button" class="nav-link" data-view="compare">
+          <span id="nav-lbl-compare">Hero Compare</span>
+          <span class="nav-badge">1v1</span>
+        </button>
+        <button type="button" class="nav-link" data-view="builder">
+          <span id="nav-lbl-builder">Team Builder</span>
+          <span class="nav-badge" id="nav-team-count">0/5</span>
+        </button>
+        <button type="button" class="nav-link" data-view="tiers">
+          <span id="nav-lbl-tiers">Community Tiers</span>
+          <span class="nav-badge">SSS-F</span>
+        </button>
+        <button type="button" class="nav-link" data-view="math">
+          <span id="nav-lbl-math">Combat Math</span>
+          <span class="nav-badge">DEV</span>
+        </button>
+        <button type="button" class="nav-link" data-view="guide">
+          <span id="nav-lbl-guide">Runes &amp; Pets</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="collection-meter">
+          <span id="sidebar-collection-lbl">My Collection</span>
+          <strong class="tabular-num" id="sidebar-collection-val">0/151</strong>
+        </div>
+        <button type="button" class="btn-ghost full-w" id="btn-open-backup">Import / Export JSON</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- VIEW 1: HERO CODEX -->
+      <section id="view-codex" class="view-panel">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title" id="codex-heading">Hero Codex</h2>
+            <p class="page-sub" id="codex-sub">Search and explore all 151 heroes, skills, stats, and mechanics across community builds.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="View mode" id="codex-view-toggle">
+            <button type="button" class="seg-btn is-active" data-codex-mode="grid" id="btn-view-grid">Cards</button>
+            <button type="button" class="seg-btn" data-codex-mode="table" id="btn-view-table">Stat Table</button>
+          </div>
+        </div>
+
+        <div class="spotlight-bar">
+          <div class="search-wrap">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search-input" type="search" placeholder="Search hero, skill, or effect (e.g. shield, stun, cleave, revive)..." autocomplete="off">
+          </div>
+          <div class="segmented" role="group" aria-label="Collection filter" id="own-filter-group">
+            <button type="button" class="seg-btn is-active" data-own="all" id="own-all">All (151)</button>
+            <button type="button" class="seg-btn" data-own="mine" id="own-mine">Marked Owned (0)</button>
+            <button type="button" class="seg-btn" data-own="locked" id="own-locked">Unmarked (151)</button>
+          </div>
+        </div>
+
+        <div class="facets-row" id="facets-row">
+          <label class="select-field">
+            <span class="field-label" id="lbl-sort">Sort by</span>
+            <select id="sort-select"></select>
+          </label>
+          <label class="select-field">
+            <span class="field-label" id="lbl-rarity">Base Rarity</span>
+            <select id="filter-rarity"></select>
+          </label>
+          <label class="select-field">
+            <span class="field-label" id="lbl-role">Class</span>
+            <select id="filter-role"></select>
+          </label>
+          <label class="select-field">
+            <span class="field-label" id="lbl-element">Element</span>
+            <select id="filter-element"></select>
+          </label>
+          <label class="select-field">
+            <span class="field-label" id="lbl-tier">Community Tier</span>
+            <select id="filter-tier"></select>
+          </label>
+          <button type="button" class="btn-ghost" id="btn-clear-filters">Clear filters</button>
+        </div>
+
+        <div class="tags-strip" id="tags-strip" aria-label="Skill mechanics filter"></div>
+
+        <div class="results-meta">
+          <span id="results-count" class="tabular-num">151 of 151 heroes shown</span>
+        </div>
+
+        <div id="codex-results"></div>
+      </section>
+
+      <!-- VIEW 2: FULL HERO SHEET PAGE -->
+      <section id="view-hero-detail" class="view-panel" hidden>
+        <div id="hero-detail-body"></div>
+      </section>
+
+      <!-- VIEW 3: HERO COMPARATOR (1v1) -->
+      <section id="view-compare" class="view-panel" hidden>
+        <div id="compare-body"></div>
+      </section>
+
+      <!-- VIEW 4: TEAM BUILDER -->
+      <section id="view-builder" class="view-panel" hidden>
+        <div id="builder-body"></div>
+      </section>
+
+      <!-- VIEW 5: COMMUNITY TIERS -->
+      <section id="view-tiers" class="view-panel" hidden>
+        <div id="tiers-body"></div>
+      </section>
+
+      <!-- VIEW 6: COMBAT MATH (OFFICIAL FORMULAS & CALCULATOR) -->
+      <section id="view-math" class="view-panel" hidden>
+        <div id="math-body"></div>
+      </section>
+
+      <!-- VIEW 7: RUNES, PETS & FORMATIONS GUIDE -->
+      <section id="view-guide" class="view-panel" hidden>
+        <div id="guide-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Quick navigation">
+    <button type="button" class="mob-nav-btn is-active" data-view="codex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Codex</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="builder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.67 0-6 1.34-6 4v2h12v-2c0-2.66-3.33-4-6-4Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h5v-2c0-2.66-3.33-4-6-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Builder</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="tiers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Tiers</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="math">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Math</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Guide</span>
+    </button>
+  </nav>
+
+  <!-- Backup / Restore JSON Modal -->
+  <dialog class="modal-dialog backup-modal" id="backup-modal" aria-labelledby="backup-title">
+    <div class="backup-shell">
+      <div class="modal-top">
+        <h2 id="backup-title" class="panel-title">Backup &amp; Restore Local Data</h2>
+        <button type="button" class="btn-ghost" id="btn-close-backup">Close</button>
+      </div>
+      <p class="page-sub" id="backup-desc">Your marked collection, custom notes, and saved teams are stored in your browser. Export or paste JSON below.</p>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btn-download-json">Download JSON</button>
+        <button type="button" class="btn-ghost" id="btn-copy-json">Copy JSON</button>
+      </div>
+      <textarea id="backup-textarea" rows="8" placeholder="Paste exported JSON here..."></textarea>
+      <div class="backup-footer">
+        <span id="backup-status" class="backup-status" role="status"></span>
+        <button type="button" class="btn-primary" id="btn-import-json">Import JSON</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
