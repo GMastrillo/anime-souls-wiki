@@ -396,6 +396,7 @@
 
   root.WikiLogic = {
     TIER_ORDER: TIER_ORDER,
+    TIER_SCORE: { SSS: 7, SS: 6, S: 5, A: 4, B: 3, C: 2, F: 1 },
     calcDefTakenPct: calcDefTakenPct,
     calcStatMultiplier: calcStatMultiplier,
     mergeHeroOverrides: mergeHeroOverrides,

@@ -834,8 +834,23 @@
   }
 
   function getEffectiveTier(h) {
-    var map = META_151.tiersByHero || {};
-    return map[h.name] || h.communityTier || 'B';
+    var base = (META_151.tiersByHero || {})[h.name] || h.communityTier || 'B';
+    var top3 = (META_151.top3TiersByHero || {})[h.name] || base;
+    var mh = META_151.modeHighlights || {};
+    var scoreMap = Logic.TIER_SCORE || { SSS: 7, SS: 6, S: 5, A: 4, B: 3, C: 2, F: 1 };
+    var invScore = { 7: 'SSS', 6: 'SS', 5: 'S', 4: 'A', 3: 'B', 2: 'C', 1: 'F' };
+    var tiers = [top3];
+    MODE_DEFS.forEach(function (md) {
+      var highlighted = (mh[md.key] || []).indexOf(h.name) !== -1;
+      tiers.push(highlighted ? 'SSS' : base);
+    });
+    tiers.push(base); // class list contribution
+    var sum = 0;
+    tiers.forEach(function (t) { sum += (scoreMap[t] !== undefined ? scoreMap[t] : 3); });
+    var avg = Math.round(sum / tiers.length);
+    if (avg < 1) avg = 1;
+    if (avg > 7) avg = 7;
+    return invScore[avg] || 'B';
   }
 
   /* === CUSTOM TIER LIST IMAGE EXPORT (PNG / JPG / SHARE) === */
@@ -1592,6 +1607,7 @@
         '<button type="button" class="seg-btn' + (ui.tierTab === 'overall' ? ' is-active' : '') + '" data-tier-tab="overall">' + esc(tr('tierTabOverall')) + ' (' + heroes.length + ')</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'class' ? ' is-active' : '') + '" data-tier-tab="class">' + esc(tr('tierTabClass')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'modes' ? ' is-active' : '') + '" data-tier-tab="modes">' + esc(tr('tierTabModes')) + '</button>' +
+        '<button type="button" class="seg-btn' + (ui.tierTab === 'top3' ? ' is-active' : '') + '" data-tier-tab="top3">' + esc(tr('tierTabTop3')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'teams' ? ' is-active' : '') + '" data-tier-tab="teams">' + esc(tr('tierTabTeams')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'custom' ? ' is-active' : '') + '" data-tier-tab="custom">' + esc(tr('tierTabCustom')) + '</button>' +
       '</div>';
@@ -1614,7 +1630,12 @@
         ((META_151.patchNotes || []).length ? '<h4 class="sub-panel-title">' + esc(tr('tierChangelogTitle')) + '</h4><ul class="home-patch-list">' + META_151.patchNotes.slice(0, 3).map(function (pn) { return '<li><strong>' + esc(pn.date) + ':</strong> ' + esc(pn.title) + '</li>'; }).join('') + '</ul>' : '') +
       '</details>';
 
-    if (ui.tierTab === 'overall' || ui.tierTab === 'class') {
+    var tierOf = function (h) {
+      if (ui.tierTab === 'top3') return (META_151.top3TiersByHero || {})[h.name] || 'B';
+      if (ui.tierTab === 'class') return (META_151.tiersByHero || {})[h.name] || h.communityTier || 'B';
+      return getEffectiveTier(h);
+    };
+    if (ui.tierTab === 'overall' || ui.tierTab === 'class' || ui.tierTab === 'top3') {
       var roleListT = uniqueField(heroes, 'role', ['Tank', 'Healer', 'Support', 'Melee DPS', 'Ranged DPS', 'Mage DPS', 'Assassin']);
       var elListT = uniqueField(heroes, 'element', (META.elements || []).map(function (e) { return e.id; }));
       var rarListT = uniqueField(heroes, 'baseRarity', ['Unusual', 'Secret', 'Limited', 'Divine', 'Mythic', 'Legendary', 'Epic', 'Rare']);
@@ -1650,7 +1671,7 @@
       bodyHtml = infoHtml + filterBar + (pool.length === 0
         ? '<div class="empty-state">' + esc(tr('emptyCodex')) + '</div>'
         : tiers.map(function (t) {
-            var grp = pool.filter(function (h) { return getEffectiveTier(h) === t; });
+            var grp = pool.filter(function (h) { return tierOf(h) === t; });
             if ((ui.tierTab === 'class' && ui.tierClassFilter !== 'ALL') && !grp.length) return '';
             return (
               '<div class="tier-band">' +
@@ -2361,7 +2382,7 @@
     own: ['all', 'mine', 'locked'],
     dir: ['asc', 'desc'],
     cmode: ['table', 'grid'],
-    ttab: ['overall', 'class', 'modes', 'teams', 'custom']
+    ttab: ['overall', 'class', 'modes', 'top3', 'teams', 'custom']
   };
   function syncUrlState() {
     try {
