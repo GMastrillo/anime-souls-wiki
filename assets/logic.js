@@ -23,6 +23,7 @@
         };
       });
       return Object.assign({}, h, {
+        art: h.art || h.cleanArt || h.file || h.portrait,
         owned: ov && typeof ov.owned === 'boolean' ? ov.owned : false,
         note: ov && typeof ov.note === 'string' ? ov.note : '',
         displayLoreTitle: displayLoreTitle,

@@ -411,8 +411,11 @@
     var h = byId[ui.detailHeroId] || heroes[0];
     if (!h) return;
 
-    var prevId = h.id > 1 ? h.id - 1 : heroes.length;
-    var nextId = h.id < heroes.length ? h.id + 1 : 1;
+    var navList = Logic.sortHeroes(heroes, 'index');
+    var navIdx = 0;
+    for (var ni = 0; ni < navList.length; ni++) { if (navList[ni].id === h.id) { navIdx = ni; break; } }
+    var prevId = navList[(navIdx - 1 + navList.length) % navList.length].id;
+    var nextId = navList[(navIdx + 1) % navList.length].id;
 
     var statRows = [
       [tr('stats.health'), h.stats.health, ''],
