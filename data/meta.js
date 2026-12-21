@@ -1189,6 +1189,57 @@ window.WIKI_META_151.devRules = [
 
 window.WIKI_META_151.patchNotes = [
   {
+    date: "20/12/2026 · 15:56",
+    title: "🎄 ANIME SOULS – WINTER UPDATE",
+    sections: [
+      {
+        heading: "🌌 10 NEW CHAPTERS (51-60)",
+        items: [
+          "The Starless Sea (51-55): fight in the Falling Dark and beat the Star Eater with 3 teams.",
+          "The Prism Rift (56-60): Unusual heroes and rainbow monsters, with up to 8 enemies at once.",
+          "Hero level cap raised to 450."
+        ]
+      },
+      {
+        heading: "🗡️ UNUSUAL WEAPONS II",
+        items: [
+          "10 new Unusual weapons, each with its own passive.",
+          "Only from the Prism Chest."
+        ]
+      },
+      {
+        heading: "🏰 GUILD CASTLE + GUILD PETS",
+        items: [
+          "A brand new snowy guild castle.",
+          "Feed your guild pet by logging in every day.",
+          "Unlock more pets as your guild levels up, and watch them evolve."
+        ]
+      },
+      {
+        heading: "📈 LEVEL HALL",
+        items: [
+          "Level up many heroes at once, no more one by one.",
+          "Auto-level option."
+        ]
+      },
+      {
+        heading: "☃️ WINTER EVENT (until 26 Dec)",
+        items: [
+          "Daily quests for Winter Tokens.",
+          "Festival Egg in the Winter shop: Glimmerwisp, Duskwing and the ultra-rare Nocthorn.",
+          "New look for the Prismheart Egg."
+        ]
+      },
+      {
+        heading: "➡️ COMING SOON",
+        items: [
+          "🏡 Player House",
+          "♾️ Infinite Dungeon"
+        ]
+      }
+    ]
+  },
+  {
     date: "18/12/2026 · 18:41",
     title: "✨ Anime Souls: Update 18 December",
     sections: [

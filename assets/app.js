@@ -7,12 +7,27 @@
   var META = window.WIKI_META || { runes: [], formations: {}, compTemplate: [], pets: {} };
   var META_151 = window.WIKI_META_151 || { tiersByHero: {}, modeHighlights: {}, beginnerGuide: null };
   var CUSTOM_TIERS_KEY = 'anime_souls_custom_tiers_v1';
+  var CUSTOM_TIER_META_KEY = 'anime_souls_custom_tier_meta_v1';
   var DEFAULT_RUNES = ['ward', 'vigor', 'fury', 'fury', 'vigor'];
   function loadCustomTiers() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_TIERS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
   function saveCustomTiers() {
     try { localStorage.setItem(CUSTOM_TIERS_KEY, JSON.stringify(ui.customTiers || {})); } catch (e) {}
+  }
+  function loadCustomTierMeta() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_TIER_META_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveCustomTierMeta() {
+    try { localStorage.setItem(CUSTOM_TIER_META_KEY, JSON.stringify(ui.customTierMeta || {})); } catch (e) {}
+  }
+  function getCustomTierName(t) {
+    var m = ui.customTierMeta && ui.customTierMeta[t];
+    return (m && m.name && m.name.trim()) ? m.name.trim() : t;
+  }
+  function getCustomTierDesc(t, descMap) {
+    var m = ui.customTierMeta && ui.customTierMeta[t];
+    return (m && typeof m.desc === 'string') ? m.desc : ((descMap && descMap[t]) || '');
   }
   var I18N = window.WikiI18n;
   var Logic = window.WikiLogic;
@@ -49,6 +64,7 @@
     tierClassFilter: 'ALL',
     customBrush: 'SSS',
     customTiers: loadCustomTiers(),
+    customTierMeta: loadCustomTierMeta(),
     sortDir: 'desc',
     tierFilterRole: 'ALL',
     tierFilterElement: 'ALL',
@@ -202,6 +218,8 @@
     if (navEventsLbl) navEventsLbl.textContent = tr('navEvents');
     var navBegLbl = document.getElementById('nav-lbl-beginner');
     if (navBegLbl) navBegLbl.textContent = tr('navBeginner');
+    var navBossLbl = document.getElementById('nav-lbl-boss');
+    if (navBossLbl) navBossLbl.textContent = tr('navBoss');
     var navGrpMap = { 'nav-grp-general': 'navGroupGeneral', 'nav-grp-database': 'navGroupDatabase', 'nav-grp-tools': 'navGroupTools' };
     Object.keys(navGrpMap).forEach(function (id) {
       var e = document.getElementById(id);
@@ -1001,10 +1019,10 @@
           var chipRows = Math.max(1, Math.ceil(list.length / cols));
           var chipsH = chipRows * CHIP_H + (chipRows - 1) * GAP;
           measure.font = '600 12px ' + FONT;
-          var descLines = canvasWrapText(measure, descMap[t] || '', HEAD_W - 28);
+          var descLines = canvasWrapText(measure, getCustomTierDesc(t, descMap), HEAD_W - 28);
           var headH = 40 + (descLines.length ? 8 + descLines.length * 15 : 0) + 30;
           var rowH = Math.max(108, chipsH + 32, headH);
-          return { tier: t, list: list, descLines: descLines, rowH: rowH };
+          return { tier: t, label: getCustomTierName(t), list: list, descLines: descLines, rowH: rowH };
         });
 
         var footerH = 54;
@@ -1069,12 +1087,14 @@
           ctx.fillStyle = color;
           ctx.fillRect(PAD + HEAD_W - 3, y, 3, rowH);
 
+          var labelText = row.label || t;
+          var labelSize = labelText.length > 6 ? 20 : (labelText.length > 3 ? 26 : 34);
           var textBlockH = 38 + (row.descLines.length ? 8 + row.descLines.length * 15 : 0);
           var ty = y + Math.max(10, (rowH - textBlockH) / 2);
           ctx.textAlign = 'center';
           ctx.fillStyle = color;
-          ctx.font = '900 34px ' + FONT;
-          ctx.fillText(t, PAD + (HEAD_W - 3) / 2, ty + 32);
+          ctx.font = '900 ' + labelSize + 'px ' + FONT;
+          ctx.fillText(labelText, PAD + (HEAD_W - 3) / 2, ty + 32);
           ctx.fillStyle = '#94a3b8';
           ctx.font = '500 12px ' + FONT;
           row.descLines.forEach(function (ln, li) {
@@ -1804,7 +1824,7 @@
           '<div class="custom-brush-row">' +
             '<div class="tier-class-chips custom-brushes">' +
               brushes.map(function (b) {
-                return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + (b === 'NONE' ? esc(tr('customUnassign')) : b) + '</button>';
+                return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + (b === 'NONE' ? esc(tr('customUnassign')) : esc(getCustomTierName(b))) + '</button>';
               }).join('') +
             '</div>' +
             '<span id="custom-maker-status" class="custom-status" role="status"></span>' +
@@ -1816,9 +1836,9 @@
         return (
           '<div class="tier-band">' +
             '<div class="tier-band-head" style="--tier-color:' + tierVar(t) + '">' +
-              '<span class="tier-band-letter">' + t + '</span>' +
+              '<input type="text" class="tier-band-letter tier-band-letter-input" data-custom-tier-name="' + t + '" value="' + esc(getCustomTierName(t)) + '" maxlength="16" aria-label="Tier name">' +
               '<span class="tier-band-tag">' + esc(tr(groupForTier(t))) + '</span>' +
-              '<span class="tier-band-desc">' + esc(descMap[t] || '') + '</span>' +
+              '<input type="text" class="tier-band-desc tier-band-desc-input" data-custom-tier-desc="' + t + '" value="' + esc(getCustomTierDesc(t, descMap)) + '" maxlength="80" aria-label="Tier description">' +
               '<span class="tabular-num muted-line">' + grp.length + '</span>' +
             '</div>' +
             '<div class="tier-chips-grid">' +
@@ -2097,6 +2117,64 @@
     updateMathCalculatorReadouts();
   }
 
+  function renderNightmareBoss() {
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var el = document.getElementById('boss-body');
+    if (!el) return;
+    function card(name, desc) {
+      return '<div class="skill-card"><div class="skill-head"><span class="skill-name">' + esc(name) + '</span></div><p class="skill-desc">' + esc(desc) + '</p></div>';
+    }
+    el.innerHTML =
+      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('bossHeading')) + '</h2><p class="page-sub">' + esc(tr('bossSub')) + '</p></div></div>' +
+      '<div class="guide-split" style="margin-bottom:16px">' +
+        '<div class="spec-panel">' +
+          '<h3 class="panel-title">' + esc(tr('bossIntelTitle')) + '</h3>' +
+          '<div class="card-tags" style="margin-bottom:10px"><span class="mini-tag">' + esc(tr('bossIntelMode')) + '</span><span class="mini-tag">' + esc(tr('bossIntelForms')) + '</span><span class="mini-tag">' + esc(tr('bossIntelPower')) + '</span></div>' +
+          '<div class="skills-stack" style="margin-bottom:12px">' +
+            card(tr('bossForm1Name'), tr('bossForm1Desc')) +
+            card(tr('bossForm2Name'), tr('bossForm2Desc')) +
+          '</div>' +
+          '<p class="lore-copy">' + esc(tr('bossTankNote')) + '</p>' +
+        '</div>' +
+        '<div class="spec-panel">' +
+          '<h3 class="panel-title">' + esc(tr('bossBeatTitle')) + '</h3>' +
+          '<p class="lore-copy">' + esc(tr('bossBeatDesc')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="spec-panel" style="margin-bottom:16px">' +
+        '<h3 class="panel-title">' + esc(tr('bossMechTitle')) + '</h3>' +
+        '<div class="skills-stack" style="margin-top:10px">' +
+          card(tr('bossGuardName'), tr('bossGuardDesc')) +
+          card(tr('bossOpeningName'), tr('bossOpeningDesc')) +
+          card(tr('bossChainName'), tr('bossChainDesc')) +
+        '</div>' +
+        '<div class="guide-callout" style="margin-top:14px"><strong>' + esc(tr('bossShieldTip')) + '</strong></div>' +
+      '</div>' +
+      '<div class="guide-split" style="margin-bottom:16px">' +
+        '<div class="spec-panel">' +
+          '<h3 class="panel-title">' + esc(tr('bossTimelineTitle')) + '</h3>' +
+          '<div class="skills-stack" style="margin-top:10px">' +
+            card(tr('bossPhase50Name'), tr('bossPhase50Desc')) +
+            card(tr('bossPhase20Name'), tr('bossPhase20Desc')) +
+          '</div>' +
+        '</div>' +
+        '<div class="spec-panel">' +
+          '<h3 class="panel-title">' + esc(tr('bossControlTitle')) + '</h3>' +
+          '<p class="lore-copy" style="margin-bottom:8px">' + esc(tr('bossControlDesc')) + '</p>' +
+          '<p class="lore-copy" style="margin-bottom:8px">' + esc(tr('bossControlManual')) + '</p>' +
+          '<p class="lore-copy">' + esc(tr('bossControlAuto')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="spec-panel">' +
+        '<h3 class="panel-title">' + esc(tr('bossTeamTitle')) + '</h3>' +
+        '<p class="lore-copy" style="margin-bottom:8px">' + esc(tr('bossTeamDesc')) + '</p>' +
+        '<p class="lore-copy" style="margin-bottom:12px">' + esc(tr('bossTeamSurvive')) + '</p>' +
+        '<button type="button" class="btn-primary" data-view="builder">' + esc(tr('bossTeamBuilderBtn')) + '</button>' +
+        '<p class="muted-line" style="margin-top:12px">' + esc(tr('bossSourceNote')) + '</p>' +
+      '</div>';
+  }
+
   function renderHome() {
     var heroes = getHeroes();
     syncChromeTranslations(heroes);
@@ -2107,6 +2185,7 @@
       { view: 'codex', img: 'assets/banners/hero_town.jpg', badge: '151', title: tr('portalCodexTitle'), desc: tr('portalCodexDesc') },
       { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: tr('portalTiersTitle'), desc: tr('portalTiersDesc') },
       { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: tr('portalBuilderTitle'), desc: tr('portalBuilderDesc') },
+      { view: 'boss', img: 'assets/banners/hero_plaza.jpg', badge: 'NM', title: tr('portalBossTitle'), desc: tr('portalBossDesc') },
       { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: tr('portalMathTitle'), desc: tr('portalMathDesc') },
       { view: 'beginner', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: tr('portalBeginnerTitle'), desc: tr('portalBeginnerDesc') },
       { view: 'guide', img: 'assets/banners/hero_town.jpg', badge: 'x7', title: tr('portalGuideTitle'), desc: tr('portalGuideDesc') }
@@ -2262,6 +2341,86 @@
       (cards || '<p class="muted-line">' + esc(tr('patchesEmpty')) + '</p>');
   }
 
+  var PRISM_ITEMS = [
+    { name: 'Nullbreaker', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Every hit strips a buff or shield; +40% damage vs MAGE enemies.', rate: '0.006%' },
+    { name: 'Wrathscale Aegis', slot: 'Shield', stats: 'HP + DEF', passive: 'Attackers take a 15% counter-hit; fire burst below 50% HP.', rate: '0.006%' },
+    { name: 'Twin Crimson Fangs', slot: 'Weapon', stats: 'ATK + 12 SPD', passive: 'Basic attacks hit twice and add Wound; +15% crit chance.', rate: '0.006%' },
+    { name: 'Hollow Crown Scepter', slot: 'Weapon', stats: 'ATK + HP', passive: 'Ignores the first Stun; +3% ATK to all allies.', rate: '0.006%' },
+    { name: 'Sunbreaker', slot: 'Weapon', stats: 'ATK + DEF', passive: '+4% ATK every turn; at the cap ignores 30% DEF.', rate: '0.006%' },
+    { name: 'Severing Fork', slot: 'Weapon', stats: 'ATK + 15 extra CRIT', passive: 'Hits ignore shields; +50% damage vs bosses.', rate: '0.006%' },
+    { name: 'Ashbloom Katana', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Hits cost 1.5% HP, deal +30% and halve the target\'s heals.', rate: '0.006%' },
+    { name: 'Blinkfang Kunai', slot: 'Weapon', stats: 'ATK + 12 SPD + 20 CRIT', passive: 'Marks and blinks; an enemy hit misses, at most every 2nd turn.', rate: '0.006%' },
+    { name: 'Frostlace Rapier', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Every 3rd basic: 4 sure crits that Chill; ult Freezes.', rate: '0.006%' },
+    { name: 'Rendmaw Gauntlets', slot: 'Weapon', stats: 'ATK + HP', passive: 'Wounds, +20% on hurt targets, a rage below 40% HP.', rate: '0.006%' },
+    { name: 'Redwyrm Ascent', slot: 'Weapon', stats: 'ATK + DEF', passive: 'BOOST +4% ATK every 2nd action, up to +24%.', rate: '0.006%' },
+    { name: 'Whitewyrm Divide', slot: 'Weapon', stats: 'ATK + HP', passive: 'Drains the top enemy\'s ATK and DEF, takes half.', rate: '0.006%' },
+    { name: 'Crescent Mercy', slot: 'Weapon', stats: 'ATK + HP + DEF', passive: 'Team heal + cleanse every 3rd action; saves one ally.', rate: '0.006%' },
+    { name: 'Shardlight Blade', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Team crystal shields; halves the first hit each turn.', rate: '0.006%' },
+    { name: 'Pentaprism Edge', slot: 'Weapon', stats: 'ATK + 10 SPD + 20 CRIT', passive: '5 gems, +4% ATK each, then a burst on every enemy.', rate: '0.006%' },
+    { name: 'Ironfall', slot: 'Weapon', stats: '2.5x ATK + HP + DEF + 40 CRIT, -15 SPD', passive: 'No passive: 2.5x ATK, +40 CRIT, +6% all stats.', rate: '0.005%' }
+  ];
+
+  var PRISM_PRIZES = [
+    { name: '10 Prism Shards', rate: '0.6%' },
+    { name: '3 Prism Shards', rate: '4%' },
+    { name: '1 Prism Shard', rate: '25%' },
+    { name: '1 Soul Relic', rate: '4%' },
+    { name: '2 Spirit Eggs', rate: '8%' },
+    { name: '50 Star Essences', rate: '10%' },
+    { name: '30 Star Embers', rate: '14%' },
+    { name: '200 Forge Stones', rate: '14.3%' },
+    { name: '1 Gold Treasure', rate: '19.504%' },
+    { name: '1 Prismheart Egg (pet egg)', rate: '0.5%' }
+  ];
+
+  function renderPrismChest() {
+    var body = document.getElementById('prism-body');
+    if (!body) return;
+
+    var itemsHtml = PRISM_ITEMS.map(function (it) {
+      return (
+        '<div class="spec-panel" style="display:flex;flex-direction:column;gap:6px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+            '<strong style="color:var(--gold)">' + esc(it.name) + '</strong>' +
+            '<span class="tag-chip tabular-num">' + esc(it.rate) + '</span>' +
+          '</div>' +
+          '<div class="muted-line" style="font-size:12px">' + esc(it.slot) + ' · ' + esc(it.stats) + '</div>' +
+          '<p style="margin:0;font-size:13px;line-height:1.45">' + esc(it.passive) + '</p>' +
+        '</div>'
+      );
+    }).join('');
+
+    var prizesHtml = PRISM_PRIZES.map(function (p) {
+      return (
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03)">' +
+          '<span>' + esc(p.name) + '</span>' +
+          '<strong class="tabular-num" style="color:var(--gold)">' + esc(p.rate) + '</strong>' +
+        '</div>'
+      );
+    }).join('');
+
+    body.innerHTML =
+      '<div class="view-head">' +
+        '<div>' +
+          '<h1>Prism Chest</h1>' +
+          '<p class="muted-line">Unusual item: 0.096% per chest · Pity: 750 chests (535 avg) · Free keys: Co-op EXTREME (85% solo, 100% group)</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="spec-panel" style="margin-bottom:16px">' +
+        '<h3 class="panel-title">Unusual Items (16 · 0.096% total)</h3>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px">' +
+          itemsHtml +
+        '</div>' +
+      '</div>' +
+      '<div class="spec-panel">' +
+        '<h3 class="panel-title">Other Prizes</h3>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:12px">' +
+          prizesHtml +
+        '</div>' +
+        '<p class="muted-line" style="margin-top:12px;font-size:12px">Prismheart Egg (Pet Nest): Unusual 0.1%, Secret 1%, Divine 3%, Mythic 95.9%. Cannot be bought or traded.</p>' +
+      '</div>';
+  }
+
   function switchView(viewName) {
     ui.activeView = viewName;
     closeMobileDrawer();
@@ -2286,6 +2445,8 @@
     else if (viewName === 'beginner') renderBeginnerGuide();
     else if (viewName === 'patches') renderPatches();
     else if (viewName === 'events') renderEvents();
+    else if (viewName === 'boss') renderNightmareBoss();
+    else if (viewName === 'prism') renderPrismChest();
     syncUrlState();
     if (window.WikiMotion && window.WikiMotion.onViewChange) {
       requestAnimationFrame(function () { window.WikiMotion.onViewChange(viewName); });
@@ -2305,6 +2466,8 @@
     else if (ui.activeView === 'beginner') renderBeginnerGuide();
     else if (ui.activeView === 'patches') renderPatches();
     else if (ui.activeView === 'events') renderEvents();
+    else if (ui.activeView === 'boss') renderNightmareBoss();
+    else if (ui.activeView === 'prism') renderPrismChest();
   }
 
   function formatCountdown(ms) {
@@ -2360,7 +2523,7 @@
     }, 1000);
   }
 
-  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events'];
+  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events', 'boss'];
   var URL_FIELDS = [
     ['q', 'search', ''],
     ['own', 'ownership', 'all'],
@@ -2797,7 +2960,7 @@
       if (e.target.closest('#btn-team-jpg')) { exportTeamImage('jpeg', 'download'); return; }
       if (e.target.closest('#btn-team-share')) { exportTeamImage('png', 'share'); return; }
       if (e.target.closest('#btn-team-link')) { copyTeamLink(); return; }
-      var viewBtn = e.target.closest('#home-body [data-view]');
+      var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view]');
       if (viewBtn) {
         switchView(viewBtn.dataset.view);
         return;
@@ -2839,6 +3002,18 @@
         else if (e.target.id === 'calc-in-pet') ui.calcPetAtk = Number(e.target.value) || 0;
         else if (e.target.id === 'calc-in-awake') ui.calcAwake = Number(e.target.value) || 0;
         updateMathCalculatorReadouts();
+      } else if (e.target.dataset && e.target.dataset.customTierName) {
+        var tKey = e.target.dataset.customTierName;
+        ui.customTierMeta[tKey] = ui.customTierMeta[tKey] || {};
+        ui.customTierMeta[tKey].name = e.target.value;
+        saveCustomTierMeta();
+        var brushEl = document.querySelector('[data-custom-brush="' + tKey + '"]');
+        if (brushEl) brushEl.textContent = getCustomTierName(tKey);
+      } else if (e.target.dataset && e.target.dataset.customTierDesc) {
+        var dKey = e.target.dataset.customTierDesc;
+        ui.customTierMeta[dKey] = ui.customTierMeta[dKey] || {};
+        ui.customTierMeta[dKey].desc = e.target.value;
+        saveCustomTierMeta();
       }
     });
 

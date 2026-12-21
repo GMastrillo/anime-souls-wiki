@@ -2,25 +2,25 @@
    critique: Sidebar Codex Pro layout with clean hairline elevation, EN/PT/ES density, zero card-in-card clutter */
 
 :root {
-  --bg-void: #0d1017;
-  --bg-sidebar: #111520;
-  --bg-surface: #161b27;
-  --bg-elevated: #1d2434;
-  --bg-well: #0f131c;
-  --bg-scrim: rgba(7, 10, 16, 0.80);
-  --bg-brass-wash: rgba(240, 184, 73, 0.14);
-  --bg-brass-soft: rgba(240, 184, 73, 0.08);
+  --bg-void: #23242a;
+  --bg-sidebar: #1c1d21;
+  --bg-surface: #2c2d33;
+  --bg-elevated: #36373d;
+  --bg-well: #1c1d21;
+  --bg-scrim: rgba(28, 29, 33, 0.85);
+  --bg-brass-wash: rgba(0, 158, 236, 0.14);
+  --bg-brass-soft: rgba(0, 158, 236, 0.08);
   --bg-emerald-wash: rgba(52, 211, 153, 0.14);
 
-  --border-hair: rgba(240, 184, 73, 0.22);
-  --border-subtle: rgba(226, 232, 240, 0.09);
-  --border-brass: rgba(240, 184, 73, 0.52);
+  --border-hair: #33343a;
+  --border-subtle: #33343a;
+  --border-brass: #009eec;
   --border-emerald: rgba(52, 211, 153, 0.44);
 
-  --text-ivory: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --on-brass: #0f131c;
+  --text-ivory: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.75);
+  --text-dim: rgba(255, 255, 255, 0.55);
+  --on-brass: #ffffff;
 
   --brass: #f0b849;
   --brass-bright: #fbbf24;
@@ -553,11 +553,11 @@ button:disabled {
   color: var(--text-muted);
 }
 
-/* Codex Grid */
+/* Codex Grid (Prydwen Characters style) */
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 10px;
 }
 
 .hero-card {
@@ -585,7 +585,7 @@ button:disabled {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 260 / 260;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   padding: 0;
   background-color: var(--bg-well);
@@ -597,6 +597,11 @@ button:disabled {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.25s ease;
+}
+
+.hero-card:hover .card-media img {
+  transform: scale(1.04);
 }
 
 .card-badge-lv {
@@ -2429,4 +2434,198 @@ html, body {
   padding: 14px;
   border: 1px dashed rgba(255, 255, 255, .14);
   border-radius: 10px;
+}
+
+.tier-band-letter-input,
+.tier-band-desc-input {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: inherit;
+  transition: border-color .15s, background .15s;
+}
+.tier-band-letter-input {
+  width: 78px;
+  text-align: center;
+}
+.tier-band-desc-input {
+  min-width: 140px;
+}
+.tier-band-letter-input:hover,
+.tier-band-desc-input:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.tier-band-letter-input:focus,
+.tier-band-desc-input:focus {
+  outline: none;
+  border-color: rgba(240, 184, 73, 0.65);
+  background: rgba(13, 16, 23, 0.55);
+}
+
+/* === Prydwen-inspired clean UI, scrollbars & micro-interactions === */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #36373d #1c1d21;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1d21;
+}
+::-webkit-scrollbar-thumb {
+  background: #36373d;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #484950;
+}
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+  background: #2c2d33;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: #36373d;
+}
+
+.nav-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 12px 16px 4px;
+  margin-top: 4px;
+}
+.nav-section-title:first-child {
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+.nav-link {
+  transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+  border-radius: 0;
+}
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  padding-left: 20px;
+}
+.nav-link.is-active {
+  background: #2c2d33;
+  color: #ffffff;
+  border-left: 3px solid #009eec;
+}
+
+.btn-primary,
+.btn-ghost,
+.tag-chip {
+  border-radius: 0;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+}
+.btn-primary:hover,
+.btn-ghost:hover,
+.tag-chip:hover {
+  transform: translateY(-1px);
+}
+.btn-primary:active,
+.btn-ghost:active,
+.tag-chip:active {
+  transform: translateY(0);
+}
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+.nav-link:focus-visible,
+.tag-chip:focus-visible {
+  outline: 2px solid #009eec;
+  outline-offset: 2px;
+}
+
+.spec-panel,
+.hero-card,
+.home-card {
+  border-radius: 2px;
+  border-color: #33343a;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.hero-card:hover,
+.home-card:hover {
+  background: #36373d;
+  border-color: #484950;
+}
+
+/* === Prydwen-inspired Hero Detail === */
+#view-hero-detail .detail-meta-block,
+#view-hero-detail .detail-builder-box,
+#view-hero-detail .spec-panel {
+  background: #2c2d33;
+  border: 1px solid #33343a;
+  border-radius: 2px;
+}
+#view-hero-detail .panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #009eec;
+  margin-bottom: 12px;
+}
+#view-hero-detail .detail-visual-col img {
+  border-radius: 2px;
+  border: 1px solid #33343a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, #1c1d21 100%);
+}
+
+/* === Prydwen-inspired Global Section & Table Consistency === */
+.view-panel .panel-title,
+.view-panel .sub-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #009eec;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+.tier-band,
+.tier-band-head,
+.tier-hero-chip,
+.builder-slot,
+.compare-col,
+.nav-badge,
+.rarity-pill {
+  border-radius: 2px;
+}
+.tier-band {
+  border: 1px solid #33343a;
+  background: #2c2d33;
+}
+.tier-hero-chip {
+  border: 1px solid #33343a;
+  background: #23242a;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+.tier-hero-chip:hover {
+  background: #36373d;
+  border-color: #484950;
+  transform: translateY(-1px);
+}
+table {
+  border-collapse: collapse;
+}
+th {
+  background: #1c1d21;
+  border-bottom: 2px solid #33343a;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+td {
+  border-bottom: 1px solid #33343a;
 }
