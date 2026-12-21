@@ -8,6 +8,7 @@
   var META_151 = window.WIKI_META_151 || { tiersByHero: {}, modeHighlights: {}, beginnerGuide: null };
   var CUSTOM_TIERS_KEY = 'anime_souls_custom_tiers_v1';
   var CUSTOM_TIER_META_KEY = 'anime_souls_custom_tier_meta_v1';
+  var CUSTOM_TIER_ORDER_KEY = 'anime_souls_custom_tier_order_v1';
   var DEFAULT_RUNES = ['ward', 'vigor', 'fury', 'fury', 'vigor'];
   function loadCustomTiers() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_TIERS_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -20,6 +21,67 @@
   }
   function saveCustomTierMeta() {
     try { localStorage.setItem(CUSTOM_TIER_META_KEY, JSON.stringify(ui.customTierMeta || {})); } catch (e) {}
+  }
+  function loadCustomTierOrder() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_TIER_ORDER_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveCustomTierOrder() {
+    try { localStorage.setItem(CUSTOM_TIER_ORDER_KEY, JSON.stringify(ui.customTierOrder || {})); } catch (e) {}
+  }
+  function syncCustomTierOrder(heroes) {
+    var tiers = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F'];
+    var order = ui.customTierOrder || {};
+    var validSet = {};
+    (heroes || []).forEach(function (h) { validSet[h.id] = true; });
+    tiers.forEach(function (t) {
+      var list = Array.isArray(order[t]) ? order[t].filter(function (id) { return validSet[id] && ui.customTiers[id] === t; }) : [];
+      var seen = {};
+      list.forEach(function (id) { seen[id] = true; });
+      (heroes || []).forEach(function (h) {
+        if (ui.customTiers[h.id] === t && !seen[h.id]) { list.push(h.id); seen[h.id] = true; }
+      });
+      order[t] = list;
+    });
+    ui.customTierOrder = order;
+  }
+  function getOrderedCustomTierHeroes(t, heroes) {
+    syncCustomTierOrder(heroes);
+    var map = {};
+    (heroes || []).forEach(function (h) { map[h.id] = h; });
+    return (ui.customTierOrder[t] || []).map(function (id) { return map[id]; }).filter(Boolean);
+  }
+  function moveCustomHeroTo(heroId, targetTier, beforeHeroId) {
+    var tiers = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F'];
+    tiers.forEach(function (t) {
+      if (Array.isArray(ui.customTierOrder[t])) {
+        ui.customTierOrder[t] = ui.customTierOrder[t].filter(function (id) { return id !== heroId; });
+      }
+    });
+    if (!targetTier || targetTier === 'NONE') {
+      delete ui.customTiers[heroId];
+    } else {
+      ui.customTiers[heroId] = targetTier;
+      var arr = Array.isArray(ui.customTierOrder[targetTier]) ? ui.customTierOrder[targetTier] : [];
+      var idx = beforeHeroId ? arr.indexOf(beforeHeroId) : -1;
+      if (idx !== -1) arr.splice(idx, 0, heroId);
+      else arr.push(heroId);
+      ui.customTierOrder[targetTier] = arr;
+    }
+    saveCustomTiers();
+    saveCustomTierOrder();
+  }
+  function stepCustomHeroOrder(heroId, delta) {
+    var t = ui.customTiers[heroId];
+    if (!t || !Array.isArray(ui.customTierOrder[t])) return;
+    var arr = ui.customTierOrder[t];
+    var idx = arr.indexOf(heroId);
+    if (idx === -1) return;
+    var next = idx + delta;
+    if (next < 0 || next >= arr.length) return;
+    var tmp = arr[idx];
+    arr[idx] = arr[next];
+    arr[next] = tmp;
+    saveCustomTierOrder();
   }
   function getCustomTierName(t) {
     var m = ui.customTierMeta && ui.customTierMeta[t];
@@ -65,6 +127,8 @@
     customBrush: 'SSS',
     customTiers: loadCustomTiers(),
     customTierMeta: loadCustomTierMeta(),
+    customTierOrder: loadCustomTierOrder(),
+    customSelectedHeroId: null,
     sortDir: 'desc',
     tierFilterRole: 'ALL',
     tierFilterElement: 'ALL',
@@ -1059,11 +1123,10 @@
       var tiers = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F'];
       var tierColors = { SSS: '#ff7070', SS: '#ffa45b', S: '#f2d15b', A: '#6ee08e', B: '#68b8ff', C: '#73dce8', F: '#d290ff' };
       var groups = {};
-      tiers.forEach(function (t) { groups[t] = []; });
       var placedCount = 0;
-      heroes.forEach(function (h) {
-        var t = ui.customTiers[h.id];
-        if (t && groups[t]) { groups[t].push(h); placedCount++; }
+      tiers.forEach(function (t) {
+        groups[t] = getOrderedCustomTierHeroes(t, heroes);
+        placedCount += groups[t].length;
       });
       var unassigned = heroes.length - placedCount;
 
@@ -1874,11 +1937,24 @@
         '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsStarter')) + '</h3><div class="teams-grid">' + starterTeams.map(teamCard).join('') + '</div></section>' +
         '<section class="team-section"><h3 class="sub-panel-title">' + esc(tr('tierTeamsModes')) + '</h3><p class="muted-line" style="margin:0 0 12px">' + esc(tr('tierTeamsModeNote')) + '</p><div class="teams-grid">' + modeTeams.map(teamCard).join('') + '</div></section>';
     } else if (ui.tierTab === 'custom') {
-      var brushes = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F', 'NONE'];
+      var brushes = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'F', 'REORDER', 'NONE'];
+      var selHeroObj = ui.customSelectedHeroId ? heroes.find(function (x) { return x.id === ui.customSelectedHeroId; }) : null;
+      var reorderControls = (ui.customBrush === 'REORDER' || selHeroObj) ? (
+        '<div class="custom-reorder-bar">' +
+          '<span class="muted-line">' + (selHeroObj ? ('Selected: <strong>' + esc(selHeroObj.name) + '</strong>') : 'Tap a hero to select, then use arrows or drag &amp; drop to reorder') + '</span>' +
+          (selHeroObj ? (
+            '<div class="action-row">' +
+              '<button type="button" class="btn-mini" id="btn-custom-move-left" title="Move left">◀</button>' +
+              '<button type="button" class="btn-mini" id="btn-custom-move-right" title="Move right">▶</button>' +
+              '<button type="button" class="btn-mini" id="btn-custom-deselect">✕</button>' +
+            '</div>'
+          ) : '') +
+        '</div>'
+      ) : '';
       var toolbar =
         '<div class="spec-panel custom-maker-panel">' +
           '<div class="custom-maker-top">' +
-            '<div class="custom-maker-title"><h3 class="panel-title">' + esc(tr('customTitle')) + '</h3><p class="muted-line">' + esc(tr('customSub')) + '</p></div>' +
+            '<div class="custom-maker-title"><h3 class="panel-title">' + esc(tr('customTitle')) + '</h3><p class="muted-line">' + esc(tr('customSub')) + ' · Drag &amp; drop or use ⇄ Reorder inside tiers.</p></div>' +
             '<div class="action-row">' +
               '<button type="button" class="btn-ghost" id="btn-custom-load-meta">' + esc(tr('customLoadMeta')) + '</button>' +
               '<button type="button" class="btn-ghost" id="btn-custom-clear">' + esc(tr('customClear')) + '</button>' +
@@ -1896,17 +1972,19 @@
           '<div class="custom-brush-row">' +
             '<div class="tier-class-chips custom-brushes">' +
               brushes.map(function (b) {
-                return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + (b === 'NONE' ? esc(tr('customUnassign')) : esc(getCustomTierName(b))) + '</button>';
+                var lbl = b === 'NONE' ? tr('customUnassign') : (b === 'REORDER' ? '⇄ Reorder' : getCustomTierName(b));
+                return '<button type="button" class="tag-chip custom-brush-btn' + (ui.customBrush === b ? ' is-active' : '') + '" data-custom-brush="' + b + '">' + esc(lbl) + '</button>';
               }).join('') +
             '</div>' +
             '<span id="custom-maker-status" class="custom-status" role="status"></span>' +
           '</div>' +
+          reorderControls +
         '</div>';
 
       var customBands = tiers.map(function (t) {
-        var grp = heroes.filter(function (h) { return ui.customTiers[h.id] === t; });
+        var grp = getOrderedCustomTierHeroes(t, heroes);
         return (
-          '<div class="tier-band">' +
+          '<div class="tier-band" data-custom-drop-tier="' + t + '">' +
             '<div class="tier-band-head" style="--tier-color:' + tierVar(t) + '">' +
               '<input type="text" class="tier-band-letter tier-band-letter-input" data-custom-tier-name="' + t + '" value="' + esc(getCustomTierName(t)) + '" maxlength="16" aria-label="Tier name">' +
               '<span class="tier-band-tag">' + esc(tr(groupForTier(t))) + '</span>' +
@@ -1915,8 +1993,9 @@
             '</div>' +
             '<div class="tier-chips-grid">' +
               (grp.length ? grp.map(function (h) {
+                var isSel = ui.customSelectedHeroId === h.id;
                 return (
-                  '<button type="button" class="tier-hero-chip is-custom-chip" data-custom-hero="' + h.id + '">' +
+                  '<button type="button" draggable="true" class="tier-hero-chip is-custom-chip' + (isSel ? ' is-selected-chip' : '') + '" data-custom-hero="' + h.id + '" data-custom-tier="' + t + '">' +
                     '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
                     '<span>' + esc(h.name) + '</span>' +
                   '</button>'
@@ -1929,12 +2008,13 @@
 
       var unassigned = heroes.filter(function (h) { return !ui.customTiers[h.id]; });
       var poolHtml =
-        '<div class="spec-panel" style="margin-top:16px">' +
+        '<div class="spec-panel" data-custom-drop-tier="NONE" style="margin-top:16px">' +
           '<h4 class="sub-panel-title">' + esc(tr('customPoolTitle', { n: unassigned.length })) + '</h4>' +
           '<div class="tier-chips-grid">' +
             unassigned.map(function (h) {
+              var isSel = ui.customSelectedHeroId === h.id;
               return (
-                '<button type="button" class="tier-hero-chip is-custom-chip" data-custom-hero="' + h.id + '">' +
+                '<button type="button" draggable="true" class="tier-hero-chip is-custom-chip' + (isSel ? ' is-selected-chip' : '') + '" data-custom-hero="' + h.id + '" data-custom-tier="NONE">' +
                   '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
                   '<span>' + esc(h.name) + '</span>' +
                 '</button>'
@@ -3033,29 +3113,61 @@
       var brushBtn = e.target.closest('[data-custom-brush]');
       if (brushBtn) {
         ui.customBrush = brushBtn.dataset.customBrush;
+        if (ui.customBrush !== 'REORDER') ui.customSelectedHeroId = null;
+        renderTiers();
+        return;
+      }
+      if (e.target.closest('#btn-custom-move-left') && ui.customSelectedHeroId) {
+        stepCustomHeroOrder(ui.customSelectedHeroId, -1);
+        renderTiers();
+        return;
+      }
+      if (e.target.closest('#btn-custom-move-right') && ui.customSelectedHeroId) {
+        stepCustomHeroOrder(ui.customSelectedHeroId, 1);
+        renderTiers();
+        return;
+      }
+      if (e.target.closest('#btn-custom-deselect')) {
+        ui.customSelectedHeroId = null;
         renderTiers();
         return;
       }
       var customHeroBtn = e.target.closest('[data-custom-hero]');
       if (customHeroBtn) {
         var chId = Number(customHeroBtn.dataset.customHero);
-        if (ui.customBrush === 'NONE') delete ui.customTiers[chId];
-        else ui.customTiers[chId] = ui.customBrush;
-        saveCustomTiers();
+        if (ui.customBrush === 'REORDER') {
+          if (!ui.customSelectedHeroId) {
+            if (ui.customTiers[chId]) ui.customSelectedHeroId = chId;
+          } else if (ui.customSelectedHeroId === chId) {
+            ui.customSelectedHeroId = null;
+          } else if (ui.customTiers[chId]) {
+            moveCustomHeroTo(ui.customSelectedHeroId, ui.customTiers[chId], chId);
+            ui.customSelectedHeroId = null;
+          }
+          renderTiers();
+          return;
+        }
+        moveCustomHeroTo(chId, ui.customBrush, null);
         renderTiers();
         return;
       }
       if (e.target.closest('#btn-custom-load-meta')) {
         var allH = getHeroes();
         ui.customTiers = {};
+        ui.customTierOrder = {};
         allH.forEach(function (h) { ui.customTiers[h.id] = getEffectiveTier(h); });
+        syncCustomTierOrder(allH);
         saveCustomTiers();
+        saveCustomTierOrder();
         renderTiers();
         return;
       }
       if (e.target.closest('#btn-custom-clear')) {
         ui.customTiers = {};
+        ui.customTierOrder = {};
+        ui.customSelectedHeroId = null;
         saveCustomTiers();
+        saveCustomTierOrder();
         renderTiers();
         return;
       }

@@ -3936,3 +3936,30 @@ td {
     font-size: 16px;
   }
 }
+
+/* === Custom Tier Maker Drag & Drop / Reorder === */
+.custom-reorder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #1c1d21;
+  border: 1px solid #33343a;
+}
+.tier-hero-chip.is-custom-chip[draggable="true"] {
+  cursor: grab;
+}
+.tier-hero-chip.is-custom-chip.is-selected-chip {
+  border-color: #009eec !important;
+  background: rgba(0, 158, 236, 0.22) !important;
+  box-shadow: 0 0 0 1px #009eec;
+}
+.tier-hero-chip.is-drag-over {
+  border-left: 3px solid #009eec !important;
+}
+.tier-band.is-drag-target {
+  border-color: #009eec !important;
+}
