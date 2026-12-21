@@ -2424,22 +2424,22 @@
   }
 
   var PRISM_ITEMS = [
-    { name: 'Nullbreaker', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Every hit strips a buff or shield; +40% damage vs MAGE enemies.', rate: '0.006%' },
-    { name: 'Wrathscale Aegis', slot: 'Shield', stats: 'HP + DEF', passive: 'Attackers take a 15% counter-hit; fire burst below 50% HP.', rate: '0.006%' },
-    { name: 'Twin Crimson Fangs', slot: 'Weapon', stats: 'ATK + 12 SPD', passive: 'Basic attacks hit twice and add Wound; +15% crit chance.', rate: '0.006%' },
-    { name: 'Hollow Crown Scepter', slot: 'Weapon', stats: 'ATK + HP', passive: 'Ignores the first Stun; +3% ATK to all allies.', rate: '0.006%' },
-    { name: 'Sunbreaker', slot: 'Weapon', stats: 'ATK + DEF', passive: '+4% ATK every turn; at the cap ignores 30% DEF.', rate: '0.006%' },
-    { name: 'Severing Fork', slot: 'Weapon', stats: 'ATK + 15 extra CRIT', passive: 'Hits ignore shields; +50% damage vs bosses.', rate: '0.006%' },
-    { name: 'Ashbloom Katana', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Hits cost 1.5% HP, deal +30% and halve the target\'s heals.', rate: '0.006%' },
-    { name: 'Blinkfang Kunai', slot: 'Weapon', stats: 'ATK + 12 SPD + 20 CRIT', passive: 'Marks and blinks; an enemy hit misses, at most every 2nd turn.', rate: '0.006%' },
-    { name: 'Frostlace Rapier', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Every 3rd basic: 4 sure crits that Chill; ult Freezes.', rate: '0.006%' },
-    { name: 'Rendmaw Gauntlets', slot: 'Weapon', stats: 'ATK + HP', passive: 'Wounds, +20% on hurt targets, a rage below 40% HP.', rate: '0.006%' },
-    { name: 'Redwyrm Ascent', slot: 'Weapon', stats: 'ATK + DEF', passive: 'BOOST +4% ATK every 2nd action, up to +24%.', rate: '0.006%' },
-    { name: 'Whitewyrm Divide', slot: 'Weapon', stats: 'ATK + HP', passive: 'Drains the top enemy\'s ATK and DEF, takes half.', rate: '0.006%' },
-    { name: 'Crescent Mercy', slot: 'Weapon', stats: 'ATK + HP + DEF', passive: 'Team heal + cleanse every 3rd action; saves one ally.', rate: '0.006%' },
-    { name: 'Shardlight Blade', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Team crystal shields; halves the first hit each turn.', rate: '0.006%' },
-    { name: 'Pentaprism Edge', slot: 'Weapon', stats: 'ATK + 10 SPD + 20 CRIT', passive: '5 gems, +4% ATK each, then a burst on every enemy.', rate: '0.006%' },
-    { name: 'Ironfall', slot: 'Weapon', stats: '2.5x ATK + HP + DEF + 40 CRIT, -15 SPD', passive: 'No passive: 2.5x ATK, +40 CRIT, +6% all stats.', rate: '0.005%' }
+    { name: 'Nullbreaker', img: 'assets/prism/nullbreaker.jpg', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Every hit strips a buff or shield; +40% damage vs MAGE enemies.', rate: '0.006%' },
+    { name: 'Wrathscale Aegis', img: 'assets/prism/wrathscale_aegis.jpg', slot: 'Shield', stats: 'HP + DEF', passive: 'Attackers take a 15% counter-hit; fire burst below 50% HP.', rate: '0.006%' },
+    { name: 'Twin Crimson Fangs', img: 'assets/prism/twin_crimson_fangs.jpg', slot: 'Weapon', stats: 'ATK + 12 SPD', passive: 'Basic attacks hit twice and add Wound; +15% crit chance.', rate: '0.006%' },
+    { name: 'Hollow Crown Scepter', img: 'assets/prism/hollow_crown_scepter.jpg', slot: 'Weapon', stats: 'ATK + HP', passive: 'Ignores the first Stun; +3% ATK to all allies.', rate: '0.006%' },
+    { name: 'Sunbreaker', img: 'assets/prism/sunbreaker.jpg', slot: 'Weapon', stats: 'ATK + DEF', passive: '+4% ATK every turn; at the cap ignores 30% DEF.', rate: '0.006%' },
+    { name: 'Severing Fork', img: 'assets/prism/severing_fork.jpg', slot: 'Weapon', stats: 'ATK + 15 extra CRIT', passive: 'Hits ignore shields; +50% damage vs bosses.', rate: '0.006%' },
+    { name: 'Ashbloom Katana', img: 'assets/prism/ashbloom_katana.jpg', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Hits cost 1.5% HP, deal +30% and halve the target\'s heals.', rate: '0.006%' },
+    { name: 'Blinkfang Kunai', img: 'assets/prism/blinkfang_kunai.jpg', slot: 'Weapon', stats: 'ATK + 12 SPD + 20 CRIT', passive: 'Marks and blinks; an enemy hit misses, at most every 2nd turn.', rate: '0.006%' },
+    { name: 'Frostlace Rapier', img: 'assets/prism/frostlace_rapier.jpg', slot: 'Weapon', stats: 'ATK + 30 extra CRIT', passive: 'Every 3rd basic: 4 sure crits that Chill; ult Freezes.', rate: '0.006%' },
+    { name: 'Rendmaw Gauntlets', img: 'assets/prism/rendmaw_gauntlets.jpg', slot: 'Weapon', stats: 'ATK + HP', passive: 'Wounds, +20% on hurt targets, a rage below 40% HP.', rate: '0.006%' },
+    { name: 'Redwyrm Ascent', img: 'assets/prism/redwyrm_ascent.jpg', slot: 'Weapon', stats: 'ATK + DEF', passive: 'BOOST +4% ATK every 2nd action, up to +24%.', rate: '0.006%' },
+    { name: 'Whitewyrm Divide', img: 'assets/prism/whitewyrm_divide.jpg', slot: 'Weapon', stats: 'ATK + HP', passive: 'Drains the top enemy\'s ATK and DEF, takes half.', rate: '0.006%' },
+    { name: 'Crescent Mercy', img: 'assets/prism/crescent_mercy.jpg', slot: 'Weapon', stats: 'ATK + HP + DEF', passive: 'Team heal + cleanse every 3rd action; saves one ally.', rate: '0.006%' },
+    { name: 'Shardlight Blade', img: 'assets/prism/shardlight_blade.jpg', slot: 'Weapon', stats: 'ATK + DEF', passive: 'Team crystal shields; halves the first hit each turn.', rate: '0.006%' },
+    { name: 'Pentaprism Edge', img: 'assets/prism/pentaprism_edge.jpg', slot: 'Weapon', stats: 'ATK + 10 SPD + 20 CRIT', passive: '5 gems, +4% ATK each, then a burst on every enemy.', rate: '0.006%' },
+    { name: 'Ironfall', img: 'assets/prism/ironfall.jpg', slot: 'Weapon', stats: '2.5x ATK + HP + DEF + 40 CRIT, -15 SPD', passive: 'No passive: 2.5x ATK, +40 CRIT, +6% all stats.', rate: '0.005%' }
   ];
 
   var PRISM_PRIZES = [
@@ -2461,13 +2461,16 @@
 
     var itemsHtml = PRISM_ITEMS.map(function (it) {
       return (
-        '<div class="spec-panel" style="display:flex;flex-direction:column;gap:6px">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            '<strong style="color:var(--rar-unusual)">' + esc(it.name) + '</strong>' +
-            '<span class="tag-chip tabular-num">' + esc(it.rate) + '</span>' +
+        '<div class="spec-panel" style="display:flex;gap:12px;align-items:flex-start">' +
+          '<img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy" style="width:68px;height:68px;object-fit:cover;flex:0 0 68px;border:1px solid #33343a">' +
+          '<div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+              '<strong style="color:var(--rar-unusual)">' + esc(it.name) + '</strong>' +
+              '<span class="tag-chip tabular-num">' + esc(it.rate) + '</span>' +
+            '</div>' +
+            '<div class="muted-line" style="font-size:12px">' + esc(it.slot) + ' · ' + esc(it.stats) + '</div>' +
+            '<p style="margin:0;font-size:13px;line-height:1.45">' + highlightSkillNums(esc(it.passive)) + '</p>' +
           '</div>' +
-          '<div class="muted-line" style="font-size:12px">' + esc(it.slot) + ' · ' + esc(it.stats) + '</div>' +
-          '<p style="margin:0;font-size:13px;line-height:1.45">' + highlightSkillNums(esc(it.passive)) + '</p>' +
         '</div>'
       );
     }).join('');
