@@ -3226,6 +3226,49 @@
       }
     });
 
+    var dragHeroId = null;
+    document.addEventListener('dragstart', function (e) {
+      var chip = e.target.closest && e.target.closest('[data-custom-hero]');
+      if (!chip) return;
+      dragHeroId = Number(chip.dataset.customHero);
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(dragHeroId));
+      }
+    });
+    document.addEventListener('dragover', function (e) {
+      if (!dragHeroId) return;
+      var chip = e.target.closest && e.target.closest('[data-custom-hero]');
+      var band = e.target.closest && e.target.closest('[data-custom-drop-tier]');
+      if (chip || band) {
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      }
+    });
+    document.addEventListener('drop', function (e) {
+      if (!dragHeroId) return;
+      var targetChip = e.target.closest && e.target.closest('[data-custom-hero]');
+      var targetBand = e.target.closest && e.target.closest('[data-custom-drop-tier]');
+      if (!targetChip && !targetBand) { dragHeroId = null; return; }
+      e.preventDefault();
+      var srcId = dragHeroId;
+      dragHeroId = null;
+      if (targetChip) {
+        var beforeId = Number(targetChip.dataset.customHero);
+        var tgtTier = targetChip.dataset.customTier || ui.customTiers[beforeId] || 'NONE';
+        if (srcId !== beforeId) {
+          moveCustomHeroTo(srcId, tgtTier, tgtTier === 'NONE' ? null : beforeId);
+          renderTiers();
+        }
+        return;
+      }
+      if (targetBand) {
+        moveCustomHeroTo(srcId, targetBand.dataset.customDropTier, null);
+        renderTiers();
+      }
+    });
+    document.addEventListener('dragend', function () { dragHeroId = null; });
+
     document.addEventListener('change', function (e) {
       if (e.target.id === 'sel-cmp-a') { ui.compareA = Number(e.target.value); renderCompare(); }
       else if (e.target.id === 'sel-cmp-b') { ui.compareB = Number(e.target.value); renderCompare(); }
