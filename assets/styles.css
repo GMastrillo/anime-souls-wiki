@@ -2629,3 +2629,57 @@ th {
 td {
   border-bottom: 1px solid #33343a;
 }
+
+/* === Prydwen Exact Sidebar & Codex Card Cleanup === */
+#side-nav .nav-badge {
+  display: none;
+}
+#side-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#side-nav .nav-ico {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: 0.78;
+}
+#side-nav .nav-link.is-active .nav-ico,
+#side-nav .nav-link:hover .nav-ico {
+  opacity: 1;
+}
+
+/* Prydwen-style clean portrait-only Codex cards */
+.hero-grid .hero-card {
+  position: relative;
+  border-radius: 0;
+  border: 1px solid #33343a;
+  border-top: 2px solid var(--rar-color, #009eec);
+}
+.hero-grid .hero-card .card-badge-lv,
+.hero-grid .hero-card .card-tags,
+.hero-grid .hero-card .card-actions,
+.hero-grid .hero-card .card-meta-row {
+  display: none !important;
+}
+.hero-grid .hero-card .card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 6px 7px;
+  background: linear-gradient(to top, rgba(13, 16, 23, 0.94) 0%, rgba(13, 16, 23, 0.6) 60%, transparent 100%);
+  pointer-events: none;
+  text-align: center;
+}
+.hero-grid .hero-card .card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

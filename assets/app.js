@@ -1929,6 +1929,29 @@
       '</div>'
     ) : '';
 
+    var festivalPetsHtml =
+      '<div class="spec-panel" style="margin-top:14px">' +
+        '<h4 class="sub-panel-title">Winter Event — Limited Pets (Festival Egg)</h4>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">' +
+          '<div class="pet-sample-box" style="margin-top:0">' +
+            '<img src="pets/glimmerwisp.png" alt="Glimmerwisp">' +
+            '<div><div class="panel-title">Glimmerwisp</div><div class="muted-line">Festival Egg (Winter Event)</div></div>' +
+          '</div>' +
+          '<div class="pet-sample-box" style="margin-top:0">' +
+            '<img src="pets/duskwing.png" alt="Duskwing">' +
+            '<div><div class="panel-title">Duskwing</div><div class="muted-line">Festival Egg (Winter Event)</div></div>' +
+          '</div>' +
+          '<div class="pet-sample-box" style="margin-top:0">' +
+            '<div>' +
+              '<div class="panel-title">Nocthorn · Limited Unusual <span class="nav-badge">0.096%</span></div>' +
+              '<div class="muted-line">Crown of the Long Night · Every hero: +15% Attack · +13% Health · +13% Defense · +6 Speed · +21% Crit damage</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    secPetHtml += festivalPetsHtml;
+
     document.getElementById('guide-body').innerHTML =
       '<div class="page-head"><div><h2 class="page-title">' + esc(tr('guideHeading')) + '</h2><p class="page-sub">' + esc(tr('guideSub')) + '</p></div></div>' +
       '<div class="spec-panel" style="margin-bottom:20px">' +
