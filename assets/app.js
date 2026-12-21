@@ -68,8 +68,49 @@
     sortDir: 'desc',
     tierFilterRole: 'ALL',
     tierFilterElement: 'ALL',
-    tierFilterRarity: 'ALL'
+    tierFilterRarity: 'ALL',
+    detailTab: 'kit',
+    sidebarMinimal: false
   };
+
+  function elementIconSvg(el) {
+    if (el === 'Ember') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 1 1-10 0c0-2.5 1.3-4.5 2.5-6-.2 1.8.8 3 2 3-.6-2.2-.3-4.8.5-7z"/></svg>';
+    if (el === 'Tide') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5C12 2.5 6 9.6 6 14a6 6 0 0 0 12 0c0-4.4-6-11.5-6-11.5z"/></svg>';
+    if (el === 'Frost') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1M2 12h20"/></svg>';
+    if (el === 'Blossom') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3c2.2 2.2 2.8 5.2 0 7.5C9.2 8.2 9.8 5.2 12 3zm9 9c-2.2 2.2-5.2 2.8-7.5 0 2.3-2.8 5.3-2.2 7.5 0zm-9 9c-2.2-2.2-2.8-5.2 0-7.5 2.8 2.3 2.2 5.3 0 7.5zM3 12c2.2-2.2 5.2-2.8 7.5 0-2.3 2.8-5.3 2.2-7.5 0z"/></svg>';
+    if (el === 'Light') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2z"/></svg>';
+    if (el === 'Shadow') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>';
+  }
+
+  function roleIconSvg(role) {
+    if (role === 'Tank') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    if (role === 'Melee DPS') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>';
+    if (role === 'Ranged DPS') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>';
+    if (role === 'Mage DPS') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4V2m0 14v-2M8 9h2m10 0h2m-4.2 3.8L19 14m-4-5l.01 0M3 21l9-9m1.2-6.2L12 4"/></svg>';
+    if (role === 'Assassin') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20L19 5M15 5h4v4M4 14l6 6"/></svg>';
+    if (role === 'Support') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>';
+    if (role === 'Healer') return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>';
+  }
+
+  function highlightSkillNums(safeHtml) {
+    return safeHtml.replace(/([+-]?\d+(?:[.,]\d+)?%|\b\d+(?:[.,]\d+)?(?:x|s)\b)/g, '<span class="pw-num-hl">$1</span>');
+  }
+
+  function renderPrydwenCharCard(h) {
+    return (
+      '<button type="button" class="hero-card pw-char-card' + (h.owned ? ' is-collected' : '') + '" data-open-hero="' + h.id + '" style="--rar-color:' + rarityVar(h.baseRarity) + ';--el-color:' + elementVar(h.element) + '">' +
+        '<div class="card-media">' +
+          '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
+          '<span class="pw-card-el" style="color:' + elementVar(h.element) + '" title="' + esc(h.element) + '">' + elementIconSvg(h.element) + '</span>' +
+          '<span class="pw-card-tier" style="--t-col:' + tierVar(h.communityTier) + '">' + esc(h.communityTier) + '</span>' +
+          (h.owned ? '<span class="pw-card-owned" title="Owned">★</span>' : '') +
+          '<div class="pw-card-name-bar"><span class="card-name">' + esc(h.name) + '</span></div>' +
+        '</div>' +
+      '</button>'
+    );
+  }
 
   function tr(key, vars) {
     return I18N.t(ui.lang, key, vars);
@@ -294,6 +335,40 @@
     fillSelect('filter-element', makeOpts(elList), ui.element);
     fillSelect('filter-tier', [['ALL', tr('allOpt')], ['SSS', 'SSS'], ['SS', 'SS'], ['S', 'S'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['F', 'F']], ui.communityTier);
 
+    var clearSearchBtn = document.getElementById('btn-search-clear');
+    if (clearSearchBtn) clearSearchBtn.hidden = !ui.search;
+
+    var rarShort = { Unusual: 'UNU', Secret: 'SEC', Limited: 'LIM', Divine: 'DIV', Mythic: 'MYT', Legendary: 'LEG', Epic: 'EPI', Rare: 'RAR' };
+    var rarBox = document.getElementById('pw-rarity-btns');
+    if (rarBox) {
+      rarBox.innerHTML =
+        '<button type="button" class="pw-fbtn' + (ui.baseRarity === 'ALL' ? ' is-active' : '') + '" data-pw-rar="ALL" title="' + esc(tr('allOpt')) + '">✱</button>' +
+        rarList.map(function (r) {
+          var on = ui.baseRarity === r;
+          return '<button type="button" class="pw-fbtn pw-fbtn-txt' + (on ? ' is-active' : '') + '" data-pw-rar="' + esc(r) + '" style="--f-col:' + rarityVar(r) + '" title="' + esc(r) + '">' + esc(rarShort[r] || r.slice(0, 3).toUpperCase()) + '</button>';
+        }).join('');
+    }
+
+    var elBox = document.getElementById('pw-element-btns');
+    if (elBox) {
+      elBox.innerHTML =
+        '<button type="button" class="pw-fbtn' + (ui.element === 'ALL' ? ' is-active' : '') + '" data-pw-el="ALL" title="' + esc(tr('allOpt')) + '">✱</button>' +
+        elList.map(function (el) {
+          var on = ui.element === el;
+          return '<button type="button" class="pw-fbtn' + (on ? ' is-active' : '') + '" data-pw-el="' + esc(el) + '" style="color:' + (on ? '#fff' : elementVar(el)) + ';--f-col:' + elementVar(el) + '" title="' + esc(el) + '">' + elementIconSvg(el) + '</button>';
+        }).join('');
+    }
+
+    var roleBox = document.getElementById('pw-role-btns');
+    if (roleBox) {
+      roleBox.innerHTML =
+        '<button type="button" class="pw-fbtn' + (ui.role === 'ALL' ? ' is-active' : '') + '" data-pw-role="ALL" title="' + esc(tr('allOpt')) + '">✱</button>' +
+        roleList.map(function (rl) {
+          var on = ui.role === rl;
+          return '<button type="button" class="pw-fbtn' + (on ? ' is-active' : '') + '" data-pw-role="' + esc(rl) + '" title="' + esc(rl) + '">' + roleIconSvg(rl) + '</button>';
+        }).join('');
+    }
+
     var tagMap = tr('tags');
     var keys = ['ALL'].concat(Object.keys(tagMap));
     document.getElementById('tags-strip').innerHTML = keys.map(function (k) {
@@ -386,39 +461,7 @@
 
     box.innerHTML =
       '<div class="hero-grid">' +
-      sorted.map(function (h) {
-        var tagsHtml = h.tags.slice(0, 3).map(function (t) {
-          return '<span class="mini-tag">' + esc(tagLabels[t] || t) + '</span>';
-        }).join('');
-        var inIdx = state.activeSlots.indexOf(h.id);
-        var teamLbl = inIdx !== -1 ? tr('inSlot', { n: inIdx + 1 }) : tr('addTeam');
-        var lvPill = h.level >= 200 ? tr('lvSample', { lv: h.level }) : tr('lvBase');
-        return (
-          '<article class="hero-card' + (h.owned ? ' is-collected' : '') + '" style="--rar-color:' + rarityVar(h.baseRarity) + '">' +
-            '<button type="button" class="card-media" data-open-hero="' + h.id + '">' +
-              '<img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
-              '<span class="card-badge-lv">' + esc(lvPill) + '</span>' +
-              '<span class="card-tier" style="color:' + tierVar(h.communityTier) + '">' + esc(h.communityTier) + '</span>' +
-            '</button>' +
-            '<div class="card-body">' +
-              '<button type="button" class="card-head-btn" data-open-hero="' + h.id + '">' +
-                '<h3 class="card-name">' + esc(h.name) + '</h3>' +
-              '</button>' +
-              '<div class="card-meta-row">' +
-                '<span class="meta-chip" style="color:' + rarityVar(h.baseRarity) + '">' + esc(h.baseRarity) + '</span>' +
-                '<span class="meta-chip">' + esc(h.role) + '</span>' +
-                '<span class="meta-chip" style="color:' + elementVar(h.element) + '">' + esc(h.element) + '</span>' +
-              '</div>' +
-              '<div class="card-tags">' + tagsHtml + '</div>' +
-              '<div class="card-foot">' +
-                '<button type="button" class="btn-mini' + (h.owned ? ' is-active-mini' : '') + '" data-toggle-col="' + h.id + '">' + esc(h.owned ? tr('ownedTag') : '+ ★') + '</button>' +
-                '<button type="button" class="btn-mini" data-set-cmp="' + h.id + '">' + esc(tr('compareA')) + '</button>' +
-                '<button type="button" class="btn-mini" data-quick-add="' + h.id + '">' + esc(teamLbl) + '</button>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('') +
+      sorted.map(renderPrydwenCharCard).join('') +
       '</div>';
   }
 
@@ -443,10 +486,15 @@
       [tr('stats.critRate'), h.stats.critRate, '%'],
       [tr('stats.critDamage'), h.stats.critDamage, '%']
     ];
-    var statsHtml = statRows.map(function (r) {
+    var statsCardsHtml = statRows.map(function (r) {
       var st = r[1], unit = r[2];
-      var bTxt = st.bonus ? '<span class="stat-bonus">+' + fmtNum(st.bonus) + unit + '</span>' : '';
-      return '<div class="stat-row"><span>' + esc(r[0]) + '</span><span class="tabular-num">' + fmtNum(st.base) + unit + bTxt + '</span></div>';
+      var bTxt = st.bonus ? '<span class="stat-bonus"> +' + fmtNum(st.bonus) + unit + '</span>' : '';
+      return (
+        '<div class="pw-stat-box">' +
+          '<span class="pw-stat-lbl">' + esc(r[0]) + '</span>' +
+          '<strong class="pw-stat-val tabular-num">' + fmtNum(st.base) + unit + bTxt + '</strong>' +
+        '</div>'
+      );
     }).join('');
 
     var tagLabels = tr('tags');
@@ -477,34 +525,25 @@
     if (!tagSet.shield && !tagSet.heal && !tagSet.damage_reduction) consH.push(tr('heroWatchNoDefense'));
     if (!tagSet.cc) consH.push(tr('heroWatchNoCc'));
     if (!consH.length) consH.push(tr('heroOkBalanced'));
+
     var synergyHeroes = heroes.filter(function (x) { return x.element === h.element && x.id !== h.id; }).sort(function (a, b) {
       return (tierOrdOf(a.communityTier) - tierOrdOf(b.communityTier)) || (a.id - b.id);
     }).slice(0, 6);
-    var synergyHtml = synergyHeroes.map(function (x) {
-      return '<button type="button" class="tier-hero-chip" data-open-hero="' + x.id + '"><img src="' + esc(x.portrait) + '" alt="' + esc(x.name) + '" loading="lazy"><span>' + esc(x.name) + '</span></button>';
-    }).join('');
+    var synergyHtml = synergyHeroes.map(renderPrydwenCharCard).join('');
+
     var lastPatchH = (META_151.patchNotes || [])[0];
-    var updatedLineH = lastPatchH ? ((META_151.version || '') + ' · ' + lastPatchH.date) : (META_151.version || '');
-    var quickPanelHtml =
-      '<div class="spec-panel quick-panel">' +
-        '<div class="spec-panel-head"><h3 class="panel-title">' + esc(tr('heroQuickTitle')) + '</h3><span class="muted-line">' + esc(updatedLineH) + '</span></div>' +
-        '<div class="quick-block"><div class="field-label">' + esc(tr('heroModesTitle')) + '</div><div class="mode-chip-row">' + modeChipsHtml + '</div></div>' +
-        '<div class="quick-cols">' +
-          '<div class="quick-block"><div class="field-label stat-up">' + esc(tr('heroProsTitle')) + '</div><ul class="quick-list">' + prosH.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
-          '<div class="quick-block"><div class="field-label">' + esc(tr('heroConsTitle')) + '</div><ul class="quick-list quick-list-warn">' + consH.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' +
-        '</div>' +
-        '<div class="quick-block"><div class="field-label">' + esc(tr('heroRunesTitle')) + '</div><div class="rune-suggest"><span class="mini-tag">' + esc(runeLabelFor(roleRune[0])) + '</span><span class="muted-line">' + esc(tr(roleRune[1])) + '</span></div><p class="muted-line" style="margin:4px 0 0">' + esc(tr('heroRunesNote')) + '</p></div>' +
-        '<div class="quick-block"><div class="field-label">' + esc(tr('heroSynergyTitle')) + '</div><p class="muted-line" style="margin:2px 0 8px">' + esc(tr('heroSynergyNote')) + '</p><div class="tier-chips-grid">' + synergyHtml + '</div></div>' +
-      '</div>';
+    var updatedLineH = lastPatchH ? lastPatchH.date : (META_151.version || '');
+
     var skillsHtml = h.displaySkills.map(function (sk) {
       var desc = ui.showEnSkill ? sk.enDesc : sk.desc;
       return (
-        '<div class="skill-card">' +
-          '<div class="skill-head">' +
-            '<span class="skill-name">' + highlightText(sk.name, ui.search) + '</span>' +
-            '<span class="skill-kind">' + esc(skillKindLabel(sk.kind) + (sk.meta ? ' · ' + sk.meta : '')) + '</span>' +
+        '<div class="pw-skill-card">' +
+          '<div class="pw-skill-head">' +
+            '<span class="pw-skill-tag">' + esc(skillKindLabel(sk.kind)) + '</span>' +
+            '<strong class="pw-skill-name">' + highlightText(sk.name, ui.search) + '</strong>' +
+            (sk.meta ? '<span class="pw-skill-meta tabular-num">' + esc(sk.meta) + '</span>' : '') +
           '</div>' +
-          '<p class="skill-desc">' + highlightText(desc, ui.search) + '</p>' +
+          '<p class="pw-skill-desc">' + highlightSkillNums(highlightText(desc, ui.search)) + '</p>' +
         '</div>'
       );
     }).join('');
@@ -516,6 +555,66 @@
       return '<button type="button" class="btn-mini' + (active ? ' is-active-mini' : '') + '" data-detail-slot="' + idx + '">' + (active ? '✓ ' : '+ ') + esc(posLbl) + '</button>';
     }).join('');
 
+    var dTab = ui.detailTab || 'kit';
+    var elColor = elementVar(h.element);
+    var tabDefs = [
+      { id: 'kit', label: tr('skillsTitle'), ico: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+      { id: 'stats', label: tr('statsTitle'), ico: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' },
+      { id: 'builds', label: tr('heroRunesTitle'), ico: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 9 12 22 5 9 12 2"/></svg>' },
+      { id: 'squad', label: tr('navBuilder'), ico: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' }
+    ];
+
+    var tabContentHtml = '';
+    if (dTab === 'kit') {
+      tabContentHtml =
+        '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('skillsTitle')) + '</h3></div>' +
+          (ui.lang !== 'en' ? ('<button type="button" class="btn-ghost" id="btn-toggle-en-skill">' + esc(ui.showEnSkill ? tr('viewTranslated') : tr('viewOriginalEn')) + '</button>') : '') +
+        '</div>' +
+        '<div class="pw-skills-stack">' + skillsHtml + '</div>' +
+        '<div class="pw-sec-head" style="margin-top:24px"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('loreTitle')) + ' — ' + esc(ui.showEnSkill ? h.loreTitle : h.displayLoreTitle) + '</h3></div></div>' +
+        '<div class="spec-panel"><p class="lore-copy" style="margin:0">' + esc(ui.showEnSkill ? h.lore : h.displayLore) + '</p></div>';
+    } else if (dTab === 'stats') {
+      tabContentHtml =
+        '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('statsTitle')) + '</h3><span class="pw-showing-count">' + esc(h.level >= 200 ? tr('statsSub262', { lv: h.level }) : tr('statsSub1')) + '</span></div></div>' +
+        '<div class="pw-stats-boxes">' + statsCardsHtml + '</div>' +
+        '<div class="pw-sec-head" style="margin-top:24px"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('heroQuickTitle')) + '</h3></div></div>' +
+        '<div class="spec-panel">' +
+          '<div class="quick-cols">' +
+            '<div class="quick-block"><div class="field-label stat-up">' + esc(tr('heroProsTitle')) + '</div><ul class="quick-list">' + prosH.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+            '<div class="quick-block"><div class="field-label">' + esc(tr('heroConsTitle')) + '</div><ul class="quick-list quick-list-warn">' + consH.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' +
+          '</div>' +
+          '<div class="card-tags" style="margin-top:14px">' + h.tags.map(function (t) { return '<span class="mini-tag">' + esc(tagLabels[t] || t) + '</span>'; }).join('') + '</div>' +
+        '</div>';
+    } else if (dTab === 'builds') {
+      tabContentHtml =
+        '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('heroRunesTitle')) + '</h3></div></div>' +
+        '<div class="spec-panel">' +
+          '<div class="rune-suggest"><span class="pw-rank-pill" style="background:' + elColor + ';color:#0f1116">' + esc(runeLabelFor(roleRune[0])) + '</span><span>' + esc(tr(roleRune[1])) + '</span></div>' +
+          '<p class="muted-line" style="margin:8px 0 0">' + esc(tr('heroRunesNote')) + '</p>' +
+        '</div>' +
+        '<div class="pw-sec-head" style="margin-top:24px"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('heroModesTitle')) + '</h3></div></div>' +
+        '<div class="spec-panel"><div class="mode-chip-row">' + modeChipsHtml + '</div></div>' +
+        '<div class="pw-sec-head" style="margin-top:24px"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('heroSynergyTitle')) + '</h3></div></div>' +
+        '<p class="muted-line" style="margin:0 0 10px">' + esc(tr('heroSynergyNote')) + '</p>' +
+        '<div class="hero-grid pw-synergy-grid">' + synergyHtml + '</div>';
+    } else {
+      tabContentHtml =
+        '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq" style="background:' + elColor + '"></span><h3 class="pw-sec-title">' + esc(tr('addToBuilderTitle')) + '</h3></div></div>' +
+        '<div class="spec-panel" style="display:flex;flex-direction:column;gap:16px">' +
+          '<div class="action-row">' +
+            '<button type="button" class="btn-primary" id="btn-detail-owned">' + esc(h.owned ? tr('unmarkOwned') : tr('markOwned')) + '</button>' +
+            '<button type="button" class="btn-ghost" data-cmp-pair="' + h.id + '">' + esc(tr('navCompare')) + '</button>' +
+          '</div>' +
+          '<div><div class="field-label" style="margin-bottom:8px">' + esc(tr('addToBuilderTitle')) + '</div><div class="slot-assign-row">' + slotButtons + '</div></div>' +
+          '<form class="personal-editor" id="detail-note-form">' +
+            '<label class="field-label">' + esc(tr('personalNotesTitle')) +
+              '<textarea id="detail-note-input" rows="3" placeholder="' + esc(tr('notePlaceholder')) + '">' + esc(h.note || '') + '</textarea>' +
+            '</label>' +
+            '<button type="submit" class="btn-ghost" style="align-self:flex-start">' + esc(tr('saveNote')) + '</button>' +
+          '</form>' +
+        '</div>';
+    }
+
     document.getElementById('hero-detail-body').innerHTML =
       '<div class="detail-topbar">' +
         '<button type="button" class="btn-ghost" data-goto-view="codex">' + esc(tr('backToCodex')) + '</button>' +
@@ -525,65 +624,38 @@
         '</div>' +
       '</div>' +
 
-      '<div class="detail-layout">' +
-        '<div class="detail-visual-col">' +
-          '<div class="art-frame" style="--rar-color:' + rarityVar(h.baseRarity) + '">' +
-            '<img src="' + esc(h.art) + '" alt="' + esc(h.name) + '">' +
+      '<div class="pw-char-banner" style="--hero-accent:' + elColor + ';--rar-color:' + rarityVar(h.baseRarity) + '">' +
+        '<div class="pw-char-banner-left">' +
+          '<div class="pw-char-updated muted-line">#' + String(h.id).padStart(3, '0') + ' · Last updated: ' + esc(updatedLineH) + '</div>' +
+          '<h1 class="pw-char-h1"><strong style="color:' + elColor + '">' + esc(h.name) + '</strong> <span>Build &amp; Kit</span></h1>' +
+          '<div class="pw-char-meta-strip">' +
+            '<span class="pw-meta-pill" style="color:' + rarityVar(h.baseRarity) + ';border-color:' + rarityVar(h.baseRarity) + '">' + esc(h.baseRarity) + '</span>' +
+            '<span class="pw-meta-pill" style="color:' + elColor + '">' + elementIconSvg(h.element) + ' ' + esc(h.element) + '</span>' +
+            '<span class="pw-meta-pill">' + roleIconSvg(h.role) + ' ' + esc(h.role) + '</span>' +
+            '<span class="pw-meta-pill pw-meta-tier" style="background:' + tierVar(h.communityTier) + ';color:#0f1116">Tier ' + esc(h.communityTier) + '</span>' +
           '</div>' +
-          '<div class="detail-meta-block">' +
-            '<div class="detail-title-row">' +
-              '<h2 class="hero-full-name">' + esc(h.name) + '</h2>' +
-              '<span class="tier-chip big-tier" style="color:' + tierVar(h.communityTier) + '">' + esc(h.communityTier) + '</span>' +
-            '</div>' +
-            '<div class="card-meta-row">' +
-              '<span class="meta-chip" style="color:' + rarityVar(h.baseRarity) + '">' + esc(h.baseRarity) + '</span>' +
-              '<span class="meta-chip">' + esc(h.role) + '</span>' +
-              '<span class="meta-chip" style="color:' + elementVar(h.element) + '">' + esc(h.element) + '</span>' +
-            '</div>' +
-            renderStarsHtml(h) +
-            '<div class="tabular-num muted-line">#' + String(h.id).padStart(3, '0') + ' · ' + esc(tr('powerLabel')) + ' ' + fmtNum(h.power) + ' · Lv ' + h.level + '</div>' +
-            '<div class="card-tags">' + h.tags.map(function (t) { return '<span class="mini-tag">' + esc(tagLabels[t] || t) + '</span>'; }).join('') + '</div>' +
-            '<div class="action-row">' +
-              '<button type="button" class="btn-primary" id="btn-detail-owned">' + esc(h.owned ? tr('unmarkOwned') : tr('markOwned')) + '</button>' +
-              '<button type="button" class="btn-ghost" data-cmp-pair="' + h.id + '">' + esc(tr('navCompare')) + '</button>' +
-            '</div>' +
-            '<div class="detail-builder-box">' +
-              '<div class="field-label">' + esc(tr('addToBuilderTitle')) + '</div>' +
-              '<div class="slot-assign-row">' + slotButtons + '</div>' +
-            '</div>' +
-            '<form class="personal-editor" id="detail-note-form">' +
-              '<label class="field-label">' + esc(tr('personalNotesTitle')) +
-                '<textarea id="detail-note-input" rows="2" placeholder="' + esc(tr('notePlaceholder')) + '">' + esc(h.note || '') + '</textarea>' +
-              '</label>' +
-              '<button type="submit" class="btn-ghost">' + esc(tr('saveNote')) + '</button>' +
-            '</form>' +
-          '</div>' +
+          '<p class="pw-char-intro">' + esc(h.name) + ' is a <strong style="color:' + rarityVar(h.baseRarity) + '">' + esc(h.baseRarity) + '</strong> <strong style="color:' + elColor + '">' + esc(h.element) + '</strong> <strong>' + esc(h.role) + '</strong>' + (mechanicsList ? (' featuring ' + esc(mechanicsList) + '.') : '.') + '</p>' +
         '</div>' +
-
-        '<div class="detail-spec-col">' +
-          '<div class="spec-panel">' +
-            '<div class="spec-panel-head">' +
-              '<h3 class="panel-title">' + esc(tr('statsTitle')) + '</h3>' +
-              '<span class="muted-line">' + esc(h.level >= 200 ? tr('statsSub262', { lv: h.level }) : tr('statsSub1')) + '</span>' +
-            '</div>' +
-            '<div class="stats-grid">' + statsHtml + '</div>' +
-          '</div>' +
-
-          quickPanelHtml +
-
-          '<div class="spec-panel">' +
-            '<div class="spec-panel-head">' +
-              '<h3 class="panel-title">' + esc(tr('skillsTitle')) + '</h3>' +
-              (ui.lang !== 'en' ? ('<button type="button" class="btn-mini" id="btn-toggle-en-skill">' + esc(ui.showEnSkill ? tr('viewTranslated') : tr('viewOriginalEn')) + '</button>') : '') +
-            '</div>' +
-            '<div class="skills-stack">' + skillsHtml + '</div>' +
-          '</div>' +
-
-          '<div class="spec-panel">' +
-            '<h3 class="panel-title">' + esc(tr('loreTitle')) + ': ' + esc(ui.showEnSkill ? h.loreTitle : h.displayLoreTitle) + '</h3>' +
-            '<p class="lore-copy">' + esc(ui.showEnSkill ? h.lore : h.displayLore) + '</p>' +
-          '</div>' +
+        '<div class="pw-char-banner-right">' +
+          '<div class="pw-char-skew"></div>' +
+          '<img class="pw-char-art" src="' + esc(h.cleanArt || h.portrait || h.art) + '" alt="' + esc(h.name) + '">' +
         '</div>' +
+      '</div>' +
+
+      '<div class="pw-detail-tabs" role="tablist" style="--hero-accent:' + elColor + '">' +
+        tabDefs.map(function (tb) {
+          var on = dTab === tb.id;
+          return (
+            '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="pw-dtab' + (on ? ' is-active' : '') + '" data-detail-tab="' + tb.id + '">' +
+              '<span class="pw-dtab-ico">' + tb.ico + '</span>' +
+              '<span class="pw-dtab-lbl">' + esc(tb.label) + '</span>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>' +
+
+      '<div class="pw-detail-content" style="--hero-accent:' + elColor + '">' +
+        tabContentHtml +
       '</div>';
   }
 
@@ -2204,87 +2276,74 @@
     var el = document.getElementById('home-body');
     if (!el) return;
 
-    var portals = [
-      { view: 'codex', img: 'assets/banners/hero_town.jpg', badge: '151', title: tr('portalCodexTitle'), desc: tr('portalCodexDesc') },
-      { view: 'tiers', img: 'assets/banners/hero_summon.jpg', badge: 'SSS–F', title: tr('portalTiersTitle'), desc: tr('portalTiersDesc') },
-      { view: 'builder', img: 'assets/banners/hero_camp.jpg', badge: '1-2-2', title: tr('portalBuilderTitle'), desc: tr('portalBuilderDesc') },
-      { view: 'boss', img: 'assets/banners/hero_plaza.jpg', badge: 'NM', title: tr('portalBossTitle'), desc: tr('portalBossDesc') },
-      { view: 'math', img: 'assets/banners/hero_plaza.jpg', badge: 'DEV', title: tr('portalMathTitle'), desc: tr('portalMathDesc') },
-      { view: 'beginner', img: 'assets/banners/hero_group.jpg', badge: '1–20', title: tr('portalBeginnerTitle'), desc: tr('portalBeginnerDesc') },
-      { view: 'guide', img: 'assets/banners/hero_town.jpg', badge: 'x7', title: tr('portalGuideTitle'), desc: tr('portalGuideDesc') }
+    var arrowSvg = '<svg class="pw-cat-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>';
+    var dbCards = [
+      { view: 'codex', img: 'assets/banners/hero_town.jpg', title: tr('portalCodexTitle'), pill: '151', pillKind: 'info' },
+      { view: 'tiers', img: 'assets/banners/hero_summon.jpg', title: tr('portalTiersTitle'), pill: 'UPD', pillKind: 'new' },
+      { view: 'prism', img: 'assets/banners/hero_plaza.jpg', title: 'Prism Chest', pill: 'NEW', pillKind: 'new' },
+      { view: 'guide', img: 'assets/banners/hero_camp.jpg', title: tr('portalGuideTitle'), pill: '', pillKind: '' },
+      { view: 'compare', img: 'assets/banners/hero_group.jpg', title: tr('navCompare'), pill: '', pillKind: '' },
+      { view: 'events', img: 'assets/banners/hero_summon.jpg', title: tr('navEvents'), pill: 'NEW', pillKind: 'new' }
+    ];
+    var guideCards = [
+      { view: 'builder', img: 'assets/banners/hero_camp.jpg', title: tr('portalBuilderTitle'), pill: '', pillKind: '' },
+      { view: 'beginner', img: 'assets/banners/hero_group.jpg', title: tr('portalBeginnerTitle'), pill: '', pillKind: '' },
+      { view: 'boss', img: 'assets/banners/hero_plaza.jpg', title: tr('portalBossTitle'), pill: 'NM', pillKind: 'info' },
+      { view: 'math', img: 'assets/banners/hero_town.jpg', title: tr('portalMathTitle'), pill: '', pillKind: '' },
+      { view: 'patches', img: 'assets/banners/hero_group.jpg', title: tr('navPatches'), pill: 'UPD', pillKind: 'new' }
     ];
 
-    var newest = heroes.slice(-8).reverse();
+    var renderCatCard = function (c) {
+      return (
+        '<button type="button" class="pw-cat-card" data-view="' + c.view + '">' +
+          '<div class="pw-cat-thumb"><img src="' + c.img + '" alt="" loading="lazy"></div>' +
+          '<div class="pw-cat-main">' +
+            '<span class="pw-cat-title">' + esc(c.title) + (c.pill ? (' <span class="pw-pill ' + c.pillKind + '">' + esc(c.pill) + '</span>') : '') + '</span>' +
+          '</div>' +
+          arrowSvg +
+        '</button>'
+      );
+    };
+
+    var newest = heroes.slice(-10).reverse();
+    var latestPatches = (META_151.patchNotes || []).slice(0, 3);
 
     el.innerHTML =
-      '<div class="home-hero">' +
-        '<img class="home-hero-bg" src="assets/banners/hero_group.jpg" alt="Anime Souls official key art">' +
-        '<div class="home-hero-overlay">' +
-          '<span class="home-kicker">' + esc(tr('homeKicker')) + '</span>' +
-          '<h2 class="home-title">' + esc(tr('homeTitle')) + '</h2>' +
-          '<p class="home-lead">' + esc(tr('homeLead')) + '</p>' +
-          '<div class="home-cta-row">' +
-            '<button type="button" class="btn-primary home-btn-lg" data-view="codex">' + esc(tr('homeExplore')) + '</button>' +
-            '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">' + esc(tr('homePlayRoblox')) + '</a>' +
-            '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">' + esc(tr('homeJoinDiscord')) + '</a>' +
-          '</div>' +
+      '<div class="pw-home-wrap">' +
+        '<div class="pw-home-atmo"><img src="assets/banners/hero_group.jpg" alt="" aria-hidden="true"></div>' +
+        '<div class="pw-dashboard-hero">' +
+          '<h1 class="pw-hero-h1">' + esc(tr('homeTitle')) + '</h1>' +
+          '<p class="pw-hero-sub">' + esc(tr('homeLead')) + '</p>' +
         '</div>' +
-      '</div>' +
 
-      '<div class="home-stats-strip">' +
-        '<div class="home-stat"><strong>' + heroes.length + '</strong><span>' + esc(tr('statHeroes')) + '</span></div>' +
-        '<div class="home-stat"><strong>7</strong><span>' + esc(tr('statClasses')) + '</span></div>' +
-        '<div class="home-stat"><strong>6</strong><span>' + esc(tr('statElements')) + '</span></div>' +
-        '<div class="home-stat"><strong>8</strong><span>' + esc(tr('statRarities')) + '</span></div>' +
-      '</div>' +
+        '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">Database &amp; Tier Lists</h2></div></div>' +
+        '<div class="pw-cat-grid">' + dbCards.map(renderCatCard).join('') + '</div>' +
 
-      '<div class="home-section-head"><h3>' + esc(tr('homeQuickNav')) + '</h3><span class="muted-line">' + esc(tr('homeQuickNavSub')) + '</span></div>' +
-      '<div class="home-portal-grid">' +
-        portals.map(function (p) {
-          return (
-            '<button type="button" class="portal-card" data-view="' + p.view + '">' +
-              '<div class="portal-card-media">' +
-                '<img src="' + p.img + '" alt="' + esc(p.title) + '" loading="lazy">' +
-                '<span class="portal-badge">' + esc(p.badge) + '</span>' +
-              '</div>' +
-              '<div class="portal-card-body">' +
-                '<strong>' + esc(p.title) + '</strong>' +
-                '<span>' + esc(p.desc) + '</span>' +
-              '</div>' +
-            '</button>'
-          );
-        }).join('') +
-      '</div>' +
+        '<div class="pw-sec-head" style="margin-top:28px"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">Guides &amp; Tools</h2></div></div>' +
+        '<div class="pw-cat-grid">' + guideCards.map(renderCatCard).join('') + '</div>' +
 
-      '<div class="home-section-head"><h3>' + esc(tr('homeFeatured')) + '</h3><button type="button" class="btn-ghost" data-view="codex">' + esc(tr('viewAll')) + '</button></div>' +
-      '<div class="home-new-strip">' +
-        newest.map(function (h) {
-          return (
-            '<button type="button" class="home-new-card" data-open-hero="' + h.id + '">' +
-              '<img src="' + esc(h.cleanArt || h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy">' +
-              '<div><strong>' + esc(h.name) + '</strong><span class="muted-line">' + esc(h.baseRarity) + ' · ' + esc(h.element) + '</span></div>' +
-            '</button>'
-          );
-        }).join('') +
-      '</div>' +
+        '<div class="pw-sec-head" style="margin-top:28px">' +
+          '<div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">' + esc(tr('homeFeatured')) + '</h2></div>' +
+          '<button type="button" class="btn-ghost" data-view="codex">' + esc(tr('viewAll')) + ' →</button>' +
+        '</div>' +
+        '<div class="hero-grid pw-home-chars">' + newest.map(renderPrydwenCharCard).join('') + '</div>' +
 
-      '<div class="spec-panel home-links-panel">' +
-        '<div class="home-links-grid">' +
-          '<div>' +
+        '<div class="pw-home-bottom">' +
+          '<div class="spec-panel">' +
             '<h3 class="panel-title">' + esc(tr('homePatchTitle')) + '</h3>' +
             '<ul class="home-patch-list">' +
-              '<li>' + tr('homePatch1') + '</li>' +
-              '<li>' + tr('homePatch2') + '</li>' +
-              '<li>' + tr('homePatch3') + '</li>' +
+              (latestPatches.length
+                ? latestPatches.map(function (pn) { return '<li><strong>' + esc(pn.date) + ':</strong> ' + esc(pn.title) + '</li>'; }).join('')
+                : ('<li>' + tr('homePatch1') + '</li><li>' + tr('homePatch2') + '</li><li>' + tr('homePatch3') + '</li>')) +
             '</ul>' +
             '<button type="button" class="btn-ghost" data-view="patches" style="margin-top:12px">' + esc(tr('homeReadPatches')) + '</button>' +
           '</div>' +
-          '<div class="home-community-box">' +
+          '<div class="spec-panel">' +
             '<h3 class="panel-title">' + esc(tr('homeOfficialTitle')) + '</h3>' +
-            '<p class="muted-line" style="margin:6px 0 12px">' + esc(tr('homeOfficialDesc')) + '</p>' +
-            '<div class="action-row" style="flex-direction:column;align-items:stretch">' +
-              '<a class="btn-roblox" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">' + esc(tr('homeRobloxBtn')) + '</a>' +
-              '<a class="btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">' + esc(tr('homeDiscordBtn')) + '</a>' +
+            '<p class="muted-line" style="margin:6px 0 14px">' + esc(tr('homeOfficialDesc')) + '</p>' +
+            '<div class="action-row">' +
+              '<a class="pw-top-btn pw-btn-play" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">' + esc(tr('homePlayRoblox')) + '</a>' +
+              '<a class="pw-top-btn pw-btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer">' + esc(tr('homeJoinDiscord')) + '</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -2404,31 +2463,29 @@
       return (
         '<div class="spec-panel" style="display:flex;flex-direction:column;gap:6px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            '<strong style="color:var(--gold)">' + esc(it.name) + '</strong>' +
+            '<strong style="color:var(--rar-unusual)">' + esc(it.name) + '</strong>' +
             '<span class="tag-chip tabular-num">' + esc(it.rate) + '</span>' +
           '</div>' +
           '<div class="muted-line" style="font-size:12px">' + esc(it.slot) + ' · ' + esc(it.stats) + '</div>' +
-          '<p style="margin:0;font-size:13px;line-height:1.45">' + esc(it.passive) + '</p>' +
+          '<p style="margin:0;font-size:13px;line-height:1.45">' + highlightSkillNums(esc(it.passive)) + '</p>' +
         '</div>'
       );
     }).join('');
 
     var prizesHtml = PRISM_PRIZES.map(function (p) {
       return (
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid #33343a;background:#1c1d21">' +
           '<span>' + esc(p.name) + '</span>' +
-          '<strong class="tabular-num" style="color:var(--gold)">' + esc(p.rate) + '</strong>' +
+          '<strong class="tabular-num" style="color:#38bdf8">' + esc(p.rate) + '</strong>' +
         '</div>'
       );
     }).join('');
 
     body.innerHTML =
-      '<div class="view-head">' +
-        '<div>' +
-          '<h1>Prism Chest</h1>' +
-          '<p class="muted-line">Unusual item: 0.096% per chest · Pity: 750 chests (535 avg) · Free keys: Co-op EXTREME (85% solo, 100% group)</p>' +
-        '</div>' +
+      '<div class="pw-sec-head">' +
+        '<div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">Prism Chest</h2></div>' +
       '</div>' +
+      '<p class="page-sub" style="margin:-8px 0 18px">Unusual item: 0.096% per chest · Pity: 750 chests (535 avg) · Free keys: Co-op EXTREME (85% solo, 100% group)</p>' +
       '<div class="spec-panel" style="margin-bottom:16px">' +
         '<h3 class="panel-title">Unusual Items (16 · 0.096% total)</h3>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px">' +
@@ -2546,7 +2603,7 @@
     }, 1000);
   }
 
-  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events', 'boss'];
+  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events', 'boss', 'prism'];
   var URL_FIELDS = [
     ['q', 'search', ''],
     ['own', 'ownership', 'all'],
@@ -2646,15 +2703,29 @@
   function openMobileDrawer() {
     document.getElementById('sidebar').classList.add('is-open');
     document.getElementById('sidebar-backdrop').hidden = false;
+    document.body.classList.add('drawer-open');
   }
 
   function closeMobileDrawer() {
     document.getElementById('sidebar').classList.remove('is-open');
     document.getElementById('sidebar-backdrop').hidden = true;
+    document.body.classList.remove('drawer-open');
   }
 
   function bindEvents() {
-    document.getElementById('btn-mobile-menu').addEventListener('click', openMobileDrawer);
+    document.getElementById('btn-mobile-menu').addEventListener('click', function () {
+      if (window.innerWidth <= 992) {
+        var sb = document.getElementById('sidebar');
+        if (sb.classList.contains('is-open')) closeMobileDrawer();
+        else openMobileDrawer();
+      } else {
+        ui.sidebarMinimal = !ui.sidebarMinimal;
+        var shell = document.getElementById('app-shell');
+        if (shell) shell.classList.toggle('is-minimal', ui.sidebarMinimal);
+      }
+    });
+    var closeDrwBtn = document.getElementById('btn-close-drawer');
+    if (closeDrwBtn) closeDrwBtn.addEventListener('click', closeMobileDrawer);
     document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileDrawer);
 
     document.getElementById('side-nav').addEventListener('click', function (e) {
@@ -2665,8 +2736,25 @@
     var mobNav = document.getElementById('mobile-bottom-nav');
     if (mobNav) {
       mobNav.addEventListener('click', function (e) {
+        var drwBtn = e.target.closest('[data-open-drawer]');
+        if (drwBtn) {
+          var sb = document.getElementById('sidebar');
+          if (sb.classList.contains('is-open')) closeMobileDrawer();
+          else openMobileDrawer();
+          return;
+        }
         var btn = e.target.closest('[data-view]');
         if (btn) switchView(btn.dataset.view);
+      });
+    }
+
+    var searchClearBtn = document.getElementById('btn-search-clear');
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', function () {
+        ui.search = '';
+        var inp = document.getElementById('search-input');
+        if (inp) { inp.value = ''; inp.focus(); }
+        renderCodex();
       });
     }
 
@@ -2983,7 +3071,34 @@
       if (e.target.closest('#btn-team-jpg')) { exportTeamImage('jpeg', 'download'); return; }
       if (e.target.closest('#btn-team-share')) { exportTeamImage('png', 'share'); return; }
       if (e.target.closest('#btn-team-link')) { copyTeamLink(); return; }
-      var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view]');
+      var pwRarBtn = e.target.closest('[data-pw-rar]');
+      if (pwRarBtn) {
+        var rv = pwRarBtn.dataset.pwRar;
+        ui.baseRarity = (ui.baseRarity === rv && rv !== 'ALL') ? 'ALL' : rv;
+        renderCodex();
+        return;
+      }
+      var pwElBtn = e.target.closest('[data-pw-el]');
+      if (pwElBtn) {
+        var ev = pwElBtn.dataset.pwEl;
+        ui.element = (ui.element === ev && ev !== 'ALL') ? 'ALL' : ev;
+        renderCodex();
+        return;
+      }
+      var pwRoleBtn = e.target.closest('[data-pw-role]');
+      if (pwRoleBtn) {
+        var rlv = pwRoleBtn.dataset.pwRole;
+        ui.role = (ui.role === rlv && rlv !== 'ALL') ? 'ALL' : rlv;
+        renderCodex();
+        return;
+      }
+      var detailTabBtn = e.target.closest('[data-detail-tab]');
+      if (detailTabBtn) {
+        ui.detailTab = detailTabBtn.dataset.detailTab;
+        renderHeroDetail();
+        return;
+      }
+      var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view], #prism-body [data-view]');
       if (viewBtn) {
         switchView(viewBtn.dataset.view);
         return;
