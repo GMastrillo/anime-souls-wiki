@@ -1367,8 +1367,9 @@ window.WIKI_META_151.events = [
       es: "Evento de 5x Probabilidades de invocación activo del 24 al 26 de diciembre."
     },
     image: "updates/christmas_5x_odds.jpg",
-    schedule: "December 24–26",
-    endsAt: "2026-12-26T23:59:59Z"
+    schedule: "December 24–26 (CET)",
+    startsAt: "2026-12-24T00:00:00+01:00",
+    endsAt: "2026-12-26T23:59:59+01:00"
   },
   {
     id: "double_odds",

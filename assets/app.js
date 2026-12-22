@@ -134,7 +134,8 @@
     tierFilterElement: 'ALL',
     tierFilterRarity: 'ALL',
     detailTab: 'kit',
-    sidebarMinimal: false
+    sidebarMinimal: false,
+    dismissedEventFloat: false
   };
 
   function elementIconSvg(el) {
@@ -2135,7 +2136,16 @@
           '<img class="guide-img" src="' + esc(pets.screenshot || 'pets/pet_eggs.jpg') + '" alt="Pet Nest Eggs Overview">' +
           '<p class="muted-line" style="margin-top:8px">' + esc((pets.pityNote && (pets.pityNote[ui.lang] || pets.pityNote.en)) || '') + '</p>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      floatHtml;
+    updateCountdowns();
+    if (ui._countdownTimer) clearInterval(ui._countdownTimer);
+    if (upcomingEv && !ui.dismissedEventFloat) {
+      ui._countdownTimer = setInterval(function () {
+        if (ui.activeView !== 'home' && ui.activeView !== 'events') { clearInterval(ui._countdownTimer); ui._countdownTimer = null; return; }
+        updateCountdowns();
+      }, 1000);
+    }
   }
 
   function updateMathCalculatorReadouts() {
@@ -2387,6 +2397,25 @@
 
     var newest = heroes.slice(-10).reverse();
     var latestPatches = (META_151.patchNotes || []).slice(0, 3);
+    var locH = function (obj) { return (obj && (obj[ui.lang] || obj.en)) || ''; };
+    var nowMs = Date.now();
+    var upcomingEv = (META_151.events || []).find(function (ev) {
+      return ev.endsAt && Date.parse(ev.endsAt) > nowMs;
+    });
+    var floatHtml = (upcomingEv && !ui.dismissedEventFloat) ? (
+      '<aside class="pw-event-float" id="pw-event-float" aria-label="Upcoming Event">' +
+        '<button type="button" class="pw-event-float-close" id="btn-close-event-float" aria-label="Dismiss">✕</button>' +
+        (upcomingEv.image ? '<img class="pw-event-float-img" src="' + esc(upcomingEv.image) + '" alt="' + esc(locH(upcomingEv.name)) + '">' : '') +
+        '<div class="pw-event-float-body">' +
+          '<div class="pw-event-float-top">' +
+            '<span class="pw-pill new">5x ODDS</span>' +
+            '<span class="countdown tabular-num" ' + (upcomingEv.startsAt ? 'data-countdown-start="' + esc(upcomingEv.startsAt) + '" ' : '') + 'data-countdown-end="' + esc(upcomingEv.endsAt) + '"></span>' +
+          '</div>' +
+          '<strong class="pw-event-float-title">' + esc(locH(upcomingEv.name)) + '</strong>' +
+          '<button type="button" class="pw-event-float-cta" data-view="events">' + esc(tr('navEvents')) + ' →</button>' +
+        '</div>' +
+      '</aside>'
+    ) : '';
 
     el.innerHTML =
       '<div class="pw-home-wrap">' +
@@ -2427,7 +2456,16 @@
             '</div>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      floatHtml;
+    updateCountdowns();
+    if (ui._countdownTimer) clearInterval(ui._countdownTimer);
+    if (upcomingEv && !ui.dismissedEventFloat) {
+      ui._countdownTimer = setInterval(function () {
+        if (ui.activeView !== 'home' && ui.activeView !== 'events') { clearInterval(ui._countdownTimer); ui._countdownTimer = null; return; }
+        updateCountdowns();
+      }, 1000);
+    }
   }
 
   function renderBeginnerGuide() {
@@ -2646,8 +2684,15 @@
     if (!nodes.length) return;
     var now = Date.now();
     nodes.forEach(function (el) {
+      var start = el.dataset.countdownStart ? Date.parse(el.dataset.countdownStart) : NaN;
       var end = Date.parse(el.dataset.countdownEnd);
       if (isNaN(end)) return;
+      el.classList.remove('is-ended', 'is-upcoming');
+      if (!isNaN(start) && start - now > 0) {
+        el.textContent = tr('eventStartsIn', { time: formatCountdown(start - now) });
+        el.classList.add('is-upcoming');
+        return;
+      }
       if (end - now <= 0) { el.textContent = tr('eventEnded'); el.classList.add('is-ended'); return; }
       el.textContent = tr('eventEndsIn', { time: formatCountdown(end - now) });
     });
@@ -2668,7 +2713,7 @@
     var eventsHtml = events.map(function (ev) {
       return '<div class="event-card">' +
         '<div class="event-card-head"><h4 class="sub-panel-title" style="margin:0">' + esc(loc(ev.name)) + '</h4>' +
-          (ev.endsAt ? '<span class="countdown tabular-num" data-countdown-end="' + esc(ev.endsAt) + '"></span>' : '') +
+          (ev.endsAt ? '<span class="countdown tabular-num" ' + (ev.startsAt ? 'data-countdown-start="' + esc(ev.startsAt) + '" ' : '') + 'data-countdown-end="' + esc(ev.endsAt) + '"></span>' : '') +
         '</div>' +
         '<p class="muted-line" style="margin:6px 0 0">' + esc(loc(ev.desc)) + '</p>' +
         (ev.schedule ? '<p class="event-schedule tabular-num">' + esc(tr('eventSchedule', { schedule: ev.schedule })) + '</p>' : '') +
@@ -3212,6 +3257,12 @@
       if (detailTabBtn) {
         ui.detailTab = detailTabBtn.dataset.detailTab;
         renderHeroDetail();
+        return;
+      }
+      if (e.target.closest('#btn-close-event-float')) {
+        ui.dismissedEventFloat = true;
+        var fl = document.getElementById('pw-event-float');
+        if (fl) fl.remove();
         return;
       }
       var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view], #prism-body [data-view]');
