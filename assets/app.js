@@ -2502,9 +2502,19 @@
       );
     }).join('');
 
+    var stepsHtml = [1, 2, 3, 4, 5].map(function (n) {
+      return (
+        '<div class="starter-card">' +
+          '<h4 class="sub-panel-title" style="margin:0 0 6px">' + esc(tr('beginnerStep' + n + 'Title')) + '</h4>' +
+          '<p class="lore-copy" style="margin:0">' + esc(tr('beginnerStep' + n + 'Body')) + '</p>' +
+        '</div>'
+      );
+    }).join('');
+
     document.getElementById('beginner-body').innerHTML =
       '<div class="page-head"><div><h2 class="page-title">' + esc(tr('beginnerHeading')) + '</h2><p class="page-sub">' + esc(tr('beginnerSub', { cap: bg.cap })) + '</p></div></div>' +
       '<div class="guide-callout" style="margin-bottom:18px"><strong>' + esc(tr('beginnerMilestones')) + '</strong> ' + esc(bg.unlockNote) + '</div>' +
+      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">' + esc(tr('beginnerStepsTitle')) + '</h3><div class="up-priority-grid" style="margin-top:12px">' + stepsHtml + '</div></div>' +
       '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3><div class="up-priority-grid" style="margin-top:12px">' + upHtml + '</div></div>' +
       '<div class="spec-panel"><h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3><div class="starter-templates-grid" style="margin-top:12px">' + templatesHtml + '</div></div>';
   }
