@@ -2559,6 +2559,15 @@
         'Mid (2 Slots): 1 Carry principal upado ao máximo (Varek ou Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina ou Megira).',
         'Back (2 Slots): 1 Healer principal forte (Irisel, Hinae ou Elisande) + 1 Support de energia/escudo (Helior, Lucan ou Elvira).',
         'Ordem de UP de Estrelas Rosa / Equipamentos: Carry principal → 2º Carry → Tank → Healer/Support.'
+      ],
+      subTitle: 'Guia Completo de Substituições (Quem Trocar por Quem)',
+      subNote: 'Nem todo mundo tira os mesmos heróis nos summons. Use qualquer opção da mesma função abaixo sem medo:',
+      subGroups: [
+        { role: 'Front Tank (1 por time)', note: 'Comece com Tate/Igrath/Velune e troque para Maharoth (Torre 100), Jehanne ou Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
+        { role: 'Main Carry (Upe 1 ao máximo)', note: 'Varek é prioridade nº 1 (ou compre no Market). Alternativas fortes: Shoro, Kageo, Yujin, Akari, Daimonar, Asena ou Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplificam o dano ou controlam a luta: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC) ou Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
+        { role: 'Main Healer (1 por time)', note: 'Irisel ou Hinae são as melhores. Se ainda não tiver, use Elisande no começo ou Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energia / Escudo', note: 'Helior e Lucan aceleram ultimates. Elvira, Rosalind e Gryffen entram fácil no lugar.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
       ]
     } : isEs ? {
       toc1: '1. Carry y Núcleo',
@@ -2610,6 +2619,15 @@
         'Mid (2 Slots): 1 Carry principal al máximo (Varek o Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina o Megira).',
         'Back (2 Slots): 1 Healer fuerte (Irisel, Hinae o Elisande) + 1 Support de energía/escudo (Helior, Lucan o Elvira).',
         'Prioridad de Estrellas Rosas / Equipo: Carry principal → 2º Carry → Tanque → Healer/Support.'
+      ],
+      subTitle: 'Guía Completa de Sustituciones (Quién Reemplaza a Quién)',
+      subNote: 'No todos sacan los mismos héroes. Puedes intercambiar cualquier opción dentro del mismo rol:',
+      subGroups: [
+        { role: 'Tanque Frontal (1 por equipo)', note: 'Empieza con Tate/Igrath/Velune y evoluciona a Maharoth (Torre 100), Jehanne o Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
+        { role: 'Carry Principal (Sube 1 al máx.)', note: 'Varek es prioridad #1 (o cómpralo en Market). Buenas alternativas: Shoro, Kageo, Yujin, Akari, Daimonar, Asena o Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplifican daño o controlan: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC) o Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
+        { role: 'Healer Principal (1 por equipo)', note: 'Irisel o Hinae son top. Si aún no las tienes, usa a Elisande al inicio o a Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energía / Escudo', note: 'Helior y Lucan aceleran ultimates. Elvira, Rosalind y Gryffen son excelentes reemplazos.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
       ]
     } : {
       toc1: '1. Carry & Core',
@@ -2661,8 +2679,27 @@
         'Mid (2 Slots): 1 hyper-invested Carry (Varek or Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina, or Megira).',
         'Back (2 Slots): 1 strong Healer (Irisel, Hinae, or Elisande) + 1 Energy/Shield Support (Helior, Lucan, or Elvira).',
         'Pink Star / Gear Priority: Main Carry → 2nd Carry → Tank → Healer/Support.'
+      ],
+      subTitle: 'Complete Substitution Matrix (Who Replaces Whom)',
+      subNote: 'Everyone pulls different heroes. Swap any unit within the same role below:',
+      subGroups: [
+        { role: 'Front Tank (1 per team)', note: 'Start with Tate/Igrath/Velune and upgrade to Maharoth (Tower 100), Jehanne, or Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
+        { role: 'Main Carry (Max 1 first)', note: 'Varek is #1 priority (or buy in Market). Strong alternatives: Shoro, Kageo, Yujin, Akari, Daimonar, Asena, or Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuffer', note: 'Amplify damage or control: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC), or Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
+        { role: 'Main Healer (1 per team)', note: 'Irisel or Hinae are best. Early alternatives: Elisande or Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energy / Shield', note: 'Helior and Lucan feed ultimates. Elvira, Rosalind, and Gryffen are great drop-in swaps.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
       ]
     };
+
+    var subsHtml = (gTxt.subGroups || []).map(function (sg) {
+      return (
+        '<div class="starter-card">' +
+          '<div class="starter-head"><strong>' + esc(sg.role) + '</strong></div>' +
+          '<p class="muted-line" style="margin:6px 0 10px">' + esc(sg.note) + '</p>' +
+          '<div class="tier-chips-grid">' + sg.heroes.map(heroChipByName).join('') + '</div>' +
+        '</div>'
+      );
+    }).join('');
 
     document.getElementById('beginner-body').innerHTML =
       '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">' + esc(tr('beginnerHeading')) + '</h2></div></div>' +
@@ -2744,6 +2781,9 @@
         '<section class="spec-panel pw-guide-section" id="bg-sec-6">' +
           '<h3 class="panel-title">' + esc(gTxt.tbTitle) + '</h3>' +
           '<ul class="pw-guide-list" style="margin-bottom:16px">' + gTxt.tbRules.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+          '<h3 class="panel-title">' + esc(gTxt.subTitle) + '</h3>' +
+          '<p class="muted-line" style="margin:0 0 10px">' + esc(gTxt.subNote) + '</p>' +
+          '<div class="up-priority-grid" style="margin-bottom:18px">' + subsHtml + '</div>' +
           '<h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3>' +
           '<div class="up-priority-grid" style="margin-bottom:18px">' + upHtml + '</div>' +
           '<h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3>' +

@@ -1142,10 +1142,12 @@ window.WIKI_META_151 = {
       { stage: "Mid (16-1 to 20-50+)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, Tower 1000 for Divine Blessings, and Tower 1500+ (Full Blue Stars) to clear Abyss 1000." }
     ],
     starterTemplates: [
-      { name: "Early Story Core (1-1 to 15-50)", heroes: ["Igrath", "Tate", "Akari", "Helior", "Elisande"], bond: "Easy Mythic/Legendary 1-2-2" },
-      { name: "Varek Carry 1-2-2 (All-Around)", heroes: ["Velune", "Varek", "Hoshimi", "Lucan", "Irisel"], bond: "Top Story, Tower & Boss sustain" },
-      { name: "Shoro Carry 1-2-2 (2nd Team)", heroes: ["Jehanne", "Haswald", "Shoro", "Megira", "Helior"], bond: "Strong 2nd squad after 20-50" },
-      { name: "Tower 100 Unlock (Maharoth Core)", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" }
+      { name: "F2P Early Story (No Divines Needed)", heroes: ["Igrath", "Tate", "Akari", "Elisande", "Rosalind"], bond: "Easy Mythic/Legendary 1-2-2" },
+      { name: "Varek Carry 1-2-2 (Summon or Market)", heroes: ["Velune", "Varek", "Hoshimi", "Lucan", "Irisel"], bond: "Top Story, Tower & Boss sustain" },
+      { name: "Shoro Carry 1-2-2 (2nd Team / Alt)", heroes: ["Jehanne", "Haswald", "Shoro", "Megira", "Helior"], bond: "Strong Assassin + Curse squad" },
+      { name: "Tower 100 Unlock (Maharoth Core)", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
+      { name: "Mage & Shield Control Core", heroes: ["Velune", "Elowen", "Seraphel", "Elvira", "Hinae"], bond: "Freeze + Shield + Cleanse sustain" },
+      { name: "Boss Burst Core (Exposed + 2x CD)", heroes: ["Maharoth", "Varek", "Emperor Zheng", "Ecrina", "Irisel"], bond: "+30% Exposed & 2x skill recharge" }
     ]
   }
 };
