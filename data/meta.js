@@ -1359,6 +1359,18 @@ window.WIKI_META_151.patchNotes = [
 
 window.WIKI_META_151.events = [
   {
+    id: "christmas_5x_odds",
+    name: { en: "Christmas Special: 5x Pull Odds", pt: "Especial de Natal: 5x Chances de Invocação", es: "Especial de Navidad: 5x Probabilidades" },
+    desc: {
+      en: "5x Pull Odds event active December 24–26.",
+      pt: "Evento de 5x Chances de Invocação ativo de 24 a 26 de dezembro.",
+      es: "Evento de 5x Probabilidades de invocación activo del 24 al 26 de diciembre."
+    },
+    image: "updates/christmas_5x_odds.jpg",
+    schedule: "December 24–26",
+    endsAt: "2026-12-26T23:59:59Z"
+  },
+  {
     id: "double_odds",
     name: { en: "Double Odds Event", pt: "Evento de Chances em Dobro", es: "Evento de Probabilidades Dobles" },
     desc: {

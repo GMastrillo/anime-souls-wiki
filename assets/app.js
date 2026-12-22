@@ -2672,6 +2672,7 @@
         '</div>' +
         '<p class="muted-line" style="margin:6px 0 0">' + esc(loc(ev.desc)) + '</p>' +
         (ev.schedule ? '<p class="event-schedule tabular-num">' + esc(tr('eventSchedule', { schedule: ev.schedule })) + '</p>' : '') +
+        (ev.image ? '<img src="' + esc(ev.image) + '" alt="' + esc(loc(ev.name)) + '" loading="lazy" style="width:100%;max-width:520px;margin-top:10px;border:1px solid #33343a;display:block">' : '') +
       '</div>';
     }).join('');
     document.getElementById('events-body').innerHTML =
