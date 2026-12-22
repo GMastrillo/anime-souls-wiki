@@ -2502,21 +2502,170 @@
       );
     }).join('');
 
-    var stepsHtml = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
-      return (
-        '<div class="starter-card">' +
-          '<h4 class="sub-panel-title" style="margin:0 0 6px">' + esc(tr('beginnerStep' + n + 'Title')) + '</h4>' +
-          '<p class="lore-copy" style="margin:0">' + esc(tr('beginnerStep' + n + 'Body')) + '</p>' +
-        '</div>'
-      );
-    }).join('');
+    var heroChipByName = function (nm) {
+      var h = heroes.find(function (x) { return x.name === nm; });
+      return h ? '<button type="button" class="tier-hero-chip" data-open-hero="' + h.id + '"><img src="' + esc(h.portrait) + '" alt="' + esc(h.name) + '" loading="lazy"><span>' + esc(h.name) + '</span></button>' : '';
+    };
+
+    var isPt = ui.lang === 'pt';
+    var isEs = ui.lang === 'es';
+    var gTxt = isPt ? {
+      toc1: '1. Carry & Núcleo',
+      toc2: '2. História ↔ Torre',
+      toc3: '3. Bloqueio 20-50 & Abismo',
+      toc4: '4. Armadura Nightmare',
+      toc5: '5. Times Iniciais',
+      s1Title: '1. Escolha e Upe UM Carry ao Máximo',
+      s1Lead: 'O erro mais comum de quem começa é dividir XP, estrelas e recursos entre 5 heróis ao mesmo tempo. No início, um único Carry forte carrega o time inteiro muito mais longe.',
+      s1Callout: 'Regra de ouro: se você tirar Varek, Shoro, Brannoc, Kageo, Yujin ou Akari, invista quase tudo nesse único Carry primeiro. Os novos carries superam opções antigas como Noctra.',
+      s1SubCarries: 'Carries recomendados (escolha 1 para focar):',
+      s1SubCore: 'Complete a formação 1-2-2 com Tank + Support/Healer:',
+      s1CoreNote: 'Use Igrath ou Velune como Tank até desbloquear o Maharoth no Andar 100 da Torre. Para Support/Healer, priorize Helior e faça da Irisel sua Healer principal.',
+      s2Title: '2. Loop de Progressão: Modo História ↔ Torre',
+      s2Items: [
+        'Empurre o Modo História o máximo que conseguir até o Capítulo 20-50 — esse marco libera a maioria dos modos do jogo, incluindo Abismo e Hell (não é nível 250, é o estágio 20-50 da história).',
+        'Travou em alguma fase da História? Vá para a Torre. Suba o máximo de andares para farmar recursos, melhorar seu Carry e equipar Runas.',
+        'Meta imediata na Torre: chegue ao Andar 100 o mais rápido possível para desbloquear o Tank Maharoth.',
+        'Deixe 2 heróis Light fortes preparados para a Torre Elemental.'
+      ],
+      s3Title: '3. Como Quebrar o Bloqueio do Capítulo 20-50',
+      s3Body: 'Ao chegar no Capítulo 20-50, você encontra uma trava obrigatória: não dá para avançar na História até atingir o Nível 1000 do Abismo.',
+      s3Callout: 'Caminho mínimo: suba a Torre até o Andar 1500+ primeiro. Nesse ponto seu time principal já estará Full Estrela Azul, forte o suficiente para bater o Abismo 1000 e liberar o resto do Modo História.',
+      s4Title: '4. Mid-Game: 2 Times & Farm do Nightmare Co-op',
+      s4Body: 'Depois de passar do Capítulo 20-50, você precisa começar a montar uma segunda equipe e farmar bastante o Nightmare Boss no modo Co-op (The Storm-Sworn Sovereign).',
+      s4Bullets: [
+        'Drop de equipamento: 14,1% por vitória para cair uma peça aleatória do melhor set de 7 peças do jogo.',
+        'A armadura sempre vem no Lv 1 — você upa as peças até o Lv 10 e coloca suas Runas nelas.',
+        'Runs ilimitadas (Unlimited reward runs): dá para farmar em grupo ou usando Play now with AI teammates.'
+      ],
+      s4Fig1: 'Co-op Boss (Nightmare): drop de 14,1% por vitória e runs ilimitadas.',
+      s4Fig2: 'Set completo de 7 peças upado até o Lv 10 (vem no Lv 1) onde entram as Runas.',
+      s4RunesTip: 'Runas base por função: Ward + Vigor no Tank · Fury + Precision no Carry · Vigor no Healer/Support. Choque ovos no Pet Nest diariamente.'
+    } : isEs ? {
+      toc1: '1. Carry y Núcleo',
+      toc2: '2. Historia ↔ Torre',
+      toc3: '3. Bloqueo 20-50 y Abismo',
+      toc4: '4. Armadura Nightmare',
+      toc5: '5. Equipos Iniciales',
+      s1Title: '1. Elige y Sube UN Carry al Máximo',
+      s1Lead: 'El error más común al empezar es repartir XP, estrellas y recursos entre 5 héroes. Al principio, un solo Carry fuerte lleva a todo el equipo mucho más lejos.',
+      s1Callout: 'Regla de oro: si sacas a Varek, Shoro, Brannoc, Kageo, Yujin o Akari, invierte casi todo en ese único Carry primero. Los nuevos carries superan a opciones antiguas como Noctra.',
+      s1SubCarries: 'Carries recomendados (elige 1 para enfocar):',
+      s1SubCore: 'Completa tu 1-2-2 con Tanque + Support/Healer:',
+      s1CoreNote: 'Usa a Igrath o Velune de Tanque hasta desbloquear a Maharoth en el Piso 100 de la Torre. En Support/Healer, busca a Helior y usa a Irisel como Healer principal.',
+      s2Title: '2. Ciclo de Progresión: Historia ↔ Torre',
+      s2Items: [
+        'Avanza en el Modo Historia hasta el Capítulo 20-50: ese hito desbloquea la mayoría de modos, incluidos Abismo y Hell (es la etapa 20-50 de historia, no nivel 250).',
+        '¿Atascado en Historia? Pasa a la Torre. Sube pisos para farmear materiales, mejorar tu Carry/Runas y volver a avanzar.',
+        'Meta rápida en la Torre: llega al Piso 100 lo antes posible para desbloquear al Tanque Maharoth.',
+        'Prepara 2 héroes Light fuertes para la Torre Elemental.'
+      ],
+      s3Title: '3. Cómo Superar el Bloqueo del Capítulo 20-50',
+      s3Body: 'Al llegar al Capítulo 20-50 hay un muro obligatorio: necesitas alcanzar el Nivel 1000 del Abismo para seguir avanzando en la Historia.',
+      s3Callout: 'Ruta mínima: sube primero la Torre al Piso 1500+. Ahí tu equipo principal alcanza Full Estrellas Azules, suficiente para superar Abismo 1000 y desbloquear la Historia.',
+      s4Title: '4. Mid-Game: 2 Equipos y Farmeo en Nightmare Co-op',
+      s4Body: 'Tras superar el Capítulo 20-50, empieza a armar un segundo equipo y farmea bastante el Nightmare Boss en Co-op (The Storm-Sworn Sovereign).',
+      s4Bullets: [
+        'Drop de equipo: 14.1% por victoria para una pieza aleatoria del mejor set de 7 piezas del juego.',
+        'La armadura cae en Lv 1 — súbela hasta Lv 10 para equipar tus Runas.',
+        'Runs ilimitadas: puedes farmear en grupo o con Play now with AI teammates.'
+      ],
+      s4Fig1: 'Co-op Boss (Nightmare): 14.1% de drop por victoria y runs ilimitadas.',
+      s4Fig2: 'Set completo de 7 piezas subido a Lv 10 (cae en Lv 1) donde van las Runas.',
+      s4RunesTip: 'Runas base: Ward + Vigor en Tanque · Fury + Precision en Carry · Vigor en Healer/Support. Abre huevos en el Pet Nest.'
+    } : {
+      toc1: '1. Carry & Core',
+      toc2: '2. Story ↔ Tower',
+      toc3: '3. Ch. 20-50 & Abyss',
+      toc4: '4. Nightmare Gear',
+      toc5: '5. Starter Teams',
+      s1Title: '1. Pick & Max ONE Early Carry',
+      s1Lead: 'The biggest beginner mistake is splitting XP, stars, and upgrade materials evenly across 5 heroes. Early on, one heavily invested Carry pushes your whole squad much farther.',
+      s1Callout: 'Golden rule: if you pull Varek, Shoro, Brannoc, Kageo, Yujin, or Akari, funnel your upgrades into maxing ONE carry first. Newer carries outperform older picks like Noctra.',
+      s1SubCarries: 'Recommended Carries (pick 1 to hyper-invest):',
+      s1SubCore: 'Complete your 1-2-2 with a Tank + Support/Healer:',
+      s1CoreNote: 'Use Igrath or Velune as your Tank until you unlock Maharoth at Tower Floor 100. For Support/Healer, target Helior and make Irisel your main Healer.',
+      s2Title: '2. Progression Loop: Story Mode ↔ Tower',
+      s2Items: [
+        'Push Story Mode up to Chapter 20-50 — this milestone unlocks most game modes, including Abyss and Hell (Story Stage 20-50, not hero level 250).',
+        'Hit a wall in Story? Switch to the Tower. Climb as high as you can to farm materials, upgrade your Carry and Runes, then push Story again.',
+        'Fast Tower milestone: reach Floor 100 as quickly as possible to unlock Maharoth (top early/mid Tank).',
+        'Keep 2 strong Light heroes ready for the Elemental Tower.'
+      ],
+      s3Title: '3. Breaking the Chapter 20-50 Lock',
+      s3Body: 'At Chapter 20-50 you hit a hard progression gate: you cannot continue Story Mode until you reach Abyss Level 1000.',
+      s3Callout: 'Minimum requirement: climb the Tower to Floor 1500+ first. By Floor 1500+, your core squad reaches Full Blue Stars and can clear Abyss 1000 to unlock the rest of Story Mode.',
+      s4Title: '4. Mid-Game: 2 Teams & Nightmare Co-op Armor',
+      s4Body: 'Once you break past Chapter 20-50, start building a second team and farm the Co-op Nightmare Boss (The Storm-Sworn Sovereign) heavily.',
+      s4Bullets: [
+        'Gear drop: 14.1% per clear for one random piece of the best 7-piece armor set in the game.',
+        'Drops at Lv 1 — level pieces up to Lv 10 and socket your Runes inside them.',
+        'Unlimited reward runs: farm with friends/groups or use Play now with AI teammates.'
+      ],
+      s4Fig1: 'Co-op Boss (Nightmare): 14.1% gear drop per clear and unlimited reward runs.',
+      s4Fig2: 'All 7 gear pieces leveled to Lv 10 (drops at Lv 1) where you socket Runes.',
+      s4RunesTip: 'Starter Runes: Ward + Vigor on Tank · Fury + Precision on Carry · Vigor on Healer/Support. Hatch eggs in Pet Nest daily.'
+    };
 
     document.getElementById('beginner-body').innerHTML =
-      '<div class="page-head"><div><h2 class="page-title">' + esc(tr('beginnerHeading')) + '</h2><p class="page-sub">' + esc(tr('beginnerSub', { cap: bg.cap })) + '</p></div></div>' +
-      '<div class="guide-callout" style="margin-bottom:18px"><strong>' + esc(tr('beginnerMilestones')) + '</strong> ' + esc(bg.unlockNote) + '</div>' +
-      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">' + esc(tr('beginnerStepsTitle')) + '</h3><div class="up-priority-grid" style="margin-top:12px">' + stepsHtml + '</div></div>' +
-      '<div class="spec-panel" style="margin-bottom:18px"><h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3><div class="up-priority-grid" style="margin-top:12px">' + upHtml + '</div></div>' +
-      '<div class="spec-panel"><h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3><div class="starter-templates-grid" style="margin-top:12px">' + templatesHtml + '</div></div>';
+      '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">' + esc(tr('beginnerHeading')) + '</h2></div></div>' +
+      '<p class="page-sub" style="margin:-8px 0 14px">' + esc(tr('beginnerSub', { cap: bg.cap })) + '</p>' +
+
+      '<div class="pw-guide-toc">' +
+        '<a href="#bg-sec-1" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-1\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc1) + '</a>' +
+        '<a href="#bg-sec-2" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-2\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc2) + '</a>' +
+        '<a href="#bg-sec-3" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-3\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc3) + '</a>' +
+        '<a href="#bg-sec-4" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-4\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc4) + '</a>' +
+        '<a href="#bg-sec-5" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-5\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc5) + '</a>' +
+      '</div>' +
+
+      '<div class="pw-guide-article">' +
+        '<section class="spec-panel pw-guide-section" id="bg-sec-1">' +
+          '<h3 class="panel-title">' + esc(gTxt.s1Title) + '</h3>' +
+          '<p class="lore-copy">' + esc(gTxt.s1Lead) + '</p>' +
+          '<div class="pw-guide-callout">' + esc(gTxt.s1Callout) + '</div>' +
+          '<div class="field-label" style="margin:12px 0 8px">' + esc(gTxt.s1SubCarries) + '</div>' +
+          '<div class="tier-chips-grid">' + ['Varek', 'Shoro', 'Brannoc', 'Kageo', 'Yujin', 'Akari'].map(heroChipByName).join('') + '</div>' +
+          '<div class="field-label" style="margin:14px 0 8px">' + esc(gTxt.s1SubCore) + '</div>' +
+          '<div class="tier-chips-grid">' + ['Igrath', 'Velune', 'Maharoth', 'Helior', 'Irisel'].map(heroChipByName).join('') + '</div>' +
+          '<p class="muted-line" style="margin:10px 0 0">' + esc(gTxt.s1CoreNote) + '</p>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-2">' +
+          '<h3 class="panel-title">' + esc(gTxt.s2Title) + '</h3>' +
+          '<ul class="pw-guide-list">' + gTxt.s2Items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-3">' +
+          '<h3 class="panel-title">' + esc(gTxt.s3Title) + '</h3>' +
+          '<p class="lore-copy">' + esc(gTxt.s3Body) + '</p>' +
+          '<div class="pw-guide-callout">' + esc(gTxt.s3Callout) + '</div>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-4">' +
+          '<h3 class="panel-title">' + esc(gTxt.s4Title) + '</h3>' +
+          '<p class="lore-copy">' + esc(gTxt.s4Body) + '</p>' +
+          '<ul class="pw-guide-list">' + gTxt.s4Bullets.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+          '<div class="pw-guide-media-grid">' +
+            '<figure class="pw-guide-figure">' +
+              '<img src="assets/guides/nightmare_coop.jpg" alt="Nightmare Co-op Boss" loading="lazy">' +
+              '<figcaption>' + esc(gTxt.s4Fig1) + '</figcaption>' +
+            '</figure>' +
+            '<figure class="pw-guide-figure">' +
+              '<img src="assets/guides/nightmare_gear.jpg" alt="Nightmare 7-Piece Armor Set" loading="lazy">' +
+              '<figcaption>' + esc(gTxt.s4Fig2) + '</figcaption>' +
+            '</figure>' +
+          '</div>' +
+          '<div class="pw-guide-callout" style="margin-top:12px">' + esc(gTxt.s4RunesTip) + '</div>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-5">' +
+          '<h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3>' +
+          '<div class="up-priority-grid" style="margin-bottom:18px">' + upHtml + '</div>' +
+          '<h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3>' +
+          '<div class="starter-templates-grid">' + templatesHtml + '</div>' +
+        '</section>' +
+      '</div>';
   }
 
   function renderPatches() {

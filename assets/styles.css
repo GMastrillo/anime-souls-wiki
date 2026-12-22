@@ -4062,3 +4062,97 @@ td {
     padding: 9px 30px 9px 10px;
   }
 }
+
+/* === Prydwen-style Rich Beginner Guide === */
+.pw-guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.pw-toc-link {
+  padding: 7px 12px;
+  background: #1c1d21;
+  border: 1px solid #33343a;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.pw-toc-link:hover {
+  background: #2c2d33;
+  border-color: #009eec;
+  color: #ffffff;
+}
+.pw-guide-article {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pw-guide-section {
+  padding: 18px 20px;
+}
+.pw-guide-callout {
+  margin: 10px 0 0;
+  padding: 11px 14px;
+  background: #1c1d21;
+  border-left: 3px solid #009eec;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pw-guide-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+.pw-guide-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.pw-guide-figure {
+  margin: 0;
+  background: #1c1d21;
+  border: 1px solid #33343a;
+  overflow: hidden;
+}
+.pw-guide-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pw-guide-figure figcaption {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid #33343a;
+}
+@media (max-width: 720px) {
+  .pw-guide-section {
+    padding: 14px;
+  }
+  .pw-guide-media-grid {
+    grid-template-columns: 1fr;
+  }
+  .pw-guide-toc {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .pw-guide-toc::-webkit-scrollbar {
+    display: none;
+  }
+  .pw-toc-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
