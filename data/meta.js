@@ -1138,14 +1138,14 @@ window.WIKI_META_151 = {
     cap: "Stage 1-1 to 20-50",
     unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes.",
     upPriority: [
-      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Brannoc", "Shoro", "Tate", "Elisande", "Igrath"], note: "Max ONE carry first (Akari/Brannoc/Shoro), backed by Igrath or Velune + Elisande/Irisel." },
-      { stage: "Mid (16-1 to 20-50)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, then Tower 1500+ (Full Blue Stars) to clear Abyss 1000 and unlock past 20-50." }
+      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Varek", "Shoro", "Tate", "Elisande", "Igrath"], note: "Max ONE carry first (Varek/Shoro/Akari), backed by Igrath or Velune + Elisande/Irisel in 1-2-2." },
+      { stage: "Mid (16-1 to 20-50+)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, Tower 1000 for Divine Blessings, and Tower 1500+ (Full Blue Stars) to clear Abyss 1000." }
     ],
     starterTemplates: [
-      { name: "Easy Start (Mythic + Legendary)", heroes: ["Igrath", "Tate", "Akari", "Brannoc", "Elisande"], bond: "+20 Crit DMG +6% HP" },
-      { name: "New Carry Core (Shoro + Irisel)", heroes: ["Velune", "Shoro", "Helior", "Brannoc", "Irisel"], bond: "Strong early/mid 1-2-2 sustain" },
-      { name: "Early Divine Core", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
-      { name: "Light & Shadow Progression", heroes: ["Igrath", "Jehanne", "Shoro", "Helior", "Irisel"], bond: "Balanced Tank + Healer + Carry" }
+      { name: "Early Story Core (1-1 to 15-50)", heroes: ["Igrath", "Tate", "Akari", "Helior", "Elisande"], bond: "Easy Mythic/Legendary 1-2-2" },
+      { name: "Varek Carry 1-2-2 (All-Around)", heroes: ["Velune", "Varek", "Hoshimi", "Lucan", "Irisel"], bond: "Top Story, Tower & Boss sustain" },
+      { name: "Shoro Carry 1-2-2 (2nd Team)", heroes: ["Jehanne", "Haswald", "Shoro", "Megira", "Helior"], bond: "Strong 2nd squad after 20-50" },
+      { name: "Tower 100 Unlock (Maharoth Core)", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" }
     ]
   }
 };
