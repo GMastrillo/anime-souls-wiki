@@ -1139,7 +1139,7 @@ window.WIKI_META_151 = {
     unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes.",
     upPriority: [
       { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Varek", "Shoro", "Tate", "Elisande", "Igrath"], note: "Max ONE carry first (Varek/Shoro/Akari), backed by Igrath or Velune + Elisande/Irisel in 1-2-2." },
-      { stage: "Mid (16-1 to 20-50+)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, Tower 1000 for Divine Blessings, and Tower 1500+ (Full Blue Stars) to clear Abyss 1000." }
+      { stage: "Mid (16-1 to 20-50+)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, then Tower 1000 (Divine Blessings) to easily clear Abyss 400 and unlock past 20-50." }
     ],
     starterTemplates: [
       { name: "F2P Early Story (No Divines Needed)", heroes: ["Igrath", "Tate", "Akari", "Elisande", "Rosalind"], bond: "Easy Mythic/Legendary 1-2-2" },

@@ -2531,8 +2531,8 @@
         'Deixe 2 heróis Light fortes preparados para a Torre Elemental.'
       ],
       s3Title: '3. Como Quebrar o Bloqueio do Capítulo 20-50',
-      s3Body: 'Ao chegar no Capítulo 20-50, você encontra uma trava obrigatória: não dá para avançar na História até atingir o Nível 1000 do Abismo.',
-      s3Callout: 'Caminho mínimo: suba a Torre até o Andar 1500+ primeiro (Full Estrela Azul / 14★) para bater o Abismo 1000. No Abismo você ganha Soulbind Fragments (bem poucos no começo): foque 100% desse recurso em UM único herói (seu Carry principal) para pegar Estrela Rosa (+5% HP, ATK e DEF por rank).',
+      s3Body: 'Ao chegar no Capítulo 20-50, você encontra uma trava obrigatória: não dá para avançar na História até atingir o Nível 400 do Abismo.',
+      s3Callout: 'Caminho mínimo: chegando ao Andar 1000 da Torre (liberando as Bênçãos Divinas) você já passa fácil do Abismo 400 e destrava o resto do Modo História. No Abismo você ganha Soulbind Fragments (bem poucos no começo): foque 100% desse recurso em UM único herói (seu Carry principal, 14★) para pegar Estrela Rosa (+5% HP, ATK e DEF por rank).',
       s3Fig: 'Soulbound Awakening: exige 14★ (Full Estrela Azul) + 50 Soulbind Fragments do Abismo (1 Core + 400 Essences). Foque em 1 herói só.',
       s4Title: '4. Mid-Game: 2 Times & Farm do Nightmare Co-op',
       s4Body: 'Depois de passar do Capítulo 20-50, você precisa começar a montar uma segunda equipe e farmar bastante o Nightmare Boss no modo Co-op (The Storm-Sworn Sovereign).',
@@ -2591,8 +2591,8 @@
         'Prepara 2 héroes Light fuertes para la Torre Elemental.'
       ],
       s3Title: '3. Cómo Superar el Bloqueo del Capítulo 20-50',
-      s3Body: 'Al llegar al Capítulo 20-50 hay un muro obligatorio: necesitas alcanzar el Nivel 1000 del Abismo para seguir avanzando en la Historia.',
-      s3Callout: 'Ruta mínima: sube primero la Torre al Piso 1500+ (14★ / Full Estrellas Azules) para superar Abismo 1000. En el Abismo consigues Soulbind Fragments (muy pocos al inicio): enfoca el 100% en UN solo héroe (tu Carry principal) para despertar Estrella Rosa (+5% HP, ATK y DEF).',
+      s3Body: 'Al llegar al Capítulo 20-50 hay un muro obligatorio: necesitas alcanzar el Nivel 400 del Abismo para seguir avanzando en la Historia.',
+      s3Callout: 'Ruta mínima: llegando al Piso 1000 de la Torre (desbloqueando Bendiciones Divinas) ya superas fácil el Abismo 400 y destrabas la Historia. En el Abismo consigues Soulbind Fragments (muy pocos al inicio): enfoca el 100% en UN solo héroe (tu Carry principal, 14★) para despertar Estrella Rosa (+5% HP, ATK y DEF).',
       s3Fig: 'Soulbound Awakening: requiere 14★ + 50 Soulbind Fragments del Abismo (1 Core + 400 Essences). Enfócate en 1 solo héroe.',
       s4Title: '4. Mid-Game: 2 Equipos y Farmeo en Nightmare Co-op',
       s4Body: 'Tras superar el Capítulo 20-50, empieza a armar un segundo equipo y farmea bastante el Nightmare Boss en Co-op (The Storm-Sworn Sovereign).',
@@ -2651,8 +2651,8 @@
         'Keep 2 strong Light heroes ready for the Elemental Tower.'
       ],
       s3Title: '3. Breaking the Chapter 20-50 Lock',
-      s3Body: 'At Chapter 20-50 you hit a hard progression gate: you cannot continue Story Mode until you reach Abyss Level 1000.',
-      s3Callout: 'Minimum requirement: climb the Tower to Floor 1500+ (14★ / Full Blue Stars) to clear Abyss 1000. Abyss drops Soulbind Fragments (very scarce early on): focus 100% of them on ONE single hero (your main Carry) to unlock Pink Stars (+5% HP, ATK & DEF per rank).',
+      s3Body: 'At Chapter 20-50 you hit a hard progression gate: you cannot continue Story Mode until you reach Abyss Level 400.',
+      s3Callout: 'Minimum requirement: reaching Tower Floor 1000 (unlocking Divine Blessings) is already enough to beat Abyss 400 easily and unlock the rest of Story Mode. Abyss drops Soulbind Fragments (very scarce early on): focus 100% of them on ONE single hero (your main Carry, 14★) to unlock Pink Stars (+5% HP, ATK & DEF per rank).',
       s3Fig: 'Soulbound Awakening: requires 14★ + 50 Soulbind Fragments from The Abyss (1 Core + 400 Essences). Focus on 1 hero only.',
       s4Title: '4. Mid-Game: 2 Teams & Nightmare Co-op Armor',
       s4Body: 'Once you break past Chapter 20-50, start building a second team and farm the Co-op Nightmare Boss (The Storm-Sworn Sovereign) heavily.',
