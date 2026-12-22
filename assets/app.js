@@ -2502,7 +2502,7 @@
       );
     }).join('');
 
-    var stepsHtml = [1, 2, 3, 4, 5].map(function (n) {
+    var stepsHtml = [1, 2, 3, 4, 5, 6].map(function (n) {
       return (
         '<div class="starter-card">' +
           '<h4 class="sub-panel-title" style="margin:0 0 6px">' + esc(tr('beginnerStep' + n + 'Title')) + '</h4>' +
