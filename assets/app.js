@@ -2518,7 +2518,8 @@
       toc6: '6. Team Build & Times',
       s1Title: '1. Escolha e Upe UM Carry ao Máximo',
       s1Lead: 'O erro mais comum de quem começa é dividir XP, estrelas e recursos entre 5 heróis ao mesmo tempo. No início, um único Carry forte carrega o time inteiro muito mais longe.',
-      s1Callout: 'Regra de ouro: se você tirar Varek, Shoro, Kageo, Yujin ou Akari (ou Haswald / Asena), invista quase tudo nesse único Carry primeiro. Os novos carries superam opções antigas como Noctra.',
+      s1Callout: 'Prioridade máxima: tente pegar o Varek antes de tudo. Se não vier na invocação, vá em The Gilded Tankard → Market → clique em "Pick A Hero" e compre 100x Varek Souls por 1.500 Gemas (você farma essas gemas no Co-op Nightmare). Enquanto não tiver Varek, foque em UM único Carry entre Shoro, Kageo, Yujin, Akari, Haswald ou Asena.',
+      s1Fig: 'Market (The Dealer\'s Cellar): clique em "Pick A Hero" e compre 100x Varek Souls por 1.500 Gemas (farmadas no Co-op Nightmare).',
       s1SubCarries: 'Carries recomendados (escolha 1 para focar):',
       s1SubCore: 'Complete a formação 1-2-2 com Tank + Support/Healer:',
       s1CoreNote: 'Use Igrath ou Velune como Tank até desbloquear o Maharoth no Andar 100 da Torre. Para Support/Healer, priorize Helior e faça da Irisel sua Healer principal.',
@@ -2531,7 +2532,8 @@
       ],
       s3Title: '3. Como Quebrar o Bloqueio do Capítulo 20-50',
       s3Body: 'Ao chegar no Capítulo 20-50, você encontra uma trava obrigatória: não dá para avançar na História até atingir o Nível 1000 do Abismo.',
-      s3Callout: 'Caminho mínimo: suba a Torre até o Andar 1500+ primeiro. Nesse ponto seu time principal já estará Full Estrela Azul, forte o suficiente para bater o Abismo 1000 e liberar o resto do Modo História.',
+      s3Callout: 'Caminho mínimo: suba a Torre até o Andar 1500+ primeiro (Full Estrela Azul / 14★) para bater o Abismo 1000. No Abismo você ganha Soulbind Fragments (bem poucos no começo): foque 100% desse recurso em UM único herói (seu Carry principal) para pegar Estrela Rosa (+5% HP, ATK e DEF por rank).',
+      s3Fig: 'Soulbound Awakening: exige 14★ (Full Estrela Azul) + 50 Soulbind Fragments do Abismo (1 Core + 400 Essences). Foque em 1 herói só.',
       s4Title: '4. Mid-Game: 2 Times & Farm do Nightmare Co-op',
       s4Body: 'Depois de passar do Capítulo 20-50, você precisa começar a montar uma segunda equipe e farmar bastante o Nightmare Boss no modo Co-op (The Storm-Sworn Sovereign).',
       s4Bullets: [
@@ -2567,7 +2569,8 @@
       toc6: '6. Team Build y Equipos',
       s1Title: '1. Elige y Sube UN Carry al Máximo',
       s1Lead: 'El error más común al empezar es repartir XP, estrellas y recursos entre 5 héroes. Al principio, un solo Carry fuerte lleva a todo el equipo mucho más lejos.',
-      s1Callout: 'Regla de oro: si sacas a Varek, Shoro, Kageo, Yujin o Akari (o Haswald / Asena), invierte casi todo en ese único Carry primero. Los nuevos carries superan a opciones antiguas como Noctra.',
+      s1Callout: 'Máxima prioridad: consigue a Varek cuanto antes. Si no te sale en invocaciones, ve a The Gilded Tankard → Market → pulsa "Pick A Hero" y compra 100x Varek Souls por 1.500 Gemas (las farmeas en Co-op Nightmare). Mientras tanto, invierte todo en UN solo Carry (Shoro, Kageo, Yujin, Akari, Haswald o Asena).',
+      s1Fig: 'Market (The Dealer\'s Cellar): pulsa "Pick A Hero" y compra 100x Varek Souls por 1.500 Gemas (farmadas en Co-op Nightmare).',
       s1SubCarries: 'Carries recomendados (elige 1 para enfocar):',
       s1SubCore: 'Completa tu 1-2-2 con Tanque + Support/Healer:',
       s1CoreNote: 'Usa a Igrath o Velune de Tanque hasta desbloquear a Maharoth en el Piso 100 de la Torre. En Support/Healer, busca a Helior y usa a Irisel como Healer principal.',
@@ -2580,7 +2583,8 @@
       ],
       s3Title: '3. Cómo Superar el Bloqueo del Capítulo 20-50',
       s3Body: 'Al llegar al Capítulo 20-50 hay un muro obligatorio: necesitas alcanzar el Nivel 1000 del Abismo para seguir avanzando en la Historia.',
-      s3Callout: 'Ruta mínima: sube primero la Torre al Piso 1500+. Ahí tu equipo principal alcanza Full Estrellas Azules, suficiente para superar Abismo 1000 y desbloquear la Historia.',
+      s3Callout: 'Ruta mínima: sube primero la Torre al Piso 1500+ (14★ / Full Estrellas Azules) para superar Abismo 1000. En el Abismo consigues Soulbind Fragments (muy pocos al inicio): enfoca el 100% en UN solo héroe (tu Carry principal) para despertar Estrella Rosa (+5% HP, ATK y DEF).',
+      s3Fig: 'Soulbound Awakening: requiere 14★ + 50 Soulbind Fragments del Abismo (1 Core + 400 Essences). Enfócate en 1 solo héroe.',
       s4Title: '4. Mid-Game: 2 Equipos y Farmeo en Nightmare Co-op',
       s4Body: 'Tras superar el Capítulo 20-50, empieza a armar un segundo equipo y farmea bastante el Nightmare Boss en Co-op (The Storm-Sworn Sovereign).',
       s4Bullets: [
@@ -2616,7 +2620,8 @@
       toc6: '6. Team Build & Squads',
       s1Title: '1. Pick & Max ONE Early Carry',
       s1Lead: 'The biggest beginner mistake is splitting XP, stars, and upgrade materials evenly across 5 heroes. Early on, one heavily invested Carry pushes your whole squad much farther.',
-      s1Callout: 'Golden rule: if you pull Varek, Shoro, Kageo, Yujin, or Akari (or Haswald / Asena), funnel your upgrades into maxing ONE carry first. Newer carries outperform older picks like Noctra.',
+      s1Callout: 'Top priority: get Varek as soon as possible. If you don\'t pull him, open The Gilded Tankard → Market → click "Pick A Hero" and buy 100x Varek Souls for 1,500 Gems (farm those colored Gems in Co-op Nightmare). Until then, funnel everything into ONE Carry (Shoro, Kageo, Yujin, Akari, Haswald, or Asena).',
+      s1Fig: 'Market (The Dealer\'s Cellar): click "Pick A Hero" and buy 100x Varek Souls for 1,500 Gems (farmed in Co-op Nightmare).',
       s1SubCarries: 'Recommended Carries (pick 1 to hyper-invest):',
       s1SubCore: 'Complete your 1-2-2 with a Tank + Support/Healer:',
       s1CoreNote: 'Use Igrath or Velune as your Tank until you unlock Maharoth at Tower Floor 100. For Support/Healer, target Helior and make Irisel your main Healer.',
@@ -2629,7 +2634,8 @@
       ],
       s3Title: '3. Breaking the Chapter 20-50 Lock',
       s3Body: 'At Chapter 20-50 you hit a hard progression gate: you cannot continue Story Mode until you reach Abyss Level 1000.',
-      s3Callout: 'Minimum requirement: climb the Tower to Floor 1500+ first. By Floor 1500+, your core squad reaches Full Blue Stars and can clear Abyss 1000 to unlock the rest of Story Mode.',
+      s3Callout: 'Minimum requirement: climb the Tower to Floor 1500+ (14★ / Full Blue Stars) to clear Abyss 1000. Abyss drops Soulbind Fragments (very scarce early on): focus 100% of them on ONE single hero (your main Carry) to unlock Pink Stars (+5% HP, ATK & DEF per rank).',
+      s3Fig: 'Soulbound Awakening: requires 14★ + 50 Soulbind Fragments from The Abyss (1 Core + 400 Essences). Focus on 1 hero only.',
       s4Title: '4. Mid-Game: 2 Teams & Nightmare Co-op Armor',
       s4Body: 'Once you break past Chapter 20-50, start building a second team and farm the Co-op Nightmare Boss (The Storm-Sworn Sovereign) heavily.',
       s4Bullets: [
@@ -2681,6 +2687,10 @@
           '<div class="field-label" style="margin:14px 0 8px">' + esc(gTxt.s1SubCore) + '</div>' +
           '<div class="tier-chips-grid">' + ['Igrath', 'Velune', 'Maharoth', 'Helior', 'Irisel'].map(heroChipByName).join('') + '</div>' +
           '<p class="muted-line" style="margin:10px 0 0">' + esc(gTxt.s1CoreNote) + '</p>' +
+          '<figure class="pw-guide-figure" style="margin-top:14px">' +
+            '<img src="assets/guides/market_pick_varek.jpg" alt="Market Pick A Hero Varek" loading="lazy">' +
+            '<figcaption>' + esc(gTxt.s1Fig) + '</figcaption>' +
+          '</figure>' +
         '</section>' +
 
         '<section class="spec-panel pw-guide-section" id="bg-sec-2">' +
@@ -2692,6 +2702,10 @@
           '<h3 class="panel-title">' + esc(gTxt.s3Title) + '</h3>' +
           '<p class="lore-copy">' + esc(gTxt.s3Body) + '</p>' +
           '<div class="pw-guide-callout">' + esc(gTxt.s3Callout) + '</div>' +
+          '<figure class="pw-guide-figure" style="margin-top:14px">' +
+            '<img src="assets/guides/soulbound_awakening.jpg" alt="Soulbound Awakening" loading="lazy">' +
+            '<figcaption>' + esc(gTxt.s3Fig) + '</figcaption>' +
+          '</figure>' +
         '</section>' +
 
         '<section class="spec-panel pw-guide-section" id="bg-sec-4">' +
