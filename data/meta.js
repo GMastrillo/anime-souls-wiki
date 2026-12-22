@@ -1138,14 +1138,14 @@ window.WIKI_META_151 = {
     cap: "Stage 1-1 to 20-50",
     unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes.",
     upPriority: [
-      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Noctra", "Tate", "Elisande", "Igrath"], note: "Mythic + Legendary core clears fast up to Chapter 20." },
-      { stage: "Mid (16-1 to 20-50)", focus: ["Varek", "Irisel", "Jehanne", "Rosalind", "Elowen"], note: "Transition to Divine carries + ATK% Healers + DEF/HP Tanks." }
+      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Brannoc", "Shoro", "Tate", "Elisande", "Igrath"], note: "Max ONE carry first (Akari/Brannoc/Shoro), backed by Igrath or Velune + Elisande/Irisel." },
+      { stage: "Mid (16-1 to 20-50)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, then Tower 1500+ (Full Blue Stars) to clear Abyss 1000 and unlock past 20-50." }
     ],
     starterTemplates: [
-      { name: "Easy Start (Mythic + Legendary)", heroes: ["Igrath", "Tate", "Akari", "Noctra", "Elisande"], bond: "+20 Crit DMG +6% HP" },
-      { name: "Beginner Endurance", heroes: ["Tate", "Elisande", "Rosalind", "Akari", "Shunrai"], bond: "+18% HP" },
-      { name: "Early Divine Core", heroes: ["Ravenna", "Maharoth", "Akari", "Varek", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
-      { name: "Light Progression", heroes: ["Igrath", "Joren", "Haru Jin", "Noctra", "Lindar"], bond: "+8 Crit +10 Crit DMG (Twilight)" }
+      { name: "Easy Start (Mythic + Legendary)", heroes: ["Igrath", "Tate", "Akari", "Brannoc", "Elisande"], bond: "+20 Crit DMG +6% HP" },
+      { name: "New Carry Core (Shoro + Irisel)", heroes: ["Velune", "Shoro", "Helior", "Brannoc", "Irisel"], bond: "Strong early/mid 1-2-2 sustain" },
+      { name: "Early Divine Core", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
+      { name: "Light & Shadow Progression", heroes: ["Igrath", "Jehanne", "Shoro", "Helior", "Irisel"], bond: "Balanced Tank + Healer + Carry" }
     ]
   }
 };
