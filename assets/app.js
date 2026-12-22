@@ -2729,10 +2729,16 @@
           '<h3 class="panel-title">' + esc(gTxt.s5Title) + '</h3>' +
           '<p class="lore-copy">' + esc(gTxt.s5Body) + '</p>' +
           '<ul class="pw-guide-list">' + gTxt.s5Order.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
-          '<figure class="pw-guide-figure" style="margin-top:14px">' +
-            '<img src="assets/guides/divine_blessings.jpg" alt="Tower Divine Blessings" loading="lazy">' +
-            '<figcaption>' + esc(gTxt.s5Fig) + '</figcaption>' +
-          '</figure>' +
+          '<div class="pw-guide-media-grid">' +
+            '<figure class="pw-guide-figure">' +
+              '<img src="assets/guides/divine_blessings.jpg" alt="Tower Divine Blessings 1" loading="lazy">' +
+              '<figcaption>' + esc(gTxt.s5Fig) + '</figcaption>' +
+            '</figure>' +
+            '<figure class="pw-guide-figure">' +
+              '<img src="assets/guides/divine_blessings_2.jpg" alt="Tower Divine Blessings 2" loading="lazy">' +
+              '<figcaption>' + esc(gTxt.s5Fig) + '</figcaption>' +
+            '</figure>' +
+          '</div>' +
         '</section>' +
 
         '<section class="spec-panel pw-guide-section" id="bg-sec-6">' +
