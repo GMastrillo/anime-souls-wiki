@@ -2514,10 +2514,11 @@
       toc2: '2. História ↔ Torre',
       toc3: '3. Bloqueio 20-50 & Abismo',
       toc4: '4. Armadura Nightmare',
-      toc5: '5. Times Iniciais',
+      toc5: '5. Bênçãos Torre 1000+',
+      toc6: '6. Team Build & Times',
       s1Title: '1. Escolha e Upe UM Carry ao Máximo',
       s1Lead: 'O erro mais comum de quem começa é dividir XP, estrelas e recursos entre 5 heróis ao mesmo tempo. No início, um único Carry forte carrega o time inteiro muito mais longe.',
-      s1Callout: 'Regra de ouro: se você tirar Varek, Shoro, Brannoc, Kageo, Yujin ou Akari, invista quase tudo nesse único Carry primeiro. Os novos carries superam opções antigas como Noctra.',
+      s1Callout: 'Regra de ouro: se você tirar Varek, Shoro, Kageo, Yujin ou Akari (ou Haswald / Asena), invista quase tudo nesse único Carry primeiro. Os novos carries superam opções antigas como Noctra.',
       s1SubCarries: 'Carries recomendados (escolha 1 para focar):',
       s1SubCore: 'Complete a formação 1-2-2 com Tank + Support/Healer:',
       s1CoreNote: 'Use Igrath ou Velune como Tank até desbloquear o Maharoth no Andar 100 da Torre. Para Support/Healer, priorize Helior e faça da Irisel sua Healer principal.',
@@ -2540,16 +2541,33 @@
       ],
       s4Fig1: 'Co-op Boss (Nightmare): drop de 14,1% por vitória e runs ilimitadas.',
       s4Fig2: 'Set completo de 7 peças upado até o Lv 10 (vem no Lv 1) onde entram as Runas.',
-      s4RunesTip: 'Runas base por função: Ward + Vigor no Tank · Fury + Precision no Carry · Vigor no Healer/Support. Choque ovos no Pet Nest diariamente.'
+      s4RunesTip: 'Runas base por função: Ward + Vigor no Tank · Fury + Precision no Carry · Vigor no Healer/Support. Choque ovos no Pet Nest diariamente.',
+      s5Title: '5. Bênçãos da Torre (Divine Blessings — Andar 1000+)',
+      s5Body: 'Ao chegar no Andar 1000 da Torre você libera as Bênçãos (ganha 1 ponto no começo, depois 1 ponto a cada 5 andares até 1099 e 1 a cada 20 após o 1100; máximo 3 pontos por bênção e pode resetar de graça entre lutas).',
+      s5Order: [
+        '1º ponto (Andar 1000) — First Light (1/1): custa só 1 ponto e faz TODAS as skills começarem prontas na hora. Maior ganho imediato do jogo.',
+        'Primeiros pontos (1005–1030) — Zealous Start (+30 energia inicial/pt) + Halo (escudo de 15% HP máx/pt): garante ultimate logo no início e evita morrer de hit kill.',
+        'Dano e quebra de defesa (1035–1065) — Sunder (-10% DEF inimiga/pt) + Wrath of Heaven (+15% ATK Mages/Rangers/Assassins/pt) + Judgement (+20% Crit DMG/pt) e Keen Eye (+8% Crit/pt).',
+        'Velocidade e controle (1070+) — Swiftwing (+8% Speed/pt), Humble the Proud (-6% ATK inimigo/pt) e Mortal Coil (-8% HP inimigo/pt). Travou em um andar? Resete entre lutas e ajuste!'
+      ],
+      s5Fig: 'Divine Blessings (Andar 1000+): comece com First Light (x1), depois Zealous Start + Halo e Sunder.',
+      tbTitle: 'Como Montar um Time 1-2-2 (Regra de Ouro)',
+      tbRules: [
+        'Front (1 Tank): sempre use 1 Tank na frente (Igrath / Velune / Maharoth / Jehanne) para ativar a Aura de Tank (-20% de dano recebido no time) e segurar o foco.',
+        'Mid (2 Slots): 1 Carry principal upado ao máximo (Varek ou Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina ou Megira).',
+        'Back (2 Slots): 1 Healer principal forte (Irisel, Hinae ou Elisande) + 1 Support de energia/escudo (Helior, Lucan ou Elvira).',
+        'Ordem de UP de Estrelas Rosa / Equipamentos: Carry principal → 2º Carry → Tank → Healer/Support.'
+      ]
     } : isEs ? {
       toc1: '1. Carry y Núcleo',
       toc2: '2. Historia ↔ Torre',
       toc3: '3. Bloqueo 20-50 y Abismo',
       toc4: '4. Armadura Nightmare',
-      toc5: '5. Equipos Iniciales',
+      toc5: '5. Bendiciones Torre 1000+',
+      toc6: '6. Team Build y Equipos',
       s1Title: '1. Elige y Sube UN Carry al Máximo',
       s1Lead: 'El error más común al empezar es repartir XP, estrellas y recursos entre 5 héroes. Al principio, un solo Carry fuerte lleva a todo el equipo mucho más lejos.',
-      s1Callout: 'Regla de oro: si sacas a Varek, Shoro, Brannoc, Kageo, Yujin o Akari, invierte casi todo en ese único Carry primero. Los nuevos carries superan a opciones antiguas como Noctra.',
+      s1Callout: 'Regla de oro: si sacas a Varek, Shoro, Kageo, Yujin o Akari (o Haswald / Asena), invierte casi todo en ese único Carry primero. Los nuevos carries superan a opciones antiguas como Noctra.',
       s1SubCarries: 'Carries recomendados (elige 1 para enfocar):',
       s1SubCore: 'Completa tu 1-2-2 con Tanque + Support/Healer:',
       s1CoreNote: 'Usa a Igrath o Velune de Tanque hasta desbloquear a Maharoth en el Piso 100 de la Torre. En Support/Healer, busca a Helior y usa a Irisel como Healer principal.',
@@ -2572,16 +2590,33 @@
       ],
       s4Fig1: 'Co-op Boss (Nightmare): 14.1% de drop por victoria y runs ilimitadas.',
       s4Fig2: 'Set completo de 7 piezas subido a Lv 10 (cae en Lv 1) donde van las Runas.',
-      s4RunesTip: 'Runas base: Ward + Vigor en Tanque · Fury + Precision en Carry · Vigor en Healer/Support. Abre huevos en el Pet Nest.'
+      s4RunesTip: 'Runas base: Ward + Vigor en Tanque · Fury + Precision en Carry · Vigor en Healer/Support. Abre huevos en el Pet Nest.',
+      s5Title: '5. Bendiciones de la Torre (Divine Blessings — Piso 1000+)',
+      s5Body: 'Al llegar al Piso 1000 de la Torre desbloqueas las Bendiciones (ganas 1 punto al inicio, luego 1 cada 5 pisos hasta 1099 y 1 cada 20 desde 1100; máx. 3 por bendición y puedes reiniciar gratis entre combates).',
+      s5Order: [
+        '1er punto (Piso 1000) — First Light (1/1): cuesta solo 1 punto y hace que TODAS las habilidades empiecen listas al instante.',
+        'Primeros puntos (1005–1030) — Zealous Start (+30 energía inicial/pt) + Halo (escudo de 15% HP máx/pt): asegura ultimates tempranas y evita one-shots.',
+        'Daño y ruptura (1035–1065) — Sunder (-10% DEF enemiga/pt) + Wrath of Heaven (+15% ATK Mages/Rangers/Assassins/pt) + Judgement (+20% Crit DMG/pt) y Keen Eye (+8% Crit/pt).',
+        'Velocidad y supervivencia (1070+) — Swiftwing (+8% Speed/pt), Humble the Proud (-6% ATK enemigo/pt) y Mortal Coil (-8% HP enemigo/pt). Puedes resetear gratis entre pisos.'
+      ],
+      s5Fig: 'Divine Blessings (Piso 1000+): empieza con First Light (x1), luego Zealous Start + Halo y Sunder.',
+      tbTitle: 'Cómo Armar un Equipo 1-2-2 (Regla de Oro)',
+      tbRules: [
+        'Front (1 Tanque): siempre lleva 1 Tanque adelante (Igrath / Velune / Maharoth / Jehanne) para activar el Aura de Tanque (-20% daño recibido).',
+        'Mid (2 Slots): 1 Carry principal al máximo (Varek o Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina o Megira).',
+        'Back (2 Slots): 1 Healer fuerte (Irisel, Hinae o Elisande) + 1 Support de energía/escudo (Helior, Lucan o Elvira).',
+        'Prioridad de Estrellas Rosas / Equipo: Carry principal → 2º Carry → Tanque → Healer/Support.'
+      ]
     } : {
       toc1: '1. Carry & Core',
       toc2: '2. Story ↔ Tower',
       toc3: '3. Ch. 20-50 & Abyss',
       toc4: '4. Nightmare Gear',
-      toc5: '5. Starter Teams',
+      toc5: '5. Blessings (1000+)',
+      toc6: '6. Team Build & Squads',
       s1Title: '1. Pick & Max ONE Early Carry',
       s1Lead: 'The biggest beginner mistake is splitting XP, stars, and upgrade materials evenly across 5 heroes. Early on, one heavily invested Carry pushes your whole squad much farther.',
-      s1Callout: 'Golden rule: if you pull Varek, Shoro, Brannoc, Kageo, Yujin, or Akari, funnel your upgrades into maxing ONE carry first. Newer carries outperform older picks like Noctra.',
+      s1Callout: 'Golden rule: if you pull Varek, Shoro, Kageo, Yujin, or Akari (or Haswald / Asena), funnel your upgrades into maxing ONE carry first. Newer carries outperform older picks like Noctra.',
       s1SubCarries: 'Recommended Carries (pick 1 to hyper-invest):',
       s1SubCore: 'Complete your 1-2-2 with a Tank + Support/Healer:',
       s1CoreNote: 'Use Igrath or Velune as your Tank until you unlock Maharoth at Tower Floor 100. For Support/Healer, target Helior and make Irisel your main Healer.',
@@ -2604,7 +2639,23 @@
       ],
       s4Fig1: 'Co-op Boss (Nightmare): 14.1% gear drop per clear and unlimited reward runs.',
       s4Fig2: 'All 7 gear pieces leveled to Lv 10 (drops at Lv 1) where you socket Runes.',
-      s4RunesTip: 'Starter Runes: Ward + Vigor on Tank · Fury + Precision on Carry · Vigor on Healer/Support. Hatch eggs in Pet Nest daily.'
+      s4RunesTip: 'Starter Runes: Ward + Vigor on Tank · Fury + Precision on Carry · Vigor on Healer/Support. Hatch eggs in Pet Nest daily.',
+      s5Title: '5. Tower Floor 1000+ Divine Blessings Priority',
+      s5Body: 'Reaching Tower Floor 1000 unlocks Divine Blessings (1 point at first, then 1 point every 5 floors to 1099 and every 20 after; max 3 per blessing, free reset any time between fights).',
+      s5Order: [
+        '1st Point (Floor 1000) — First Light (1/1): costs just 1 point and makes ALL skills ready at fight start. Best single-point spike in the game.',
+        'Early Points (1005–1030) — Zealous Start (+30 starting energy/pt) + Halo (15% max HP starting shield/pt): secures fast ultimates and stops turn-1 deaths.',
+        'Damage & Shred (1035–1065) — Sunder (-10% enemy DEF/pt) + Wrath of Heaven (+15% ATK Mages/Rangers/Assassins/pt) + Judgement (+20% Crit DMG/pt) & Keen Eye (+8% Crit/pt).',
+        'Speed & Control (1070+) — Swiftwing (+8% speed/pt), Humble the Proud (-6% enemy ATK/pt), and Mortal Coil (-8% enemy HP/pt). Stuck on a floor? Reset and adapt between fights!'
+      ],
+      s5Fig: 'Divine Blessings (Floor 1000+): grab First Light (x1) first, then Zealous Start + Halo and Sunder.',
+      tbTitle: 'How to Build a 1-2-2 Team (Core Rules)',
+      tbRules: [
+        'Front (1 Tank): always run 1 Tank up front (Igrath / Velune / Maharoth / Jehanne) to keep the -20% Tank Aura active.',
+        'Mid (2 Slots): 1 hyper-invested Carry (Varek or Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina, or Megira).',
+        'Back (2 Slots): 1 strong Healer (Irisel, Hinae, or Elisande) + 1 Energy/Shield Support (Helior, Lucan, or Elvira).',
+        'Pink Star / Gear Priority: Main Carry → 2nd Carry → Tank → Healer/Support.'
+      ]
     };
 
     document.getElementById('beginner-body').innerHTML =
@@ -2617,6 +2668,7 @@
         '<a href="#bg-sec-3" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-3\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc3) + '</a>' +
         '<a href="#bg-sec-4" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-4\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc4) + '</a>' +
         '<a href="#bg-sec-5" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-5\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc5) + '</a>' +
+        '<a href="#bg-sec-6" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-6\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc6) + '</a>' +
       '</div>' +
 
       '<div class="pw-guide-article">' +
@@ -2625,7 +2677,7 @@
           '<p class="lore-copy">' + esc(gTxt.s1Lead) + '</p>' +
           '<div class="pw-guide-callout">' + esc(gTxt.s1Callout) + '</div>' +
           '<div class="field-label" style="margin:12px 0 8px">' + esc(gTxt.s1SubCarries) + '</div>' +
-          '<div class="tier-chips-grid">' + ['Varek', 'Shoro', 'Brannoc', 'Kageo', 'Yujin', 'Akari'].map(heroChipByName).join('') + '</div>' +
+          '<div class="tier-chips-grid">' + ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Haswald', 'Asena'].map(heroChipByName).join('') + '</div>' +
           '<div class="field-label" style="margin:14px 0 8px">' + esc(gTxt.s1SubCore) + '</div>' +
           '<div class="tier-chips-grid">' + ['Igrath', 'Velune', 'Maharoth', 'Helior', 'Irisel'].map(heroChipByName).join('') + '</div>' +
           '<p class="muted-line" style="margin:10px 0 0">' + esc(gTxt.s1CoreNote) + '</p>' +
@@ -2660,6 +2712,18 @@
         '</section>' +
 
         '<section class="spec-panel pw-guide-section" id="bg-sec-5">' +
+          '<h3 class="panel-title">' + esc(gTxt.s5Title) + '</h3>' +
+          '<p class="lore-copy">' + esc(gTxt.s5Body) + '</p>' +
+          '<ul class="pw-guide-list">' + gTxt.s5Order.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+          '<figure class="pw-guide-figure" style="margin-top:14px">' +
+            '<img src="assets/guides/divine_blessings.jpg" alt="Tower Divine Blessings" loading="lazy">' +
+            '<figcaption>' + esc(gTxt.s5Fig) + '</figcaption>' +
+          '</figure>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-6">' +
+          '<h3 class="panel-title">' + esc(gTxt.tbTitle) + '</h3>' +
+          '<ul class="pw-guide-list" style="margin-bottom:16px">' + gTxt.tbRules.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
           '<h3 class="panel-title">' + esc(tr('beginnerUpTitle')) + '</h3>' +
           '<div class="up-priority-grid" style="margin-bottom:18px">' + upHtml + '</div>' +
           '<h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3>' +
