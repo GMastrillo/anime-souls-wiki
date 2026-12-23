@@ -1191,6 +1191,54 @@ window.WIKI_META_151.devRules = [
 
 window.WIKI_META_151.patchNotes = [
   {
+    date: "22/12/2026 · 21:39",
+    title: "♾️ ANIME SOULS – INFINITE DUNGEON UPDATE",
+    sections: [
+      {
+        heading: "🏮 INFINITE DUNGEON (NEW)",
+        items: [
+          "Endless waves that keep running while you play. How deep can you go?",
+          "Drops every item in the game except Monarch and Limited: gear, souls, runes, relics and more.",
+          "Prism Keys can drop from wave 1,000.",
+          "New Loot table with the odds of every single drop.",
+          "No daily drop limits, best loot in your first 4 hours each day.",
+          "Replaces the Treasure Cavern."
+        ]
+      },
+      {
+        heading: "🌪️ 4 NEW ELEMENTS & 👑 MONARCH",
+        items: [
+          "Wind, Earth, Electric and Cosmos: 28 heroes now have a second element.",
+          "Magma: the first rare element (Ember + Earth).",
+          "God: strong against every element! Seraphel, Eschael, Zaindros and Kairo & Lumi.",
+          "New icons and filters for every element.",
+          "👑 UNUSUAL IS NOW MONARCH – The strongest rarity has a new name. Your heroes and items stay the same."
+        ]
+      },
+      {
+        heading: "🤝 TEAM SYNERGY, ABYSS & ALSO NEW",
+        items: [
+          "Team Synergy: teams with matching elements get up to +11% HP and +10% ATK; 5 different elements give a strong bonus too.",
+          "Abyss: no more daily limit on Soulbind Fragments; depth drop every 6 hours instead of once a day.",
+          "Co-op Extreme: no more 80% Sigil rule for the Prism Key.",
+          "Settings: hide other players' Monarch and Secret pull messages.",
+          "Midnight Masquerade pack in Deals (until 27 Dec). Shop: Max stays on Max after you buy."
+        ]
+      },
+      {
+        heading: "🔧 FIXES & 🔜 COMING SOON",
+        items: [
+          "40-50 now shows the final boss fight instead of a sudden Defeat.",
+          "60-50 no longer gets stuck after losing a team.",
+          "Upgrading heroes after an Abyss loss no longer freezes.",
+          "Story and Co-op fights no longer run at the same time.",
+          "The Co-op Guard button stays in place; pull messages from other servers no longer show twice.",
+          "Coming Soon: 🍎 Spirit Fruits (give your heroes a new element) · 🏠 Player House."
+        ]
+      }
+    ]
+  },
+  {
     date: "20/12/2026 · 15:56",
     title: "🎄 ANIME SOULS – WINTER UPDATE",
     sections: [
