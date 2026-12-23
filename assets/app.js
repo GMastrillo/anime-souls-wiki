@@ -135,7 +135,8 @@
     tierFilterRarity: 'ALL',
     detailTab: 'kit',
     sidebarMinimal: false,
-    dismissedEventFloat: false
+    dismissedEventFloat: false,
+    activeModeDetail: null
   };
 
   function rarityLabel(r) {
@@ -336,6 +337,8 @@
     if (navBegLbl) navBegLbl.textContent = tr('navBeginner');
     var navBossLbl = document.getElementById('nav-lbl-boss');
     if (navBossLbl) navBossLbl.textContent = tr('navBoss');
+    var navModesLbl = document.getElementById('nav-lbl-modes');
+    if (navModesLbl) navModesLbl.textContent = tr('navModes');
     var navGrpMap = { 'nav-grp-general': 'navGroupGeneral', 'nav-grp-database': 'navGroupDatabase', 'nav-grp-tools': 'navGroupTools' };
     Object.keys(navGrpMap).forEach(function (id) {
       var e = document.getElementById(id);
@@ -2285,6 +2288,17 @@
           '<figcaption>In-game Elements Chart (Cycle 1: 6 original elements · Cycle 2: Wind → Earth → Electric → Cosmos · God: no counters).</figcaption>' +
         '</figure>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('elementLabel')) + '</th><th>' + esc(tr('thResists')) + '</th><th>' + esc(tr('thBondStat')) + '</th><th>' + esc(tr('thBondTiers')) + '</th></tr></thead><tbody>' + elBondsRows + '</tbody></table></div>' +
+        '<h4 class="sub-panel-title" style="margin:14px 0 8px">New Team Synergy (Replaces Old Bonds in Most Modes)</h4>' +
+        '<p class="muted-line" style="margin:0 0 8px">Best fitting bonus applies to whole team. Boss Raid, Guild Raid &amp; World Boss still use old bonds. God heroes do not count for synergy (max 1 God per team).</p>' +
+        '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>Team Composition</th><th class="num-col">HP</th><th class="num-col">ATK</th></tr></thead><tbody>' +
+          '<tr><td>5 heroes of one element</td><td class="num-col tabular-num">+11%</td><td class="num-col tabular-num">+10%</td></tr>' +
+          '<tr><td>4 heroes of one element</td><td class="num-col tabular-num">+9%</td><td class="num-col tabular-num">+7.5%</td></tr>' +
+          '<tr><td>5 heroes, 5 elements</td><td class="num-col tabular-num">+8.5%</td><td class="num-col tabular-num">+7%</td></tr>' +
+          '<tr><td>3 of one + 2 of another</td><td class="num-col tabular-num">+8%</td><td class="num-col tabular-num">+6.5%</td></tr>' +
+          '<tr><td>3 heroes of one element</td><td class="num-col tabular-num">+6%</td><td class="num-col tabular-num">+5%</td></tr>' +
+          '<tr><td>2 of one + 2 of another</td><td class="num-col tabular-num">+5%</td><td class="num-col tabular-num">+4.5%</td></tr>' +
+          '<tr><td>2 heroes of one element</td><td class="num-col tabular-num">+3%</td><td class="num-col tabular-num">+2.5%</td></tr>' +
+        '</tbody></table></div>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('thComboBond')) + '</th><th>' + esc(tr('thRequirement')) + '</th><th>' + esc(tr('thBonus')) + '</th></tr></thead><tbody>' + comboRows + '</tbody></table></div>' +
         '<div class="skills-stack">' + modesHtml + '</div>' +
       '</div>' +
@@ -2390,6 +2404,7 @@
       { view: 'events', img: 'assets/banners/hero_summon.jpg', title: tr('navEvents'), pill: 'NEW', pillKind: 'new' }
     ];
     var guideCards = [
+      { view: 'modes', img: 'assets/banners/hero_plaza.jpg', title: tr('navModes'), pill: 'NEW', pillKind: 'new' },
       { view: 'builder', img: 'assets/banners/hero_camp.jpg', title: tr('portalBuilderTitle'), pill: '', pillKind: '' },
       { view: 'beginner', img: 'assets/banners/hero_group.jpg', title: tr('portalBeginnerTitle'), pill: '', pillKind: '' },
       { view: 'boss', img: 'assets/banners/hero_plaza.jpg', title: tr('portalBossTitle'), pill: 'NM', pillKind: 'info' },
@@ -2903,7 +2918,7 @@
       '<div class="pw-sec-head">' +
         '<div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">Prism Chest</h2></div>' +
       '</div>' +
-      '<p class="page-sub" style="margin:-8px 0 18px">Unusual item: 0.096% per chest · Pity: 750 chests (535 avg) · Free keys: Co-op EXTREME (85% solo, 100% group)</p>' +
+      '<p class="page-sub" style="margin:-8px 0 18px">Monarch item: 0.096% per chest (0.00608% each, Ironfall 0.00486%) · Pity: 750 chests (535 avg) · Stars: +2% per star (30/50/80/120/170 Prism Shards; rune socket at 3★, bonus at 5★) · Free keys: Co-op Extreme (85% solo, 100% group), Draft Arena &amp; Infinite Dungeon (Wave 1,000+)</p>' +
       '<div class="spec-panel" style="margin-bottom:16px">' +
         '<h3 class="panel-title">Monarch Items (16 · 0.096% total)</h3>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px">' +
@@ -2915,7 +2930,251 @@
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:12px">' +
           prizesHtml +
         '</div>' +
-        '<p class="muted-line" style="margin-top:12px;font-size:12px">Prismheart Egg (Pet Nest): Unusual 0.1%, Secret 1%, Divine 3%, Mythic 95.9%. Cannot be bought or traded.</p>' +
+        '<p class="muted-line" style="margin-top:12px;font-size:12px">Prismheart Egg (Pet Nest): Monarch 0.1%, Secret 1%, Divine 3%, Mythic 95.9%. Cannot be bought or traded.</p>' +
+      '</div>';
+  }
+
+  var GAME_MODES_DATA = [
+    {
+      id: 'infinite',
+      title: 'Infinite Dungeon',
+      badge: 'NEW',
+      pillKind: 'new',
+      img: 'assets/banners/hero_plaza.jpg',
+      summary: 'Endless waves running while you play (unlocks Lv 10). Drops Prism Keys from Wave 1,000+.',
+      body: function () {
+        return (
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Core Rules &amp; Scaling</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Replaces Treasure Cavern; unlocks at player level 10 and runs on any screen while in-game (leaving pauses).</li>' +
+              '<li>10s per wave (3s if your team has 2x wave power). Every 10th wave is a boss; losing resets to the start of the last 10 waves.</li>' +
+              '<li>Enemy power: Wave 1 = 2,500 · Wave 100 = 250K · Wave 1,000 = 1B (+3M per wave after).</li>' +
+              '<li>Daily time multiplier (resets 00:00 UTC): First hour x2 · Hours 1–4 x1 · After 4h x0.1.</li>' +
+              '<li>Prism Keys from Wave 1,000+: ~0.072/hr in first 4 hours (no daily limit). Frames: Mushroom Grove (Wave 300), Duck Splash (Wave 750).</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Average Drops Per Hour</h3>' +
+            '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Rarity</th><th class="num-col">Wave 1</th><th class="num-col">Wave 100</th><th class="num-col">Wave 1,000</th><th class="num-col">Wave 2,500+</th></tr></thead><tbody>' +
+              '<tr><td>Common</td><td class="num-col tabular-num">8</td><td class="num-col tabular-num">8</td><td class="num-col tabular-num">6</td><td class="num-col tabular-num">5</td></tr>' +
+              '<tr><td>Uncommon</td><td class="num-col tabular-num">6</td><td class="num-col tabular-num">8</td><td class="num-col tabular-num">8</td><td class="num-col tabular-num">7</td></tr>' +
+              '<tr><td>Rare</td><td class="num-col tabular-num">2</td><td class="num-col tabular-num">5</td><td class="num-col tabular-num">7</td><td class="num-col tabular-num">7</td></tr>' +
+              '<tr><td>Epic</td><td class="num-col tabular-num">0.6</td><td class="num-col tabular-num">2.5</td><td class="num-col tabular-num">5</td><td class="num-col tabular-num">6</td></tr>' +
+              '<tr><td>Legendary</td><td class="num-col tabular-num">0.1</td><td class="num-col tabular-num">0.8</td><td class="num-col tabular-num">2.5</td><td class="num-col tabular-num">4</td></tr>' +
+              '<tr><td>Mythic</td><td class="num-col tabular-num">0.01</td><td class="num-col tabular-num">0.15</td><td class="num-col tabular-num">1</td><td class="num-col tabular-num">1.6</td></tr>' +
+              '<tr><td>Divine</td><td class="num-col tabular-num">0.001</td><td class="num-col tabular-num">0.03</td><td class="num-col tabular-num">0.35</td><td class="num-col tabular-num">0.7</td></tr>' +
+              '<tr><td>Limited</td><td class="num-col tabular-num">none</td><td class="num-col tabular-num">0.0005</td><td class="num-col tabular-num">0.004</td><td class="num-col tabular-num">0.008</td></tr>' +
+              '<tr><td>Secret</td><td class="num-col tabular-num">none</td><td class="num-col tabular-num">0.001</td><td class="num-col tabular-num">0.01</td><td class="num-col tabular-num">0.02</td></tr>' +
+            '</tbody></table></div>' +
+          '</div>' +
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Dungeon Coins &amp; Boosters (1 Coin/Wave · Max 1,500/Day)</h3>' +
+            '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Booster</th><th>Effect</th><th class="num-col">Max Lv</th><th>Price</th></tr></thead><tbody>' +
+              '<tr><td>Damage, HP, DEF, Speed, Crit DMG</td><td>+10% per level</td><td class="num-col tabular-num">10 each</td><td>100 coins Lv 1, 200 Lv 2…</td></tr>' +
+              '<tr><td>Skip Wave</td><td>Start 10 waves deeper/lv (max 20 below best)</td><td class="num-col tabular-num">50</td><td>300 coins each</td></tr>' +
+            '</tbody></table></div>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'coop',
+      title: 'Co-op Boss (Extreme & Hell)',
+      badge: 'KEYS',
+      pillKind: 'info',
+      img: 'assets/guides/nightmare_coop.jpg',
+      summary: 'Co-op Extreme (85%–100% Prism Key), Nightmare (14.1% 7-piece gear) & Hell (15 kills/day).',
+      body: function () {
+        return (
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Co-op Extreme (Prism Keys)</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Solo or with friends (no AI teammates). Boss HP: 120B · 3 min limit (angry after 2:30).</li>' +
+              '<li>Required power: 300M solo · 499.92M in a group. Random Sigils + fake attack beats.</li>' +
+              '<li>Prism Key drop: 85% per win solo · 100% with 2+ players (need ≥10% team damage; unlimited runs; old 80% Sigil rule removed).</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Co-op Hell &amp; Nightmare</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Co-op Hell: 15 kills/day (first 10 pay full, last 5 pay half).</li>' +
+              '<li>Co-op Nightmare: 40.54M recommended power, 14.1% per clear for the best 7-piece gear set (drops Lv 1 → Lv 10).</li>' +
+            '</ul>' +
+            '<button type="button" class="btn-primary" data-view="boss" style="margin-top:12px">Open Nightmare Boss Guard Guide →</button>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'draft',
+      title: 'Draft Arena',
+      badge: 'NEW',
+      pillKind: 'new',
+      img: 'assets/banners/hero_summon.jpg',
+      summary: 'Live 1v1 equalized Lv 325 / 14★ draft from 30 weekly heroes. Earn up to 12 Prism Keys/day.',
+      body: function () {
+        return (
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Draft Arena Rules &amp; Rewards</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Live 1v1 (AI steps in after 30s). Weekly 30-hero pool rotates every Monday.</li>' +
+              '<li>All heroes equalized to Lv 325, 14★, no gear or runes.</li>' +
+              '<li>Format: Ban 1 each, then pick 5 in order (A, BB, AA, BB, AA, B), 20s per pick. Best of 3 (swap 1 hero after each round).</li>' +
+              '<li>Rewards (Lv 30+): 2 Prism Keys per win vs real player (up to 6/day, +6 with win streak). Monthly track: 100 pts = DRAFT MASTER + 20 Keys · 200 pts = Draft Laurel frame + 40 Keys.</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'abyss',
+      title: 'The Abyss',
+      badge: 'NO CAP',
+      pillKind: 'info',
+      img: 'assets/guides/soulbound_awakening.jpg',
+      summary: 'No daily limit on Soulbind Fragments (15%–25%/wave) & depth drop every 6 hours.',
+      body: function () {
+        return (
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">The Abyss Rules</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>No daily limit on Soulbind Fragments. Drop chance per won wave: 15%, 20%, or 25% (higher the deeper you go).</li>' +
+              '<li>Depth drop arrives every 6 hours (was once a day).</li>' +
+              '<li>Waves 1–1,000 are 30% easier (normal difficulty returns at wave 1,200). Reaching wave 400 unlocks Chapter 21+.</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'forest',
+      title: 'Lost Forest (Hunts VI–X)',
+      badge: 'RUNES',
+      pillKind: 'info',
+      img: 'assets/banners/hero_town.jpg',
+      summary: '20–30 daily rune hunts, Monarch runes (+31.25% at +10) & Unique runes (Starfall, Everbloom, Tempo).',
+      body: function () {
+        return (
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Hunts VI–X Drop Rates (20 Tries/Day · 30 w/ Perk)</h3>' +
+            '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Hunt</th><th>Name</th><th class="num-col">Mythic</th><th class="num-col">Divine</th><th class="num-col">Secret</th><th class="num-col">Monarch</th><th class="num-col">Dust</th></tr></thead><tbody>' +
+              '<tr><td>VI</td><td>The Thornveil Hollow</td><td class="num-col tabular-num">17%</td><td class="num-col tabular-num">4%</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">110</td></tr>' +
+              '<tr><td>VII</td><td>The Moonless Glade</td><td class="num-col tabular-num">24%</td><td class="num-col tabular-num">6%</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">120</td></tr>' +
+              '<tr><td>VIII</td><td>The Aurora Thicket</td><td class="num-col tabular-num">28%</td><td class="num-col tabular-num">9%</td><td class="num-col tabular-num">1%</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">130</td></tr>' +
+              '<tr><td>IX</td><td>The Sunken Grove</td><td class="num-col tabular-num">36%</td><td class="num-col tabular-num">12%</td><td class="num-col tabular-num">2%</td><td class="num-col tabular-num">-</td><td class="num-col tabular-num">140</td></tr>' +
+              '<tr><td>X</td><td>The First Root (0.03% Unique)</td><td class="num-col tabular-num">37.75%</td><td class="num-col tabular-num">15%</td><td class="num-col tabular-num">3%</td><td class="num-col tabular-num">0.25%</td><td class="num-col tabular-num">150</td></tr>' +
+            '</tbody></table></div>' +
+          '</div>' +
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Monarch &amp; Unique Runes</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Monarch Runes (+12.5% → +31.25% at +10, +6 CRIT/SPD): Fury (8% DEF ignore), Ward (8% HP shield), Vigor (heal 3% HP/turn), Precision (+20% Crit DMG), Swift (+20 start energy).</li>' +
+              '<li>Unique Runes (1 per hero): Starfall (Fury: every 3rd action 240–300% ATK ignoring shields) · Everbloom (Vigor: survive lethal at 1 HP &amp; heal 40–50%) · Tempo (Swift: start 40–50 energy, ult grants 16–20 energy to allies).</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'worldboss',
+      title: 'World Boss (Ophidrax)',
+      badge: '4x DAY',
+      pillKind: 'info',
+      img: 'assets/banners/hero_group.jpg',
+      summary: 'Appears 4x/day (00:00, 06:00, 12:00, 18:00 CET) · 100T HP · Up to 50 Soul Relics/day.',
+      body: function () {
+        return (
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">World Boss Schedule &amp; Rules</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Spawns every 6 hours: 00:00, 06:00, 12:00, and 18:00 CET (60 minutes each). Unlocks at player level 5.</li>' +
+              '<li>100T HP. First 2 fights per day pay rewards (max 50 Soul Relics/day).</li>' +
+              '<li>0 DEF and ignores element counters; still uses the classic Element &amp; Combo Bonds.</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'chapters',
+      title: 'Chapters 31–60 & Aurora Stars',
+      badge: 'LV 450',
+      pillKind: 'new',
+      img: 'assets/banners/hero_camp.jpg',
+      summary: 'Aurora Return (31–40), Three-Team Trial (41–50), Starless Sea (51–55) & Prism Rift (56–60).',
+      body: function () {
+        return (
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Chapter Progression (31–60)</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Chapters 31–40 (The Aurora Return): rainbow buffs (Rage +30% ATK, Bloom +40% HP, Rush +20% SPD, Ward 30% shield, Siphon lifesteal, Veil no counter +60% DEF). Drops Aurora Fragments (50 = 1 Core; A7 → +3 Aurora Stars, +15% HP/ATK/DEF each).</li>' +
+              '<li>Chapters 41–50 (Three-Team Trial): 3 waves per stage using 3 teams of 5 (15 different heroes).</li>' +
+              '<li>Chapters 51–55 (The Starless Sea): Falling Dark (+15% enemy ATK every 5s; kills reset). 55-50: Vhorune, the Star Eater (3 forms, 3 teams, Lv 400 cap).</li>' +
+              '<li>Chapters 56–60 (The Prism Rift): up to 8 enemies per fight, Lv 450 cap (levels 325+ cost 4x–10x gold/EXP). 60-50: The Prismwright.</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      id: 'guilds',
+      title: 'Guild Castle, Pets & Shop',
+      badge: 'LV 20',
+      pillKind: 'info',
+      img: 'assets/banners/hero_town.jpg',
+      summary: 'Lv 20 cap (55 members, +35% gold), 5 Guild Pets, Daily Check-in & weekly Guild Shop.',
+      body: function () {
+        return (
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Guild Castle, Pets &amp; Rewards</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Guild level cap 20: up to 55 members and +35% gold. Daily check-in gives 100 Guild XP + Relics (1 + lv/5), Gems (10 + lv), Guild Coins (40 + 5×lv), 1 Time Warp.</li>' +
+              '<li>Guild Pets (cosmetic, fed by daily check-ins, max 25/day): Maneko (Lv 1), Puffram (Lv 3), Sir Hopsworth (Lv 5), Vesper (Lv 8), Gnashmaw (Lv 10). Baby → Teen (70 meals) → Adult (280 meals).</li>' +
+              '<li>Weekly Guild Shop: 5 Soul Relics (500, x3), 100 Gems (400, x2), 2,500 Star Essence (400, x3), 100 Star Embers (400, x2), Divine XP Elixir (700, x2), 10 Scrolls (250, x3), Divine Treasure (1,500, x1).</li>' +
+            '</ul>' +
+          '</div>'
+        );
+      }
+    }
+  ];
+
+  function renderGameModes() {
+    var body = document.getElementById('modes-body');
+    if (!body) return;
+    var heroes = getHeroes();
+    syncChromeTranslations(heroes);
+    var arrowSvg = '<svg class="pw-cat-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    if (ui.activeModeDetail) {
+      var md = GAME_MODES_DATA.find(function (m) { return m.id === ui.activeModeDetail; });
+      if (md) {
+        body.innerHTML =
+          '<div class="detail-topbar">' +
+            '<button type="button" class="btn-ghost" id="btn-back-modes">← All Game Modes</button>' +
+          '</div>' +
+          '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">' + esc(md.title) + '</h2></div></div>' +
+          '<p class="page-sub" style="margin:-8px 0 16px">' + esc(md.summary) + '</p>' +
+          md.body();
+        return;
+      }
+    }
+
+    body.innerHTML =
+      '<div class="pw-sec-head"><div class="pw-sec-title-wrap"><span class="pw-sec-sq"></span><h2 class="pw-sec-title">' + esc(tr('navModes')) + '</h2></div></div>' +
+      '<p class="page-sub" style="margin:-8px 0 16px">Select any mode below to inspect wave scaling, drop rates, daily limits, and rewards.</p>' +
+      '<div class="pw-cat-grid">' +
+        GAME_MODES_DATA.map(function (m) {
+          return (
+            '<button type="button" class="pw-cat-card" data-mode-detail="' + esc(m.id) + '">' +
+              '<div class="pw-cat-thumb"><img src="' + esc(m.img) + '" alt="" loading="lazy"></div>' +
+              '<div class="pw-cat-main">' +
+                '<span class="pw-cat-title">' + esc(m.title) + (m.badge ? (' <span class="pw-pill ' + m.pillKind + '">' + esc(m.badge) + '</span>') : '') + '</span>' +
+              '</div>' +
+              arrowSvg +
+            '</button>'
+          );
+        }).join('') +
       '</div>';
   }
 
@@ -2945,6 +3204,7 @@
     else if (viewName === 'events') renderEvents();
     else if (viewName === 'boss') renderNightmareBoss();
     else if (viewName === 'prism') renderPrismChest();
+    else if (viewName === 'modes') renderGameModes();
     syncUrlState();
     if (window.WikiMotion && window.WikiMotion.onViewChange) {
       requestAnimationFrame(function () { window.WikiMotion.onViewChange(viewName); });
@@ -2966,6 +3226,7 @@
     else if (ui.activeView === 'events') renderEvents();
     else if (ui.activeView === 'boss') renderNightmareBoss();
     else if (ui.activeView === 'prism') renderPrismChest();
+    else if (ui.activeView === 'modes') renderGameModes();
   }
 
   function formatCountdown(ms) {
@@ -3029,7 +3290,7 @@
     }, 1000);
   }
 
-  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events', 'boss', 'prism'];
+  var HASH_VIEWS = ['home', 'codex', 'hero-detail', 'compare', 'builder', 'tiers', 'math', 'guide', 'beginner', 'patches', 'events', 'boss', 'prism', 'modes'];
   var URL_FIELDS = [
     ['q', 'search', ''],
     ['own', 'ownership', 'all'],
@@ -3562,7 +3823,19 @@
         if (fl) fl.remove();
         return;
       }
-      var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view], #prism-body [data-view]');
+      var modeDetBtn = e.target.closest('[data-mode-detail]');
+      if (modeDetBtn) {
+        ui.activeModeDetail = modeDetBtn.dataset.modeDetail;
+        renderGameModes();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      if (e.target.closest('#btn-back-modes')) {
+        ui.activeModeDetail = null;
+        renderGameModes();
+        return;
+      }
+      var viewBtn = e.target.closest('#home-body [data-view], #boss-body [data-view], #prism-body [data-view], #modes-body [data-view]');
       if (viewBtn) {
         switchView(viewBtn.dataset.view);
         return;

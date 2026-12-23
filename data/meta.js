@@ -1490,7 +1490,16 @@ window.WIKI_META_151.events = [
     schedule: "00:00 · 06:00 · 12:00 · 18:00 CET"
   }
 ];
-window.WIKI_META_151.codes = [];
+window.WIKI_META_151.codes = [
+  {
+    code: "1KLIKES",
+    reward: {
+      en: "250 Summon Scrolls, 50 Soul Relics, 100,000 Gold",
+      pt: "250 Summon Scrolls, 50 Soul Relics, 100.000 Ouro",
+      es: "250 Summon Scrolls, 50 Soul Relics, 100,000 Oro"
+    }
+  }
+];
 
 
 window.WIKI_META_151.top3TiersByHero = {
