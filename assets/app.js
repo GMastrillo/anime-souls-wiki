@@ -138,6 +138,10 @@
     dismissedEventFloat: false
   };
 
+  function rarityLabel(r) {
+    return r === 'Unusual' ? 'Monarch' : r;
+  }
+
   function elementIconSvg(el) {
     if (el === 'Ember') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 1 1-10 0c0-2.5 1.3-4.5 2.5-6-.2 1.8.8 3 2 3-.6-2.2-.3-4.8.5-7z"/></svg>';
     if (el === 'Tide') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5C12 2.5 6 9.6 6 14a6 6 0 0 0 12 0c0-4.4-6-11.5-6-11.5z"/></svg>';
@@ -145,6 +149,12 @@
     if (el === 'Blossom') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3c2.2 2.2 2.8 5.2 0 7.5C9.2 8.2 9.8 5.2 12 3zm9 9c-2.2 2.2-5.2 2.8-7.5 0 2.3-2.8 5.3-2.2 7.5 0zm-9 9c-2.2-2.2-2.8-5.2 0-7.5 2.8 2.3 2.2 5.3 0 7.5zM3 12c2.2-2.2 5.2-2.8 7.5 0-2.3 2.8-5.3 2.2-7.5 0z"/></svg>';
     if (el === 'Light') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2z"/></svg>';
     if (el === 'Shadow') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+    if (el === 'Wind') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h9a2 2 0 1 1-2 2"/></svg>';
+    if (el === 'Earth') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 19L9.5 7l4 6.5 2.5-3.5L21 19H3z"/></svg>';
+    if (el === 'Electric') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>';
+    if (el === 'Cosmos') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-25 12 12)"/></svg>';
+    if (el === 'Magma') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l4 7 5 11H3l5-11 4-7z"/></svg>';
+    if (el === 'God') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.2 1.2 6.3L12 16.5 6.3 19.5l1.2-6.3L3 9l6-1 3-6z"/></svg>';
     return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>';
   }
 
@@ -403,14 +413,14 @@
     var clearSearchBtn = document.getElementById('btn-search-clear');
     if (clearSearchBtn) clearSearchBtn.hidden = !ui.search;
 
-    var rarShort = { Unusual: 'UNU', Secret: 'SEC', Limited: 'LIM', Divine: 'DIV', Mythic: 'MYT', Legendary: 'LEG', Epic: 'EPI', Rare: 'RAR' };
+    var rarShort = { Unusual: 'MON', Secret: 'SEC', Limited: 'LIM', Divine: 'DIV', Mythic: 'MYT', Legendary: 'LEG', Epic: 'EPI', Rare: 'RAR' };
     var rarBox = document.getElementById('pw-rarity-btns');
     if (rarBox) {
       rarBox.innerHTML =
         '<button type="button" class="pw-fbtn' + (ui.baseRarity === 'ALL' ? ' is-active' : '') + '" data-pw-rar="ALL" title="' + esc(tr('allOpt')) + '">✱</button>' +
         rarList.map(function (r) {
           var on = ui.baseRarity === r;
-          return '<button type="button" class="pw-fbtn pw-fbtn-txt' + (on ? ' is-active' : '') + '" data-pw-rar="' + esc(r) + '" style="--f-col:' + rarityVar(r) + '" title="' + esc(r) + '">' + esc(rarShort[r] || r.slice(0, 3).toUpperCase()) + '</button>';
+          return '<button type="button" class="pw-fbtn pw-fbtn-txt' + (on ? ' is-active' : '') + '" data-pw-rar="' + esc(r) + '" style="--f-col:' + rarityVar(r) + '" title="' + esc(rarityLabel(r)) + '">' + esc(rarShort[r] || r.slice(0, 3).toUpperCase()) + '</button>';
         }).join('');
     }
 
@@ -2269,7 +2279,11 @@
 
       '<div class="spec-panel" style="margin-bottom:16px">' +
         '<h3 class="panel-title">' + esc(tr('mathElementsTitle')) + '</h3>' +
-        '<p class="page-sub" style="margin-bottom:12px">' + esc(tr('mathElemCycleNote')) + '</p>' +
+        '<p class="page-sub" style="margin-bottom:12px">' + esc(tr('mathElemCycleNote')) + ' · Cycle 2: Wind → Earth → Electric → Cosmos → Wind (-30%). Nobody resists God.</p>' +
+        '<figure class="pw-guide-figure" style="margin-bottom:14px">' +
+          '<img src="assets/guides/elements_cycles.jpg" alt="Anime Souls Elements Cycles" loading="lazy">' +
+          '<figcaption>In-game Elements Chart (Cycle 1: 6 original elements · Cycle 2: Wind → Earth → Electric → Cosmos · God: no counters).</figcaption>' +
+        '</figure>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('elementLabel')) + '</th><th>' + esc(tr('thResists')) + '</th><th>' + esc(tr('thBondStat')) + '</th><th>' + esc(tr('thBondTiers')) + '</th></tr></thead><tbody>' + elBondsRows + '</tbody></table></div>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('thComboBond')) + '</th><th>' + esc(tr('thRequirement')) + '</th><th>' + esc(tr('thBonus')) + '</th></tr></thead><tbody>' + comboRows + '</tbody></table></div>' +
         '<div class="skills-stack">' + modesHtml + '</div>' +
@@ -2891,7 +2905,7 @@
       '</div>' +
       '<p class="page-sub" style="margin:-8px 0 18px">Unusual item: 0.096% per chest · Pity: 750 chests (535 avg) · Free keys: Co-op EXTREME (85% solo, 100% group)</p>' +
       '<div class="spec-panel" style="margin-bottom:16px">' +
-        '<h3 class="panel-title">Unusual Items (16 · 0.096% total)</h3>' +
+        '<h3 class="panel-title">Monarch Items (16 · 0.096% total)</h3>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px">' +
           itemsHtml +
         '</div>' +

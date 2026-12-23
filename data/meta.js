@@ -62,6 +62,54 @@ window.WIKI_META = {
         "+8%",
         "+12%"
       ]
+    },
+    {
+      "id": "Wind",
+      "resists": "Earth",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Up to +11% HP / +10% ATK"
+      ]
+    },
+    {
+      "id": "Earth",
+      "resists": "Electric",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Up to +11% HP / +10% ATK"
+      ]
+    },
+    {
+      "id": "Electric",
+      "resists": "Cosmos",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Up to +11% HP / +10% ATK"
+      ]
+    },
+    {
+      "id": "Cosmos",
+      "resists": "Wind",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Up to +11% HP / +10% ATK"
+      ]
+    },
+    {
+      "id": "Magma",
+      "resists": "Rare (Ember + Earth)",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Rare Dual Element"
+      ]
+    },
+    {
+      "id": "God",
+      "resists": "Strong vs All (Nobody resists God)",
+      "bondStat": "God Element",
+      "bondTiers": [
+        "Seraphel · Eschael · Zaindros · Kairo & Lumi"
+      ]
     }
   ],
   "comboBonds": [
