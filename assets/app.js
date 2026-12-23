@@ -3000,28 +3000,48 @@
     },
     {
       id: 'coop',
-      title: 'Co-op Boss (Extreme & Hell)',
-      badge: 'KEYS',
+      title: 'Co-op Boss (Nightmare, Hell & Extreme)',
+      badge: 'BOSS',
       pillKind: 'info',
       img: 'assets/guides/nightmare_coop.jpg',
-      summary: 'Co-op Extreme (85%–100% Prism Key), Nightmare (14.1% 7-piece gear) & Hell (15 kills/day).',
+      summary: 'All 3 high-tier Co-op Bosses: The Storm-Sworn Sovereign (Nightmare), Madaro (Hell) & Kaelor (Extreme).',
       body: function () {
         return (
+          '<div class="pw-guide-media-grid" style="margin-bottom:14px">' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/nightmare_coop.jpg" alt="Nightmare: The Storm-Sworn Sovereign" loading="lazy"><figcaption>Nightmare — The Storm-Sworn Sovereign (40.54M · 14.1% 7-piece gear · Unlimited).</figcaption></figure>' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/coop_hell_madaro.jpg" alt="Hell: Madaro, Ghost of the Red Clan" loading="lazy"><figcaption>Hell — Madaro, Ghost of the Red Clan (160M / 460M for 1,000 Essence · 15 kills/day).</figcaption></figure>' +
+          '</div>' +
+          '<figure class="pw-guide-figure" style="margin-bottom:14px"><img src="assets/guides/coop_extreme_kaelor.jpg" alt="Extreme: Kaelor, the Ringbound" loading="lazy"><figcaption>Extreme — Kaelor, the Ringbound (850M · entry 300M solo / 499.92M group · Prism Key 85% solo / 100% group · No AI).</figcaption></figure>' +
+
           '<div class="spec-panel" style="margin-bottom:14px">' +
-            '<h3 class="panel-title">Co-op Extreme (Prism Keys)</h3>' +
+            '<h3 class="panel-title">Nightmare — The Storm-Sworn Sovereign</h3>' +
             '<ul class="pw-guide-list">' +
-              '<li>Solo or with friends (no AI teammates). Boss HP: 120B · 3 min limit (angry after 2:30).</li>' +
-              '<li>Required power: 300M solo · 499.92M in a group. Random Sigils + fake attack beats.</li>' +
-              '<li>Prism Key drop: 85% per win solo · 100% with 2+ players (need ≥10% team damage; unlimited runs; old 80% Sigil rule removed).</li>' +
+              '<li>Form 1 (Sovereign on the Thunderwyrm): Storm Breath (2 beats). Form 2 at 50% HP (Storm-Sworn Sovereign): Thunder Cleave (4 beats, 4th beat comes late; ring counter 1/4–4/4 includes the delayed 4th beat). Enrages at 20% HP.</li>' +
+              '<li>Guard &amp; Opening: press Guard when the white ring meets the purple circle. Clean guard opens the boss (+55% damage taken for ~5s, banner "Opening!"). Without a Tank, signatures hit everyone at full strength.</li>' +
+              '<li>Ultimate Chain: ultimates during Opening chain (+35% per link after the 1st: x2 = +35%, x4 = +105%, x5 = +140%). Hint: shield before Thunder Cleave, heal after, save ultimates for Opening.</li>' +
+              '<li>Drops: 14.1% per clear for 1 random piece of the 7-piece armor set (drops Lv 1 → Lv 10) + Unlimited reward runs.</li>' +
             '</ul>' +
           '</div>' +
-          '<div class="spec-panel">' +
-            '<h3 class="panel-title">Co-op Hell &amp; Nightmare</h3>' +
+
+          '<div class="spec-panel" style="margin-bottom:14px">' +
+            '<h3 class="panel-title">Hell — Madaro, Ghost of the Red Clan</h3>' +
             '<ul class="pw-guide-list">' +
-              '<li>Co-op Hell: 15 kills/day (first 10 pay full, last 5 pay half).</li>' +
-              '<li>Co-op Nightmare: 40.54M recommended power, 14.1% per clear for the best 7-piece gear set (drops Lv 1 → Lv 10).</li>' +
+              '<li>Form 1: Burning Fan (2 beats). Form 2: Ash Storm (4 beats).</li>' +
+              '<li>Power: 160.00M needed · 1,000 Star Essence at 460.00M.</li>' +
+              '<li>Mechanics: bring damage and break every Hellfire Ward in time. Guard both waves of fire and save ultimates for Openings.</li>' +
+              '<li>Rewards: 500–1,000 Star Essence (faster = more) + 50 Star Embers. 15 kills/day (first 10 full, last 5 half).</li>' +
             '</ul>' +
-            '<button type="button" class="btn-primary" data-view="boss" style="margin-top:12px">Open Nightmare Boss Guard Guide →</button>' +
+          '</div>' +
+
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Extreme — Kaelor, the Ringbound</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Form 1: Ring Lash (2 beats). Form 2: Ringstorm (4 beats).</li>' +
+              '<li>Power &amp; Entry: 850.00M needed · entry 300.00M solo / 499.92M group. Solo with 5 of your heroes or split 5 seats with friends (No AI).</li>' +
+              '<li>Boss HP: 120B · 3 min limit (angry after 2:30).</li>' +
+              '<li>Mechanics: tap glowing Sigils before each Guard (auto-clickers cannot). Violet rings are feints — do not guard feints. Break every Prism Ward in time or Prism Nova burns the team. No Auto here.</li>' +
+              '<li>Drops: Prism Key 85% solo / 100% group · unlimited runs (need ≥10% team damage).</li>' +
+            '</ul>' +
           '</div>'
         );
       }
