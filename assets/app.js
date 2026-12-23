@@ -707,8 +707,8 @@
           '<div class="pw-char-updated muted-line">#' + String(h.id).padStart(3, '0') + ' · Last updated: ' + esc(updatedLineH) + '</div>' +
           '<h1 class="pw-char-h1"><strong style="color:' + elColor + '">' + esc(h.name) + '</strong> <span>Build &amp; Kit</span></h1>' +
           '<div class="pw-char-meta-strip">' +
-            '<span class="pw-meta-pill" style="color:' + rarityVar(h.baseRarity) + ';border-color:' + rarityVar(h.baseRarity) + '">' + esc(h.baseRarity) + '</span>' +
-            '<span class="pw-meta-pill" style="color:' + elColor + '">' + elementIconSvg(h.element) + ' ' + esc(h.element) + '</span>' +
+            '<span class="pw-meta-pill" style="color:' + rarityVar(h.baseRarity) + ';border-color:' + rarityVar(h.baseRarity) + '">' + esc(rarityLabel(h.baseRarity)) + '</span>' +
+            '<span class="pw-meta-pill" style="color:' + elColor + '">' + elementIconSvg(h.element) + ' ' + esc(h.element) + (h.firstElement ? (' (' + esc(h.firstElement) + (h.secondElement ? ' + ' + esc(h.secondElement) : '') + ')') : '') + '</span>' +
             '<span class="pw-meta-pill">' + roleIconSvg(h.role) + ' ' + esc(h.role) + '</span>' +
             '<span class="pw-meta-pill pw-meta-tier" style="background:' + tierVar(h.communityTier) + ';color:#0f1116">Tier ' + esc(h.communityTier) + '</span>' +
           '</div>' +

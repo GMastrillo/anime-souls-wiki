@@ -42,7 +42,7 @@
       if (c.ownership === 'locked' && h.owned) return false;
       if (c.baseRarity && c.baseRarity !== 'ALL' && h.baseRarity !== c.baseRarity) return false;
       if (c.role && c.role !== 'ALL' && h.role !== c.role) return false;
-      if (c.element && c.element !== 'ALL' && h.element !== c.element) return false;
+      if (c.element && c.element !== 'ALL' && h.element !== c.element && h.firstElement !== c.element && h.secondElement !== c.element) return false;
       if (c.communityTier && c.communityTier !== 'ALL' && h.communityTier !== c.communityTier) return false;
       if (c.tag && c.tag !== 'ALL' && h.tags.indexOf(c.tag) === -1) return false;
       if (!q) return true;

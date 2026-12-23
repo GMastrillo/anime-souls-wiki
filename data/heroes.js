@@ -91,7 +91,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Light",
+    "element": "God",
     "power": 5027,
     "level": 1,
     "gearCount": 0,
@@ -154,7 +154,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "SSS",
     "art": "art/002.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 3,
@@ -171,7 +172,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Light",
+    "element": "God",
     "power": 5311,
     "level": 1,
     "gearCount": 0,
@@ -234,7 +235,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "SSS",
     "art": "art/003.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 4,
@@ -404,7 +406,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Shadow",
+    "element": "Earth",
     "power": 4115,
     "level": 1,
     "gearCount": 0,
@@ -466,7 +468,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "SS",
     "art": "art/006.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 7,
@@ -870,7 +873,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Light",
+    "element": "Electric",
     "power": 4802,
     "level": 1,
     "gearCount": 0,
@@ -928,7 +931,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/012.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 13,
@@ -1021,7 +1025,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Light",
+    "element": "Electric",
     "power": 5615,
     "level": 1,
     "gearCount": 0,
@@ -1080,7 +1084,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/014.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 15,
@@ -1097,7 +1102,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Light",
+    "element": "Cosmos",
     "power": 2514,
     "level": 1,
     "gearCount": 0,
@@ -1158,7 +1163,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/015.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 16,
@@ -1951,7 +1957,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Shadow",
+    "element": "Cosmos",
     "power": 4190,
     "level": 1,
     "gearCount": 0,
@@ -2010,7 +2016,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/026.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 27,
@@ -2104,7 +2111,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Light",
+    "element": "Wind",
     "power": 3465,
     "level": 1,
     "gearCount": 0,
@@ -2165,7 +2172,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/028.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 29,
@@ -2182,7 +2190,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Ember",
+    "element": "Wind",
     "power": 4679,
     "level": 1,
     "gearCount": 0,
@@ -2243,7 +2251,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/029.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Ember"
   },
   {
     "id": 30,
@@ -2415,7 +2424,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Light",
+    "element": "Cosmos",
     "power": 4115,
     "level": 1,
     "gearCount": 0,
@@ -2475,7 +2484,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "A",
     "art": "art/032.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 33,
@@ -3412,7 +3422,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Shadow",
+    "element": "Cosmos",
     "power": 4991,
     "level": 1,
     "gearCount": 0,
@@ -3471,7 +3481,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/045.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 46,
@@ -4029,7 +4040,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Ember",
+    "element": "Magma",
     "power": 3327,
     "level": 1,
     "gearCount": 0,
@@ -4090,7 +4101,9 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "B",
     "art": "art/053.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Ember",
+    "secondElement": "Earth"
   },
   {
     "id": 54,
@@ -4338,7 +4351,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Ranged DPS",
-    "element": "Ember",
+    "element": "Electric",
     "power": 361256200,
     "level": 262,
     "gearCount": 0,
@@ -4397,7 +4410,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "SS",
     "art": "art/057.jpg",
-    "statNote": "lv262_sample"
+    "statNote": "lv262_sample",
+    "firstElement": "Ember"
   },
   {
     "id": 58,
@@ -4874,7 +4888,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Ember",
+    "element": "Magma",
     "power": 4548,
     "level": 1,
     "gearCount": 0,
@@ -4934,7 +4948,9 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/064.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Ember",
+    "secondElement": "Earth"
   },
   {
     "id": 65,
@@ -5720,7 +5736,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Shadow",
+    "element": "Earth",
     "power": 3823,
     "level": 1,
     "gearCount": 0,
@@ -5782,7 +5798,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/075.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 76,
@@ -6261,7 +6278,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Healer",
-    "element": "Light",
+    "element": "Wind",
     "power": 2643,
     "level": 1,
     "gearCount": 0,
@@ -6321,7 +6338,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/082.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 83,
@@ -6943,7 +6961,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Light",
+    "element": "Cosmos",
     "power": 2874,
     "level": 1,
     "gearCount": 0,
@@ -7003,7 +7021,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/091.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 92,
@@ -7172,7 +7191,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Light",
+    "element": "Cosmos",
     "power": 3997,
     "level": 1,
     "gearCount": 0,
@@ -7232,7 +7251,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/094.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 95,
@@ -7249,7 +7269,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Shadow",
+    "element": "Wind",
     "power": 2020,
     "level": 1,
     "gearCount": 0,
@@ -7308,7 +7328,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/095.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 96,
@@ -7637,7 +7658,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Assassin",
-    "element": "Light",
+    "element": "Electric",
     "power": 4621,
     "level": 1,
     "gearCount": 0,
@@ -7697,7 +7718,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/100.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 101,
@@ -7714,7 +7736,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Melee DPS",
-    "element": "Light",
+    "element": "Cosmos",
     "power": 4605,
     "level": 1,
     "gearCount": 0,
@@ -7774,7 +7796,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/101.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 102,
@@ -7869,7 +7892,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Ember",
+    "element": "Magma",
     "power": 2761,
     "level": 1,
     "gearCount": 0,
@@ -7932,7 +7955,9 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/103.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Ember",
+    "secondElement": "Earth"
   },
   {
     "id": 104,
@@ -7949,7 +7974,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Ember",
+    "element": "Magma",
     "power": 1778,
     "level": 1,
     "gearCount": 0,
@@ -8009,7 +8034,9 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/104.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Ember",
+    "secondElement": "Earth"
   },
   {
     "id": 105,
@@ -8333,7 +8360,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Assassin",
-    "element": "Light",
+    "element": "Wind",
     "power": 2897,
     "level": 1,
     "gearCount": 0,
@@ -8391,7 +8418,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "C",
     "art": "art/109.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "id": 110,
@@ -9548,7 +9576,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Support",
-    "element": "Shadow",
+    "element": "Electric",
     "power": 3624,
     "level": 1,
     "gearCount": 0,
@@ -9609,7 +9637,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "F",
     "art": "art/125.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
   },
   {
     "id": 126,
@@ -10012,7 +10041,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Healer",
-    "element": "Light",
+    "element": "Wind",
     "power": 3919,
     "level": 1,
     "gearCount": 0,
@@ -10072,7 +10101,8 @@ window.WIKI_HEROES = [
     ],
     "communityTier": "F",
     "art": "art/131.jpg",
-    "statNote": "lv1_index"
+    "statNote": "lv1_index",
+    "firstElement": "Light"
   },
   {
     "tags": [
@@ -10173,7 +10203,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Light",
+    "element": "God",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -10224,7 +10254,8 @@ window.WIKI_HEROES = [
         "desc": "80% ATK to all enemies. Once per battle your most hurt ally and the healthiest enemy then SWAP their HP%. A boss can't be swapped: it takes 300% ATK more, every time."
       }
     ],
-    "cleanArt": "art/133.jpg"
+    "cleanArt": "art/133.jpg",
+    "firstElement": "Light"
   },
   {
     "tags": [
@@ -10325,7 +10356,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Light",
+    "element": "God",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -10376,7 +10407,8 @@ window.WIKI_HEROES = [
         "desc": "His armour flies apart and every ally wears a piece for 2 turns: no single hit can take more than 8% of HIS max HP from them (2% in Arena fights, 20% from a boss). Then the pieces return: everything they blocked hits all enemies as light (100% to 300% ATK each, ignores DEF) and, while an ally still stands, he regains 6% of his max HP."
       }
     ],
-    "cleanArt": "art/135.jpg"
+    "cleanArt": "art/135.jpg",
+    "firstElement": "Light"
   },
   {
     "tags": [
@@ -10473,7 +10505,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Tank",
-    "element": "Ember",
+    "element": "Electric",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -10524,7 +10556,8 @@ window.WIKI_HEROES = [
         "desc": "260% ATK to all enemies and he jumps straight to Heat Stage 5. If he is already there it is 360% ATK."
       }
     ],
-    "cleanArt": "art/137.jpg"
+    "cleanArt": "art/137.jpg",
+    "firstElement": "Ember"
   },
   {
     "tags": [
@@ -10770,7 +10803,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Light",
+    "element": "Electric",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -10821,7 +10854,8 @@ window.WIKI_HEROES = [
         "desc": "Wires all enemies for 2 turns, then hits them all for 260% ATK."
       }
     ],
-    "cleanArt": "art/141.jpg"
+    "cleanArt": "art/141.jpg",
+    "firstElement": "Light"
   },
   {
     "tags": [
@@ -11366,7 +11400,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Shadow",
+    "element": "Cosmos",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -11417,7 +11451,8 @@ window.WIKI_HEROES = [
         "desc": "200% ATK to all enemies, +60% ATK for every affliction on the target. Then he eats them all: each one heals him and your most hurt other ally for 25% ATK."
       }
     ],
-    "cleanArt": "art/149.jpg"
+    "cleanArt": "art/149.jpg",
+    "firstElement": "Shadow"
   },
   {
     "tags": [
@@ -11442,7 +11477,7 @@ window.WIKI_HEROES = [
       "pink": 0
     },
     "role": "Mage DPS",
-    "element": "Ember",
+    "element": "Magma",
     "power": 0,
     "level": 1,
     "gearCount": 0,
@@ -11493,7 +11528,9 @@ window.WIKI_HEROES = [
         "desc": "260% ATK to all enemies. A sandstorm covers your team for 2 turns: 20% of enemy hits miss."
       }
     ],
-    "cleanArt": "art/150.jpg"
+    "cleanArt": "art/150.jpg",
+    "firstElement": "Ember",
+    "secondElement": "Earth"
   },
   {
     "tags": [
