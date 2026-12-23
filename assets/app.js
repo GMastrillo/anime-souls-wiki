@@ -2972,12 +2972,28 @@
               '<tr><td>Secret</td><td class="num-col tabular-num">none</td><td class="num-col tabular-num">0.001</td><td class="num-col tabular-num">0.01</td><td class="num-col tabular-num">0.02</td></tr>' +
             '</tbody></table></div>' +
           '</div>' +
-          '<div class="spec-panel">' +
+          '<div class="spec-panel" style="margin-bottom:14px">' +
             '<h3 class="panel-title">Dungeon Coins &amp; Boosters (1 Coin/Wave · Max 1,500/Day)</h3>' +
             '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Booster</th><th>Effect</th><th class="num-col">Max Lv</th><th>Price</th></tr></thead><tbody>' +
               '<tr><td>Damage, HP, DEF, Speed, Crit DMG</td><td>+10% per level</td><td class="num-col tabular-num">10 each</td><td>100 coins Lv 1, 200 Lv 2…</td></tr>' +
               '<tr><td>Skip Wave</td><td>Start 10 waves deeper/lv (max 20 below best)</td><td class="num-col tabular-num">50</td><td>300 coins each</td></tr>' +
             '</tbody></table></div>' +
+          '</div>' +
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Wave 2,500+ Full Loot Table (Hours 2–4 Normal Rates)</h3>' +
+            '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Rarity</th><th>Drops</th><th class="num-col">Rate / Hour</th></tr></thead><tbody>' +
+              '<tr><td style="color:#fbbf24"><strong>Prism Key</strong></td><td>Prism Key</td><td class="num-col tabular-num">6.9%</td></tr>' +
+              '<tr><td style="color:var(--rar-secret)"><strong>Secret (2%/hr)</strong></td><td>Secret Rune (1%) · Hero Souls (1%)</td><td class="num-col tabular-num">1% each</td></tr>' +
+              '<tr><td style="color:var(--rar-limited)"><strong>Limited (0.8%/hr)</strong></td><td>Rodrigo Soul x13</td><td class="num-col tabular-num">0.8%</td></tr>' +
+              '<tr><td style="color:var(--rar-divine)"><strong>Divine (50%/hr)</strong></td><td>Divine Treasure, Divine XP Elixir, Soul Relic, Divine Rune, Seraph Gear, Soulbind Fragment x2, Aurora Fragment x2, Star Ember x2, Worldroot Gear (6.1% ea) · Roseglass Gear (3.1%) · Prism Shard (1.9%) · Starcrown Gear (1.3%) · Soulbound Core / Aurora Core (0.31% ea)</td><td class="num-col tabular-num">0.31%–6.1%</td></tr>' +
+              '<tr><td style="color:var(--rar-mythic)"><strong>Mythic (1.6/hr)</strong></td><td>Elderbark Gear, Gold Hoard, Gold Treasure, Mythic XP Elixir, Mythic Rune, Hero Souls, Voidstorm Gear (20% ea) · Gems x10 (1.1%)</td><td class="num-col tabular-num">1.1%–20%</td></tr>' +
+              '<tr><td style="color:var(--rar-legendary)"><strong>Legendary (4.0/hr)</strong></td><td>Abyssal Gear, Gold Sack, Mega XP Potion, Legendary Rune, Hero Souls, Star Essence x3, Wildheart Gear (40% ea) · Guild Coin x10 (23%) · Candy Jar (14%)</td><td class="num-col tabular-num">14%–40%</td></tr>' +
+              '<tr><td style="color:var(--rar-epic)"><strong>Epic (6.0/hr)</strong></td><td>Epic Rune, Hero Souls, Summon Scroll, Venomthorn Gear (1.4/hr ea) · Spirit Egg (25%)</td><td class="num-col tabular-num">25%–1.4/hr</td></tr>' +
+              '<tr><td style="color:var(--rar-rare)"><strong>Rare (7.0/hr)</strong></td><td>Pet Treats x5, Emberforged Gear, Great XP Potion, Rare Rune, Hero Souls (1.4/hr ea) · Time Warp (18%)</td><td class="num-col tabular-num">18%–1.4/hr</td></tr>' +
+              '<tr><td><strong>Uncommon (7.0/hr)</strong></td><td>Rune Dust x30, Forge Stone x10, Rimefang Gear, XP Potion x3</td><td class="num-col tabular-num">1.8/hr each</td></tr>' +
+              '<tr><td><strong>Common (5.0/hr)</strong></td><td>Frostbone Gear, Gold Pouch x5</td><td class="num-col tabular-num">2.5/hr each</td></tr>' +
+            '</tbody></table></div>' +
+            '<p class="muted-line" style="margin:8px 0 0;font-size:12px">Gold, Hero EXP, Forge Stones and Candy always drop. Monarch items only come from the Prism Chest.</p>' +
           '</div>'
         );
       }
