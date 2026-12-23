@@ -2940,10 +2940,14 @@
       title: 'Infinite Dungeon',
       badge: 'NEW',
       pillKind: 'new',
-      img: 'assets/banners/hero_plaza.jpg',
+      img: 'assets/guides/infinite_dungeon.jpg',
       summary: 'Endless waves running while you play (unlocks Lv 10). Drops Prism Keys from Wave 1,000+.',
       body: function () {
         return (
+          '<div class="pw-guide-media-grid" style="margin-bottom:14px">' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/infinite_dungeon.jpg" alt="Infinite Dungeon" loading="lazy"><figcaption>Infinite Dungeon: endless waves + Dungeon Coin Boosters (Skip Wave max 50, Stats +10%/lv).</figcaption></figure>' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/infinite_loot.jpg" alt="Infinite Dungeon Loot Table" loading="lazy"><figcaption>Loot Table (Wave 2,500+): Prism Key 6.9%/hr, Secret 2%/hr, Divine 50%/hr, Soulbind &amp; Aurora Fragments, Prism Shards.</figcaption></figure>' +
+          '</div>' +
           '<div class="spec-panel" style="margin-bottom:14px">' +
             '<h3 class="panel-title">Core Rules &amp; Scaling</h3>' +
             '<ul class="pw-guide-list">' +
@@ -3011,10 +3015,11 @@
       title: 'Draft Arena',
       badge: 'NEW',
       pillKind: 'new',
-      img: 'assets/banners/hero_summon.jpg',
+      img: 'assets/guides/draft_arena.jpg',
       summary: 'Live 1v1 equalized Lv 325 / 14★ draft from 30 weekly heroes. Earn up to 12 Prism Keys/day.',
       body: function () {
         return (
+          '<figure class="pw-guide-figure" style="margin-bottom:14px"><img src="assets/guides/draft_arena.jpg" alt="Draft Arena" loading="lazy"><figcaption>Draft Arena: 30 weekly equalized Lv 325 / 14★ heroes + Season Track (100/200 pts).</figcaption></figure>' +
           '<div class="spec-panel">' +
             '<h3 class="panel-title">Draft Arena Rules &amp; Rewards</h3>' +
             '<ul class="pw-guide-list">' +
@@ -3052,10 +3057,11 @@
       title: 'Lost Forest (Hunts VI–X)',
       badge: 'RUNES',
       pillKind: 'info',
-      img: 'assets/banners/hero_town.jpg',
+      img: 'assets/guides/lost_forest_x.jpg',
       summary: '20–30 daily rune hunts, Monarch runes (+31.25% at +10) & Unique runes (Starfall, Everbloom, Tempo).',
       body: function () {
         return (
+          '<figure class="pw-guide-figure" style="margin-bottom:14px"><img src="assets/guides/lost_forest_x.jpg" alt="Lost Forest Hunt X" loading="lazy"><figcaption>Hunt X · The First Root (~3.3B power, Aurora Stars tuned): 0.25% Monarch + 0.03% Unique rune.</figcaption></figure>' +
           '<div class="spec-panel" style="margin-bottom:14px">' +
             '<h3 class="panel-title">Hunts VI–X Drop Rates (20 Tries/Day · 30 w/ Perk)</h3>' +
             '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Hunt</th><th>Name</th><th class="num-col">Mythic</th><th class="num-col">Divine</th><th class="num-col">Secret</th><th class="num-col">Monarch</th><th class="num-col">Dust</th></tr></thead><tbody>' +
@@ -3122,10 +3128,14 @@
       title: 'Guild Castle, Pets & Shop',
       badge: 'LV 20',
       pillKind: 'info',
-      img: 'assets/banners/hero_town.jpg',
+      img: 'assets/guides/guild_castle.jpg',
       summary: 'Lv 20 cap (55 members, +35% gold), 5 Guild Pets, Daily Check-in & weekly Guild Shop.',
       body: function () {
         return (
+          '<div class="pw-guide-media-grid" style="margin-bottom:14px">' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/guild_castle.jpg" alt="Guild Castle" loading="lazy"><figcaption>Snowy Guild Castle: Notice Board, Training Hall, Raid Gate, Guild Shop, Pet Nest &amp; Sparring Yard.</figcaption></figure>' +
+            '<figure class="pw-guide-figure"><img src="assets/guides/guild_pets.jpg" alt="Guild Pets" loading="lazy"><figcaption>Guild Pets: Maneko (Lv 1), Puffram (Lv 3), Sir Hopsworth (Lv 5), Vesper (Lv 8), Gnashmaw (Lv 10).</figcaption></figure>' +
+          '</div>' +
           '<div class="spec-panel">' +
             '<h3 class="panel-title">Guild Castle, Pets &amp; Rewards</h3>' +
             '<ul class="pw-guide-list">' +
