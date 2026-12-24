@@ -1779,7 +1779,6 @@
         '<button type="button" class="seg-btn' + (ui.tierTab === 'overall' ? ' is-active' : '') + '" data-tier-tab="overall">' + esc(tr('tierTabOverall')) + ' (' + heroes.length + ')</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'class' ? ' is-active' : '') + '" data-tier-tab="class">' + esc(tr('tierTabClass')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'modes' ? ' is-active' : '') + '" data-tier-tab="modes">' + esc(tr('tierTabModes')) + '</button>' +
-        '<button type="button" class="seg-btn' + (ui.tierTab === 'top3' ? ' is-active' : '') + '" data-tier-tab="top3">' + esc(tr('tierTabTop3')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'teams' ? ' is-active' : '') + '" data-tier-tab="teams">' + esc(tr('tierTabTeams')) + '</button>' +
         '<button type="button" class="seg-btn' + (ui.tierTab === 'custom' ? ' is-active' : '') + '" data-tier-tab="custom">' + esc(tr('tierTabCustom')) + '</button>' +
       '</div>';
@@ -1803,11 +1802,10 @@
       '</details>';
 
     var tierOf = function (h) {
-      if (ui.tierTab === 'top3') return (META_151.top3TiersByHero || {})[h.name] || 'B';
       if (ui.tierTab === 'class') return (META_151.tiersByHero || {})[h.name] || h.communityTier || 'B';
       return getEffectiveTier(h);
     };
-    if (ui.tierTab === 'overall' || ui.tierTab === 'class' || ui.tierTab === 'top3') {
+    if (ui.tierTab === 'overall' || ui.tierTab === 'class') {
       var roleListT = uniqueField(heroes, 'role', ['Tank', 'Healer', 'Support', 'Melee DPS', 'Ranged DPS', 'Mage DPS', 'Assassin']);
       var elListT = uniqueField(heroes, 'element', (META.elements || []).map(function (e) { return e.id; }));
       var rarListT = uniqueField(heroes, 'baseRarity', ['Unusual', 'Secret', 'Limited', 'Divine', 'Mythic', 'Legendary', 'Epic', 'Rare']);
@@ -3369,7 +3367,7 @@
     own: ['all', 'mine', 'locked'],
     dir: ['asc', 'desc'],
     cmode: ['table', 'grid'],
-    ttab: ['overall', 'class', 'modes', 'top3', 'teams', 'custom']
+    ttab: ['overall', 'class', 'modes', 'teams', 'custom']
   };
   function syncUrlState() {
     try {
