@@ -337,6 +337,7 @@ export function ProfilePage() {
   const framePreset = PROFILE_FRAMES.find((f) => f.id === activeFrameId) ?? PROFILE_FRAMES[0];
   const activeShopFrame = activeFrameId ? shopFrameMap.get(activeFrameId) : undefined;
   const equippedTitle = getTitleOption(activeTitleId);
+  const isBannerHidden = !activeCustomBanner && activeBannerId === 'none';
 
   const bannerBg = activeCustomBanner
     ? `url("${activeCustomBanner}") center/cover no-repeat`
@@ -418,11 +419,13 @@ export function ProfilePage() {
               border: '1px solid #33343a',
               borderRadius: 2,
               overflow: 'hidden',
-              background: bannerBg,
+              background: isBannerHidden ? 'rgba(28,29,33,0.9)' : bannerBg,
               boxShadow: '0 10px 28px rgba(0,0,0,0.55)'
             }}
           >
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.18) 0%, rgba(14,16,22,0.55) 55%, rgba(18,20,26,0.92) 100%)', pointerEvents: 'none' }} />
+            {!isBannerHidden && (
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.18) 0%, rgba(14,16,22,0.55) 55%, rgba(18,20,26,0.92) 100%)', pointerEvents: 'none' }} />
+            )}
             <div style={{ position: 'relative', zIndex: 2, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', minHeight: 116 }}>
               <span style={{ position: 'absolute', top: 8, left: 10, fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', background: 'rgba(0,0,0,0.65)', color: '#009eec', padding: '2px 7px', borderRadius: 2 }}>
                 Live Preview
@@ -534,10 +537,20 @@ export function ProfilePage() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
               <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bannerLabel')}</label>
-              <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
-                <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; if (f.type === 'image/gif') { void handleFileUpload('banner', f); } else { setCropState({ file: f, kind: 'banner' }); } }} />
-              </label>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={`hub-btn${!customBannerUrl && bannerId === 'none' ? ' hub-btn-primary' : ''}`}
+                  style={{ padding: '6px 10px', fontSize: 12.5 }}
+                  onClick={() => { setBannerId('none'); setCustomBannerUrl(null); }}
+                >
+                  Hide Banner
+                </button>
+                <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
+                  <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; if (f.type === 'image/gif') { void handleFileUpload('banner', f); } else { setCropState({ file: f, kind: 'banner' }); } }} />
+                </label>
+              </div>
             </div>
             <p style={{ margin: '0 0 10px', fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>{hubT(lang, 'bannerUploadHint')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
@@ -801,8 +814,10 @@ export function ProfilePage() {
     <div className="hub-content">
       {/* Header card with full-area banner behind avatar, name, bio, XP & handles */}
       <div className="hub-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
-        <div style={{ background: bannerBg, position: 'relative' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.02) 0%, rgba(14,16,22,0.22) 58%, rgba(18,20,26,0.88) 100%)', pointerEvents: 'none' }} />
+        <div style={{ background: isBannerHidden ? 'transparent' : bannerBg, position: 'relative' }}>
+          {!isBannerHidden && (
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.02) 0%, rgba(14,16,22,0.22) 58%, rgba(18,20,26,0.88) 100%)', pointerEvents: 'none' }} />
+          )}
           {isOwnProfile && (
             <button
               type="button"
@@ -834,7 +849,7 @@ export function ProfilePage() {
             style={{
               position: 'relative',
               zIndex: 2,
-              padding: '150px 24px 22px',
+              padding: isBannerHidden ? '54px 24px 22px' : '150px 24px 22px',
               display: 'flex',
               flexWrap: 'wrap',
               gap: 18,
