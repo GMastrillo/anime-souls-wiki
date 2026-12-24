@@ -67,6 +67,40 @@ export function ProfilePage() {
   const [liveNickColor, setLiveNickColor] = useState<string | null>(null);
   const [profileBgUrl, setProfileBgUrl] = useState('');
   const [profileBgOpacity, setProfileBgOpacity] = useState(88);
+  const [uploadingBg, setUploadingBg] = useState(false);
+
+  async function handleBgFileUpload(file: File | undefined) {
+    if (!file || !supabase || !user || !profile) return;
+    if (!canUploadMedia) {
+      setFeedback({ msg: hubT(lang, 'uploadLocked'), error: true });
+      return;
+    }
+    const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/webm'];
+    if (!allowed.includes(file.type)) {
+      setFeedback({ msg: 'Use PNG, JPG, WebP, GIF, MP4 or WebM.', error: true });
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setFeedback({ msg: 'Max background file size is 15 MB.', error: true });
+      return;
+    }
+    setUploadingBg(true);
+    setFeedback(null);
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? (file.type === 'video/webm' ? 'webm' : file.type === 'video/mp4' ? 'mp4' : 'png');
+    const path = `${user.id}/bg-${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from('profile-media').upload(path, file, {
+      upsert: true,
+      contentType: file.type
+    });
+    setUploadingBg(false);
+    if (error) {
+      setFeedback({ msg: error.message, error: true });
+      return;
+    }
+    const { data } = supabase.storage.from('profile-media').getPublicUrl(path);
+    setProfileBgUrl(data.publicUrl);
+    setFeedback({ msg: 'Background uploaded! Click Save Changes to apply.' });
+  }
   const [cropState, setCropState] = useState<{ file: File; kind: 'avatar' | 'banner' } | null>(null);
   const [titleId, setTitleId] = useState('novato');
   const [shopFrames, setShopFrames] = useState<ShopItemRow[]>([]);
@@ -657,11 +691,27 @@ export function ProfilePage() {
                   Paste a direct URL (.jpg, .png, .webp, .gif, .mp4, .webm) or choose a Wiki preset.
                 </p>
               </div>
-              {profileBgUrl && (
-                <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => setProfileBgUrl('')}>
-                  Remove
-                </button>
-              )}
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '5px 10px', fontSize: 12 }}>
+                  <Upload size={13} /> {uploadingBg ? 'Uploading...' : 'Upload Video / Image (15MB)'}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm"
+                    disabled={!canUploadMedia || uploadingBg}
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = '';
+                      void handleBgFileUpload(f);
+                    }}
+                  />
+                </label>
+                {profileBgUrl && (
+                  <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => setProfileBgUrl('')}>
+                    Remove
+                  </button>
+                )}
+              </div>
             </div>
 
             <input
@@ -731,7 +781,7 @@ export function ProfilePage() {
   }
 
   const activeBgUrl = profile.profile_bg_url?.trim() || '';
-  const isBgVideo = /\.(mp4|webm)(\?.*)?$/i.test(activeBgUrl);
+  const isBgVideo = /\.(mp4|webm)(\?.*|#.*)?$/i.test(activeBgUrl);
   const cardAlpha = Math.max(0.3, Math.min(1, (profile.profile_bg_opacity ?? 88) / 100));
 
   return (
