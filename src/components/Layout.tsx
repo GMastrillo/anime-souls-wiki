@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Award,
@@ -24,6 +24,7 @@ import {
   Users,
   X
 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang, type WikiLang } from '../context/LangContext';
 import { HEROES, PROFILE_FRAMES } from '../data/wikiData';
@@ -54,7 +55,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     modes: 'Game Modes',
     boss: 'Nightmare Boss',
     math: 'Combat Math',
-    searchPh: 'Search heroes...',
+    searchPh: 'Search heroes, guides, posts, tier lists, members...',
     login: 'Sign in',
     myProfile: 'My Profile',
     createTier: 'Create Tier List',
@@ -84,7 +85,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     modes: 'Modos de Jogo',
     boss: 'Nightmare Boss',
     math: 'Matemática de Combate',
-    searchPh: 'Buscar heróis...',
+    searchPh: 'Buscar heróis, guias, posts, tier lists, membros...',
     login: 'Entrar',
     myProfile: 'Meu Perfil',
     createTier: 'Criar Tier List',
@@ -114,7 +115,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     modes: 'Modos de Juego',
     boss: 'Nightmare Boss',
     math: 'Fórmulas de Combate',
-    searchPh: 'Buscar héroes...',
+    searchPh: 'Buscar héroes, guías, posts, tier lists, miembros...',
     login: 'Entrar',
     myProfile: 'Mi Perfil',
     createTier: 'Crear Tier List',
@@ -128,13 +129,84 @@ export function Layout({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [remotePosts, setRemotePosts] = useState<{ id: string; title: string; type: string }[]>([]);
+  const [remoteTiers, setRemoteTiers] = useState<{ id: string; title: string; category: string }[]>([]);
+  const [remoteMembers, setRemoteMembers] = useState<{ id: string; username: string; avatar_url: string | null }[]>([]);
   const navigate = useNavigate();
 
   const t = NAV_LABELS[lang];
+  const qClean = quickQuery.trim().toLowerCase();
 
-  const matches = quickQuery.trim().length >= 2
-    ? HEROES.filter((h) => h.name.toLowerCase().includes(quickQuery.trim().toLowerCase())).slice(0, 6)
+  const heroMatches = qClean.length >= 2
+    ? HEROES.filter(
+        (h) =>
+          h.name.toLowerCase().includes(qClean) ||
+          h.element.toLowerCase().includes(qClean) ||
+          h.role.toLowerCase().includes(qClean) ||
+          h.displayRarity.toLowerCase().includes(qClean)
+      ).slice(0, 5)
     : [];
+
+  const pageEntries = [
+    { label: t.home, to: '/', keywords: 'home inicio dashboard' },
+    { label: t.patches, to: '/wiki/patches', keywords: 'patch notes update christmas' },
+    { label: t.events, to: '/wiki/events', keywords: 'codes events codigos eventos x5' },
+    { label: t.feed, to: '/comunidade', keywords: 'feed chat hot topics community comunidade dicas times' },
+    { label: t.communityTiers, to: '/tier-lists', keywords: 'tier list community maker' },
+    { label: t.members, to: '/membros', keywords: 'members membros players' },
+    { label: t.ranking, to: '/ranking', keywords: 'ranking xp leaderboard level' },
+    { label: t.codex, to: '/personagens', keywords: 'hero codex characters personagens' },
+    { label: t.prism, to: '/wiki/prism', keywords: 'prism chest monarch weapons bau prisma' },
+    { label: t.guide, to: '/wiki/guide', keywords: 'runes pets runas synergy elementos' },
+    { label: t.officialTiers, to: '/wiki/tiers', keywords: 'official tier list oficial' },
+    { label: t.compare, to: '/wiki/compare', keywords: 'compare comparar 1v1' },
+    { label: t.builder, to: '/wiki/builder', keywords: 'team builder montador time' },
+    { label: t.beginner, to: '/wiki/beginner', keywords: 'beginner iniciante guide guia' },
+    { label: t.modes, to: '/wiki/modes', keywords: 'game modes modos dungeon tower abyss masked court' },
+    { label: t.boss, to: '/wiki/boss', keywords: 'nightmare boss guard coop' },
+    { label: t.math, to: '/wiki/math', keywords: 'combat math formulas damage calculo' }
+  ];
+
+  const pageMatches = qClean.length >= 2
+    ? pageEntries.filter(
+        (p) => p.label.toLowerCase().includes(qClean) || p.keywords.includes(qClean)
+      ).slice(0, 4)
+    : [];
+
+  useEffect(() => {
+    if (qClean.length < 2 || !supabase) {
+      setRemotePosts([]);
+      setRemoteTiers([]);
+      setRemoteMembers([]);
+      return;
+    }
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      if (!supabase) return;
+      const pattern = `%${qClean}%`;
+      const [pRes, tRes, mRes] = await Promise.all([
+        supabase.from('community_posts').select('id, title, type').or(`title.ilike.${pattern},content.ilike.${pattern}`).limit(4),
+        supabase.from('tier_lists').select('id, title, category').ilike('title', pattern).limit(4),
+        supabase.from('profiles').select('id, username, avatar_url').or(`username.ilike.${pattern},roblox_username.ilike.${pattern}`).limit(4)
+      ]);
+      if (!active) return;
+      setRemotePosts((pRes.data ?? []) as { id: string; title: string; type: string }[]);
+      setRemoteTiers((tRes.data ?? []) as { id: string; title: string; category: string }[]);
+      setRemoteMembers((mRes.data ?? []) as { id: string; username: string; avatar_url: string | null }[]);
+    }, 180);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [qClean]);
+
+  const hasAnyResults =
+    heroMatches.length > 0 ||
+    pageMatches.length > 0 ||
+    remotePosts.length > 0 ||
+    remoteTiers.length > 0 ||
+    remoteMembers.length > 0;
 
   const frameStyle = PROFILE_FRAMES.find((f) => f.id === (profile?.frame_id ?? 'none'))?.previewStyle ?? '2px solid rgba(255,255,255,0.2)';
 
@@ -210,50 +282,111 @@ export function Layout({ children }: { children: ReactNode }) {
               className="hub-input"
               placeholder={t.searchPh}
               value={quickQuery}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
               onChange={(e) => setQuickQuery(e.target.value)}
             />
-            {matches.length > 0 && (
+            {searchFocused && hasAnyResults && (
               <div
                 style={{
                   position: 'absolute',
                   top: '108%',
                   left: 0,
                   right: 0,
+                  maxHeight: 440,
+                  overflowY: 'auto',
                   background: '#1c1d21',
                   border: '1px solid #33343a',
-                  padding: 6,
+                  padding: 8,
                   zIndex: 60,
-                  boxShadow: '0 16px 36px rgba(0,0,0,0.65)'
+                  boxShadow: '0 16px 36px rgba(0,0,0,0.72)'
                 }}
               >
-                {matches.map((h) => (
-                  <button
-                    key={h.id}
-                    type="button"
-                    onClick={() => {
-                      setQuickQuery('');
-                      navigate(`/personagens/${h.slug}`);
-                    }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      width: '100%',
-                      padding: '6px 8px',
-                      background: 'transparent',
-                      border: 0,
-                      color: '#ffffff',
-                      cursor: 'pointer',
-                      textAlign: 'left'
-                    }}
-                  >
-                    <img src={h.portrait} alt={h.name} style={{ width: 32, height: 32, objectFit: 'cover' }} />
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 13.5 }}>{h.name}</div>
-                      <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.6)' }}>{h.displayRarity} · {h.element} · {h.role}</div>
-                    </div>
-                  </button>
-                ))}
+                {heroMatches.length > 0 && (
+                  <div style={{ marginBottom: 8 }}>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#009eec', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Heroes</div>
+                    {heroMatches.map((h) => (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onMouseDown={() => { setQuickQuery(''); navigate(`/personagens/${h.slug}`); }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '6px 8px', background: 'transparent', border: 0, color: '#fff', cursor: 'pointer', textAlign: 'left' }}
+                      >
+                        <img src={h.portrait} alt={h.name} style={{ width: 30, height: 30, objectFit: 'cover' }} />
+                        <div>
+                          <div style={{ fontWeight: 700, fontSize: 13 }}>{h.name}</div>
+                          <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)' }}>{h.displayRarity} · {h.element} · {h.role}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {pageMatches.length > 0 && (
+                  <div style={{ marginBottom: 8 }}>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#f5c451', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Guides &amp; Pages</div>
+                    {pageMatches.map((pg) => (
+                      <button
+                        key={pg.to}
+                        type="button"
+                        onMouseDown={() => { setQuickQuery(''); navigate(pg.to); }}
+                        style={{ display: 'block', width: '100%', padding: '6px 8px', background: 'transparent', border: 0, color: '#fff', cursor: 'pointer', textAlign: 'left', fontSize: 13, fontWeight: 600 }}
+                      >
+                        → {pg.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {remotePosts.length > 0 && (
+                  <div style={{ marginBottom: 8 }}>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#fb7185', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Feed Posts</div>
+                    {remotePosts.map((rp) => (
+                      <button
+                        key={rp.id}
+                        type="button"
+                        onMouseDown={() => { setQuickQuery(''); navigate('/comunidade'); }}
+                        style={{ display: 'block', width: '100%', padding: '6px 8px', background: 'transparent', border: 0, color: '#fff', cursor: 'pointer', textAlign: 'left', fontSize: 13 }}
+                      >
+                        <strong style={{ color: '#009eec', fontSize: 10.5, marginRight: 6 }}>{rp.type.toUpperCase()}</strong>
+                        {rp.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {remoteTiers.length > 0 && (
+                  <div style={{ marginBottom: 8 }}>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#c084fc', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Tier Lists</div>
+                    {remoteTiers.map((rt) => (
+                      <button
+                        key={rt.id}
+                        type="button"
+                        onMouseDown={() => { setQuickQuery(''); navigate(`/tier-lists/${rt.id}`); }}
+                        style={{ display: 'block', width: '100%', padding: '6px 8px', background: 'transparent', border: 0, color: '#fff', cursor: 'pointer', textAlign: 'left', fontSize: 13 }}
+                      >
+                        {rt.title} <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>({rt.category})</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {remoteMembers.length > 0 && (
+                  <div>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#34d399', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Members</div>
+                    {remoteMembers.map((rm) => (
+                      <button
+                        key={rm.id}
+                        type="button"
+                        onMouseDown={() => { setQuickQuery(''); navigate(`/perfil/${encodeURIComponent(rm.username)}`); }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '6px 8px', background: 'transparent', border: 0, color: '#fff', cursor: 'pointer', textAlign: 'left', fontSize: 13 }}
+                      >
+                        <img src={rm.avatar_url ?? '/portraits/001.jpg'} alt="" style={{ width: 22, height: 22, borderRadius: '50%', objectFit: 'cover' }} />
+                        {rm.username}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

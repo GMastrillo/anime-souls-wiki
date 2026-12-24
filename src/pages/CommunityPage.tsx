@@ -45,6 +45,7 @@ export function CommunityPage() {
   const [loading, setLoading] = useState(true);
 
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
+  const [modeFilter, setModeFilter] = useState<'all' | PostMode>('all');
   const [heroFilter, setHeroFilter] = useState<string>(initialHero);
 
   const [composerOpen, setComposerOpen] = useState(Boolean(initialHero));
@@ -116,13 +117,16 @@ export function CommunityPage() {
   const hotScore = (p: CommunityPostRow): number => p.upvotes_count * 2 + (p.comments_count ?? 0) * 3;
 
   const displayedPosts = useMemo(() => {
-    const list = [...posts];
+    let list = [...posts];
+    if (modeFilter !== 'all') {
+      list = list.filter((p) => (p.metadata?.mode ?? 'general') === modeFilter);
+    }
     if (feedFilter === 'hot') {
       return list.sort((a, b) => hotScore(b) - hotScore(a) || b.created_at.localeCompare(a.created_at));
     }
     if (feedFilter === 'all') return list;
     return list.filter((p) => p.type === feedFilter);
-  }, [posts, feedFilter]);
+  }, [posts, feedFilter, modeFilter]);
 
   const pinnedPosts = useMemo(() => posts.filter((p) => p.is_pinned).slice(0, 5), [posts]);
   const hotTopics = useMemo(
@@ -432,10 +436,19 @@ export function CommunityPage() {
                 ))}
               </div>
 
-              <select className="hub-select" style={{ width: 'auto', maxWidth: 200 }} value={heroFilter} onChange={(e) => setHeroFilter(e.target.value)}>
-                <option value="">{hubT(lang, 'heroAll')}</option>
-                {HEROES.map((h) => <option key={h.id} value={String(h.id)}>{h.name}</option>)}
-              </select>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                <select className="hub-select" style={{ width: 'auto', maxWidth: 195 }} value={modeFilter} onChange={(e) => setModeFilter(e.target.value as 'all' | PostMode)}>
+                  <option value="all">{hubT(lang, 'postModeLabel')}: {hubT(lang, 'filterAll')}</option>
+                  {(Object.keys(POST_MODE_KEYS) as PostMode[]).map((mk) => (
+                    <option key={mk} value={mk}>{hubT(lang, POST_MODE_KEYS[mk])}</option>
+                  ))}
+                </select>
+                {heroFilter && (
+                  <button type="button" className="hub-btn" style={{ padding: '5px 9px', fontSize: 12 }} onClick={() => setHeroFilter('')}>
+                    {HEROES_BY_ID.get(heroFilter)?.name ?? heroFilter} <X size={12} />
+                  </button>
+                )}
+              </div>
             </div>
 
             {loading ? (
