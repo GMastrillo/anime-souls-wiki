@@ -67,6 +67,11 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/comunidade" className="hub-nav-link" onClick={closeSidebar}><MessageSquare size={16} /> Feed &amp; Chat</NavLink>
           <NavLink to="/membros" className="hub-nav-link" onClick={closeSidebar}><UserCheck size={16} /> Membros</NavLink>
           <NavLink to="/ranking" className="hub-nav-link" onClick={closeSidebar}><Trophy size={16} /> Ranking XP</NavLink>
+          {isStaff && (
+            <NavLink to="/admin" className="hub-nav-link" style={{ color: '#7dd3fc' }} onClick={closeSidebar}>
+              <Shield size={16} /> Painel ADM
+            </NavLink>
+          )}
 
           <div className="hub-nav-group">Wiki &amp; Guias</div>
           <NavLink to="/wiki/patches" className="hub-nav-link" onClick={closeSidebar}><FileText size={16} /> Patch Notes</NavLink>
@@ -196,6 +201,16 @@ export function Layout({ children }: { children: ReactNode }) {
                     >
                       <Award size={15} /> Criar Tier List
                     </Link>
+                    {isStaff && (
+                      <Link
+                        to="/admin"
+                        className="hub-nav-link"
+                        style={{ color: '#7dd3fc' }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <Shield size={15} /> Painel ADM
+                      </Link>
+                    )}
                     <button
                       type="button"
                       className="hub-nav-link"

@@ -12,6 +12,7 @@ import { CommunityPage } from './pages/CommunityPage';
 import { MembersPage } from './pages/MembersPage';
 import { RankingPage } from './pages/RankingPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { AdminPage } from './pages/AdminPage';
 import { LegacyWikiPage } from './pages/LegacyWikiPage';
 
 function LegacyHashRedirect() {
@@ -54,6 +55,7 @@ export function App() {
             <Route path="/membros" element={<MembersPage />} />
             <Route path="/ranking" element={<RankingPage />} />
             <Route path="/perfil/:username" element={<ProfilePage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="/wiki/:view" element={<LegacyWikiPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

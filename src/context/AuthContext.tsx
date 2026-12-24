@@ -9,6 +9,7 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   isConfigured: boolean;
+  isAdmin: boolean;
   isStaff: boolean;
   authModalOpen: boolean;
   openAuthModal: () => void;
@@ -28,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchProfile = useCallback(async (userId: string) => {
     if (!supabase) return;
+    await supabase.rpc('sync_owner_admin');
     const { data, error } = await supabase
       .from('profiles')
       .select('*')
@@ -94,7 +96,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [fetchProfile, session]);
 
-  const isStaff = profile?.role === 'mod' || profile?.role === 'admin';
+  const isAdmin = profile?.role === 'admin';
+  const isStaff = isAdmin || profile?.role === 'mod';
 
   return (
     <AuthContext.Provider
@@ -104,6 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile,
         loading,
         isConfigured: isSupabaseConfigured,
+        isAdmin,
         isStaff,
         authModalOpen,
         openAuthModal: () => setAuthModalOpen(true),
