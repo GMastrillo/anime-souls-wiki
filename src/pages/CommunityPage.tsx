@@ -669,7 +669,7 @@ export function CommunityPage() {
                 </div>
 
                 <form onSubmit={(e) => void handlePublish(e)} style={{ display: 'grid', gap: 12 }}>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <div className="hub-composer-tabs" style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                     {(['team', 'tip', 'question', 'showcase'] as PostType[]).map((pt) => (
                       <button
                         key={pt}

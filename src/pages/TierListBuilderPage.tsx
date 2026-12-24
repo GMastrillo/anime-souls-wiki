@@ -690,8 +690,8 @@ export function TierListBuilderPage() {
                     background: r.color,
                     color: '#111318',
                     fontWeight: 900,
-                    padding: '3px 8px',
-                    fontSize: 11.5,
+                    padding: '2px 7px',
+                    fontSize: 11,
                     cursor: 'pointer',
                     borderRadius: 2
                   }}

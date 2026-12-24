@@ -137,6 +137,16 @@ export function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
 
   useEffect(() => {
+    function onMsg(e: MessageEvent) {
+      if (e.data && typeof e.data === 'object' && (e.data as { type?: string }).type === 'wiki:open-drawer') {
+        setSidebarOpen(true);
+      }
+    }
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  useEffect(() => {
     if (!supabase) return;
     void supabase
       .from('site_announcements')

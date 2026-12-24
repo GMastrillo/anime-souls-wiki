@@ -706,6 +706,12 @@ button:disabled {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+  scrollbar-width: thin;
+}
+@media (max-width: 768px) {
+  .table-wrap {
+    box-shadow: inset -14px 0 14px -14px rgba(0, 158, 236, 0.55);
+  }
 }
 
 .codex-table {

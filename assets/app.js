@@ -3150,7 +3150,7 @@
           '<div class="spec-panel" style="margin-bottom:14px">' +
             '<h3 class="panel-title">Chapter Progression (31–65)</h3>' +
             '<ul class="pw-guide-list">' +
-              '<li>Chapters 31–40 (The Aurora Return): rainbow buffs (Rage, Bloom, Rush, Ward, Siphon, Veil). Drops Aurora Fragments (50 = 1 Core; A7 → up to 7 Aurora Stars, +15% HP/ATK/DEF each = +105% total; Reset Aurora Stars costs 1,000–2,000 Gems and refunds 100% Cores + 50% Star Essence).</li>' +
+              '<li>Chapters 31–40 (The Aurora Return): rainbow buffs (Rage, Bloom, Rush, Ward, Siphon, Veil). Drops Aurora Fragments (50 = 1 Core; up to 200/day from replays in every chapter 31+; A7 → up to 7 Aurora Stars, +15% HP/ATK/DEF each = +105% total; Reset Aurora Stars refunds 100% Cores + 100% Star Essence).</li>' +
               '<li>Chapters 41–50 (Three-Team Trial): 3 waves per stage using 3 teams of 5 (15 different heroes).</li>' +
               '<li>Chapters 51–55 (The Starless Sea): Falling Dark (+15% enemy ATK every 5s; kills reset). 55-50: Vhorune, the Star Eater (3 forms, 3 teams, Lv 400 cap).</li>' +
               '<li>Chapters 56–60 (The Prism Rift): up to 8 enemies per fight, Lv 450 cap (levels 325+ cost 4x–10x gold/EXP). 60-50: The Prismwright.</li>' +
@@ -3480,6 +3480,10 @@
       mobNav.addEventListener('click', function (e) {
         var drwBtn = e.target.closest('[data-open-drawer]');
         if (drwBtn) {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'wiki:open-drawer' }, '*');
+            return;
+          }
           var sb = document.getElementById('sidebar');
           if (sb.classList.contains('is-open')) closeMobileDrawer();
           else openMobileDrawer();
