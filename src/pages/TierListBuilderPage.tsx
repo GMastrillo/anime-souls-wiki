@@ -643,44 +643,19 @@ export function TierListBuilderPage() {
       </div>
 
       {/* Export + Mode toolbar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button type="button" className={`hub-btn${reorderMode ? ' hub-btn-primary' : ''}`} style={{ padding: '6px 11px', fontSize: 12.5 }} onClick={() => setReorderMode((v) => !v)}>
-            ⇄ Reorder {reorderMode ? 'ON' : 'OFF'}
-          </button>
-          <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} disabled={exporting} onClick={() => void exportImage('png')}>
-            <Download size={13} /> PNG
-          </button>
-          <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} disabled={exporting} onClick={() => void exportImage('jpeg')}>
-            <Download size={13} /> JPG
-          </button>
-          <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} onClick={() => void copyJson()}>
-            <Copy size={13} /> {copiedJson ? hubT(lang, 'copied') : 'Copy JSON'}
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', fontSize: 12, color: 'rgba(255,255,255,0.65)' }}>
-          <span>{hubT(lang, 'builderQuickSend')}</span>
-          {rows.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => setQuickTargetId(r.id)}
-              style={{
-                border: quickTargetId === r.id ? '2px solid #fff' : '1px solid rgba(255,255,255,0.15)',
-                background: r.color,
-                color: '#111318',
-                fontWeight: 900,
-                padding: '3px 8px',
-                fontSize: 11.5,
-                cursor: 'pointer',
-                borderRadius: 2
-              }}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+      <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+        <button type="button" className={`hub-btn${reorderMode ? ' hub-btn-primary' : ''}`} style={{ padding: '6px 11px', fontSize: 12.5 }} onClick={() => setReorderMode((v) => !v)}>
+          ⇄ Reorder {reorderMode ? 'ON' : 'OFF'}
+        </button>
+        <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} disabled={exporting} onClick={() => void exportImage('png')}>
+          <Download size={13} /> PNG
+        </button>
+        <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} disabled={exporting} onClick={() => void exportImage('jpeg')}>
+          <Download size={13} /> JPG
+        </button>
+        <button type="button" className="hub-btn" style={{ padding: '6px 11px', fontSize: 12.5 }} onClick={() => void copyJson()}>
+          <Copy size={13} /> {copiedJson ? hubT(lang, 'copied') : 'Copy JSON'}
+        </button>
       </div>
 
       <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
@@ -710,6 +685,28 @@ export function TierListBuilderPage() {
             <strong style={{ fontSize: 15 }}>
               {hubT(lang, 'builderPoolTitle')} ({poolHeroes.length} {hubT(lang, 'builderPoolAvailable')})
             </strong>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', fontSize: 12, color: 'rgba(255,255,255,0.65)' }}>
+              <span>{hubT(lang, 'builderQuickSend')}</span>
+              {rows.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => setQuickTargetId(r.id)}
+                  style={{
+                    border: quickTargetId === r.id ? '2px solid #fff' : '1px solid rgba(255,255,255,0.15)',
+                    background: r.color,
+                    color: '#111318',
+                    fontWeight: 900,
+                    padding: '3px 8px',
+                    fontSize: 11.5,
+                    cursor: 'pointer',
+                    borderRadius: 2
+                  }}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginBottom: 12 }}>
