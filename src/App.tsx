@@ -12,6 +12,7 @@ import { MembersPage } from './pages/MembersPage';
 import { RankingPage } from './pages/RankingPage';
 import { ShopPage } from './pages/ShopPage';
 import { AchievementsPage } from './pages/AchievementsPage';
+import { CollectionPage } from './pages/CollectionPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
 import { LegacyWikiPage } from './pages/LegacyWikiPage';
@@ -48,6 +49,7 @@ export function App() {
               {/* Home e Codex 100% idênticos ao layout Prydwen original */}
               <Route path="/" element={<LegacyWikiPage forcedView="home" />} />
               <Route path="/personagens" element={<LegacyWikiPage forcedView="codex" />} />
+              <Route path="/colecao" element={<CollectionPage />} />
               <Route path="/personagens/:slug" element={<CharacterDetailPage />} />
 
               {/* Novas rotas nativas do Hub de Comunidade */}

@@ -51,6 +51,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     achievements: 'Achievements',
     admin: 'Admin Panel',
     codex: 'Hero Codex',
+    collection: 'My Collection',
     prism: 'Prism Chest',
     guide: 'Runes & Pets',
     officialTiers: 'Official Tier List',
@@ -83,6 +84,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     achievements: 'Conquistas',
     admin: 'Painel ADM',
     codex: 'Codex de Heróis',
+    collection: 'Minha Coleção',
     prism: 'Baú Prisma',
     guide: 'Runas e Pets',
     officialTiers: 'Tier List Oficial',
@@ -115,6 +117,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     achievements: 'Logros',
     admin: 'Panel ADM',
     codex: 'Códice de Héroes',
+    collection: 'Mi Colección',
     prism: 'Cofre Prisma',
     guide: 'Runas y Mascotas',
     officialTiers: 'Tier List Oficial',
@@ -297,6 +300,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
           <div className="hub-nav-group">{t.grpDatabase}</div>
           <NavLink to="/personagens" className="hub-nav-link" onClick={closeSidebar}><Users size={16} /> {t.codex}</NavLink>
+          <NavLink to="/colecao" className="hub-nav-link" onClick={closeSidebar}><Sparkles size={16} /> {t.collection}</NavLink>
           <NavLink to="/wiki/prism" className="hub-nav-link" onClick={closeSidebar}><Layers size={16} /> {t.prism}</NavLink>
           <NavLink to="/wiki/guide" className="hub-nav-link" onClick={closeSidebar}><Gem size={16} /> {t.guide}</NavLink>
 
