@@ -8,6 +8,7 @@ import { hubT } from '../lib/hubI18n';
 import { CATEGORY_LABEL_KEYS, HEROES_BY_ID, TIER_COLORS, TIER_KEYS } from '../data/wikiData';
 import { ReportModal } from '../components/ReportModal';
 import type { TierListRow } from '../types/wiki';
+import type { CustomTierRow } from './TierListBuilderPage';
 
 async function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -17,6 +18,20 @@ async function loadImage(src: string): Promise<HTMLImageElement | null> {
     img.onerror = () => resolve(null);
     img.src = src;
   });
+}
+
+function getTierRows(tl: TierListRow): CustomTierRow[] {
+  const raw = tl.tiers as unknown as Record<string, unknown>;
+  if (Array.isArray(raw?._meta) && raw._meta.length > 0) {
+    return raw._meta as CustomTierRow[];
+  }
+  return TIER_KEYS.map((tk) => ({ id: tk, label: tk, desc: '', color: TIER_COLORS[tk] }));
+}
+
+function getRowHeroIds(tl: TierListRow, rowId: string): string[] {
+  const raw = tl.tiers as unknown as Record<string, unknown>;
+  const val = raw?.[rowId];
+  return Array.isArray(val) ? (val as string[]) : [];
 }
 
 export function TierListDetailPage() {
@@ -42,7 +57,7 @@ export function TierListDetailPage() {
       }
       const { data } = await supabase
         .from('tier_lists')
-        .select('*, profiles(username, avatar_url, role, frame_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
         .eq('id', id)
         .maybeSingle();
 
@@ -73,22 +88,13 @@ export function TierListDetailPage() {
     if (!supabase || !tierList) return;
 
     if (hasVoted) {
-      const { error } = await supabase
-        .from('votes')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('target_id', tierList.id)
-        .eq('target_type', 'tier_list');
+      const { error } = await supabase.from('votes').delete().eq('user_id', user.id).eq('target_id', tierList.id).eq('target_type', 'tier_list');
       if (!error) {
         setHasVoted(false);
         setTierList({ ...tierList, upvotes_count: Math.max(0, tierList.upvotes_count - 1) });
       }
     } else {
-      const { error } = await supabase.from('votes').insert({
-        user_id: user.id,
-        target_id: tierList.id,
-        target_type: 'tier_list'
-      });
+      const { error } = await supabase.from('votes').insert({ user_id: user.id, target_id: tierList.id, target_type: 'tier_list' });
       if (!error) {
         setHasVoted(true);
         setTierList({ ...tierList, upvotes_count: tierList.upvotes_count + 1 });
@@ -97,8 +103,7 @@ export function TierListDetailPage() {
   }
 
   async function handleDelete() {
-    if (!supabase || !tierList) return;
-    if (!window.confirm('Tem certeza que deseja apagar esta Tier List?')) return;
+    if (!supabase || !tierList || !window.confirm(hubT(lang, 'confirmDelete'))) return;
     const { error } = await supabase.from('tier_lists').delete().eq('id', tierList.id);
     if (!error) navigate('/tier-lists');
   }
@@ -112,16 +117,17 @@ export function TierListDetailPage() {
   async function handleExportPng() {
     if (!tierList) return;
     setExporting(true);
-    const width = 1120;
-    const rowPadding = 12;
+    const metaRows = getTierRows(tierList);
+    const width = 1200;
+    const pad = 12;
     const cell = 72;
     const gap = 8;
-    const cols = Math.floor((width - 130) / (cell + gap));
+    const leftW = 190;
+    const cols = Math.floor((width - leftW - 56) / (cell + gap));
 
-    const rowHeights = TIER_KEYS.map((tk) => {
-      const count = Math.max(1, (tierList.tiers[tk] ?? []).length);
-      const lines = Math.ceil(count / cols);
-      return lines * (cell + gap) + rowPadding * 2;
+    const rowHeights = metaRows.map((r) => {
+      const count = Math.max(1, getRowHeroIds(tierList, r.id).length);
+      return Math.ceil(count / cols) * (cell + gap) + pad * 2;
     });
     const headerH = 92;
     const totalH = headerH + rowHeights.reduce((a, b) => a + b + 8, 24);
@@ -135,13 +141,12 @@ export function TierListDetailPage() {
       return;
     }
 
-    ctx.fillStyle = '#1c1d21';
+    ctx.fillStyle = '#23242a';
     ctx.fillRect(0, 0, width, totalH);
-
-    ctx.fillStyle = '#eef2f8';
+    ctx.fillStyle = '#fff';
     ctx.font = 'bold 28px system-ui, sans-serif';
     ctx.fillText(tierList.title, 24, 42);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.font = '15px system-ui, sans-serif';
     ctx.fillText(
       `${hubT(lang, CATEGORY_LABEL_KEYS[tierList.category])} · ${tierList.patch} · ${hubT(lang, 'byWord')} ${tierList.profiles?.username ?? hubT(lang, 'playerFallback')} · anime-souls-wiki`,
@@ -150,42 +155,37 @@ export function TierListDetailPage() {
     );
 
     let y = headerH;
-    for (let i = 0; i < TIER_KEYS.length; i++) {
-      const tk = TIER_KEYS[i];
+    for (let i = 0; i < metaRows.length; i++) {
+      const r = metaRows[i];
       const h = rowHeights[i];
-      ctx.fillStyle = '#2c2d33';
+      ctx.fillStyle = '#1c1d21';
       ctx.fillRect(20, y, width - 40, h);
-
-      ctx.fillStyle = TIER_COLORS[tk];
-      ctx.fillRect(20, y, 76, h);
-      ctx.fillStyle = '#090c12';
-      ctx.font = '900 32px system-ui, sans-serif';
+      ctx.fillStyle = r.color;
+      ctx.fillRect(20, y, leftW, h);
+      ctx.fillStyle = '#111318';
+      ctx.font = '900 26px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(tk, 58, y + h / 2 + 11);
+      ctx.fillText(r.label.slice(0, 12), 20 + leftW / 2, y + h / 2 + (r.desc ? -2 : 9));
+      if (r.desc) {
+        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.fillText(r.desc.slice(0, 26), 20 + leftW / 2, y + h / 2 + 16);
+      }
       ctx.textAlign = 'left';
 
-      const ids = tierList.tiers[tk] ?? [];
+      const ids = getRowHeroIds(tierList, r.id);
       for (let j = 0; j < ids.length; j++) {
         const hero = HEROES_BY_ID.get(ids[j]);
         if (!hero) continue;
-        const col = j % cols;
-        const row = Math.floor(j / cols);
-        const cx = 108 + col * (cell + gap);
-        const cy = y + rowPadding + row * (cell + gap);
+        const cx = 20 + leftW + 14 + (j % cols) * (cell + gap);
+        const cy = y + pad + Math.floor(j / cols) * (cell + gap);
         const img = await loadImage(hero.portrait);
-        if (img) {
-          ctx.drawImage(img, cx, cy, cell, cell);
-        } else {
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(cx, cy, cell, cell);
-        }
-        ctx.fillStyle = 'rgba(0,0,0,0.72)';
+        if (img) ctx.drawImage(img, cx, cy, cell, cell);
+        ctx.fillStyle = 'rgba(0,0,0,0.78)';
         ctx.fillRect(cx, cy + cell - 18, cell, 18);
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 10px system-ui, sans-serif';
         ctx.fillText(hero.name.slice(0, 10), cx + 4, cy + cell - 5);
       }
-
       y += h + 8;
     }
 
@@ -196,26 +196,27 @@ export function TierListDetailPage() {
     setExporting(false);
   }
 
-  if (loading) return <div className="hub-content"><p>Carregando Tier List...</p></div>;
+  if (loading) return <div className="hub-content"><p>{hubT(lang, 'loading')}</p></div>;
   if (!tierList) {
     return (
       <div className="hub-content">
         <div className="hub-card">
-          <h2>Tier List não encontrada</h2>
-          <Link to="/tier-lists" className="hub-btn">Voltar à galeria</Link>
+          <h2>Tier List not found</h2>
+          <Link to="/tier-lists" className="hub-btn">{hubT(lang, 'tabGallery')}</Link>
         </div>
       </div>
     );
   }
 
+  const metaRows = getTierRows(tierList);
   const canDelete = Boolean(user && (user.id === tierList.user_id || isStaff));
 
   return (
     <div className="hub-content">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 18 }}>
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 26 }}>{tierList.title}</h1>
-          <p style={{ margin: '6px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
+          <h1 className="hub-sec-title">{tierList.title}</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             {hubT(lang, CATEGORY_LABEL_KEYS[tierList.category])} · {tierList.patch} · {hubT(lang, 'byWord')}{' '}
             <Link to={`/perfil/${encodeURIComponent(tierList.profiles?.username ?? '')}`} style={{ color: '#009eec', textDecoration: 'none', fontWeight: 700 }}>
               {tierList.profiles?.username ?? hubT(lang, 'playerFallback')}
@@ -224,11 +225,7 @@ export function TierListDetailPage() {
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className={`hub-btn${hasVoted ? ' hub-btn-primary' : ''}`}
-            onClick={() => void toggleVote()}
-          >
+          <button type="button" className={`hub-btn${hasVoted ? ' hub-btn-primary' : ''}`} onClick={() => void toggleVote()}>
             <ThumbsUp size={15} /> {hasVoted ? hubT(lang, 'voted') : hubT(lang, 'upvote')} ({tierList.upvotes_count})
           </button>
           <button type="button" className="hub-btn" onClick={() => void handleCopyLink()}>
@@ -248,30 +245,55 @@ export function TierListDetailPage() {
         </div>
       </div>
 
-      {TIER_KEYS.map((tk) => (
-        <div key={tk} className="hub-tier-row">
-          <div className="hub-tier-label" style={{ background: TIER_COLORS[tk] }}>{tk}</div>
-          <div className="hub-tier-dropzone">
-            {(tierList.tiers[tk] ?? []).map((hid) => {
-              const hero = HEROES_BY_ID.get(hid);
-              if (!hero) return null;
-              return (
-                <Link key={hid} to={`/personagens/${hero.slug}`} className="hub-hero-chip" title={hero.name}>
-                  <img src={hero.portrait} alt={hero.name} loading="lazy" />
-                  <span>{hero.name}</span>
-                </Link>
-              );
-            })}
+      {metaRows.map((r) => {
+        const ids = getRowHeroIds(tierList, r.id);
+        return (
+          <div
+            key={r.id}
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '175px minmax(0, 1fr)',
+              border: '1px solid #33343a',
+              background: '#1c1d21',
+              marginBottom: 10
+            }}
+          >
+            <div
+              style={{
+                background: `linear-gradient(135deg, ${r.color}28 0%, #23242a 100%)`,
+                borderRight: `3px solid ${r.color}`,
+                padding: 12,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                gap: 4
+              }}
+            >
+              <span style={{ background: r.color, color: '#111318', fontWeight: 900, fontSize: 18, padding: '2px 10px', borderRadius: 2 }}>
+                {r.label}
+              </span>
+              {r.desc && <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.75)' }}>{r.desc}</span>}
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.55)' }}>{ids.length}</span>
+            </div>
+            <div className="hub-tier-dropzone" style={{ minHeight: 88 }}>
+              {ids.map((hid) => {
+                const hero = HEROES_BY_ID.get(hid);
+                if (!hero) return null;
+                return (
+                  <Link key={hid} to={`/personagens/${hero.slug}`} className="hub-hero-chip" style={{ width: 68, height: 74 }} title={hero.name}>
+                    <img src={hero.portrait} alt={hero.name} loading="lazy" />
+                    <span>{hero.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
 
-      <ReportModal
-        open={reportOpen}
-        targetId={tierList.id}
-        targetType="tier_list"
-        onClose={() => setReportOpen(false)}
-      />
+      <ReportModal open={reportOpen} targetId={tierList.id} targetType="tier_list" onClose={() => setReportOpen(false)} />
     </div>
   );
 }

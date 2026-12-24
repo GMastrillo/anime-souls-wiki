@@ -8,10 +8,45 @@ import {
   CATEGORY_LABEL_KEYS,
   HEROES_BY_ID,
   TIER_COLORS,
-  TIER_KEYS,
-  TIER_WEIGHTS
+  TIER_KEYS
 } from '../data/wikiData';
 import type { Hero, TierCategory, TierKey, TierListRow } from '../types/wiki';
+
+const EXTENDED_WEIGHTS: Record<string, number> = {
+  SSS: 5,
+  SS: 4.7,
+  S: 4.5,
+  A: 4,
+  B: 3,
+  C: 2,
+  D: 1,
+  F: 1
+};
+
+function getTopHeroIds(tiers: Record<string, unknown> | undefined): string[] {
+  if (!tiers) return [];
+  const out: string[] = [];
+  for (const key of ['SSS', 'SS', 'S']) {
+    const val = tiers[key];
+    if (Array.isArray(val)) {
+      for (const id of val) {
+        if (typeof id === 'string') out.push(id);
+        if (out.length >= 6) return out;
+      }
+    }
+  }
+  if (out.length === 0) {
+    for (const [k, v] of Object.entries(tiers)) {
+      if (k === '_meta' || !Array.isArray(v)) continue;
+      for (const id of v) {
+        if (typeof id === 'string') out.push(id);
+        if (out.length >= 6) return out;
+      }
+      if (out.length > 0) break;
+    }
+  }
+  return out;
+}
 
 interface AveragedHero {
   hero: Hero;
@@ -71,11 +106,15 @@ export function TierListsPage() {
 
     for (const tl of relevant) {
       const listWeight = Math.max(1, 1 + tl.upvotes_count * 0.25);
-      for (const tk of TIER_KEYS) {
-        const ids = tl.tiers?.[tk] ?? [];
-        for (const hid of ids) {
+      const rawTiers = (tl.tiers ?? {}) as Record<string, unknown>;
+      for (const [tk, val] of Object.entries(rawTiers)) {
+        if (tk === '_meta' || !Array.isArray(val)) continue;
+        const w = EXTENDED_WEIGHTS[tk.toUpperCase()];
+        if (w === undefined) continue;
+        for (const hid of val) {
+          if (typeof hid !== 'string') continue;
           const cur = acc.get(hid) ?? { weightedSum: 0, totalWeight: 0, mentions: 0 };
-          cur.weightedSum += TIER_WEIGHTS[tk] * listWeight;
+          cur.weightedSum += w * listWeight;
           cur.totalWeight += listWeight;
           cur.mentions += 1;
           acc.set(hid, cur);
@@ -165,7 +204,7 @@ export function TierListsPage() {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: 14 }}>
               {filteredItems.map((tl) => {
-                const topHeroes = (tl.tiers?.S ?? []).slice(0, 6).map((id) => HEROES_BY_ID.get(id)).filter((h): h is Hero => Boolean(h));
+                const topHeroes = getTopHeroIds(tl.tiers as unknown as Record<string, unknown>).map((id) => HEROES_BY_ID.get(id)).filter((h): h is Hero => Boolean(h));
                 return (
                   <Link key={tl.id} to={`/tier-lists/${tl.id}`} className="hub-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
