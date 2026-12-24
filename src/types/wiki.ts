@@ -1,0 +1,171 @@
+export type UserRole = 'user' | 'mod' | 'admin';
+
+export type TierKey = 'S' | 'A' | 'B' | 'C' | 'D';
+
+export type TierCategory = 'pve' | 'raid' | 'pvp' | 'beginner';
+
+export type PostType = 'tip' | 'team' | 'question' | 'showcase';
+
+export type ChatRoom = 'geral' | 'montar-time' | 'duvidas';
+
+export type VoteTargetType = 'tier_list' | 'post' | 'comment';
+
+export type ReportTargetType = 'tier_list' | 'post' | 'chat_message';
+
+export interface HeroSkill {
+  name: string;
+  kind: string;
+  meta: string;
+  desc: string;
+}
+
+export interface HeroStatPair {
+  base: number;
+  bonus: number;
+}
+
+export interface HeroStats {
+  health: HeroStatPair;
+  attack: HeroStatPair;
+  defense: HeroStatPair;
+  speed: HeroStatPair;
+  critRate: HeroStatPair;
+  critDamage: HeroStatPair;
+}
+
+export interface Hero {
+  id: number;
+  slug: string;
+  name: string;
+  portrait: string;
+  art: string;
+  baseRarity: string;
+  displayRarity: string;
+  role: string;
+  element: string;
+  firstElement?: string;
+  power: number;
+  level: number;
+  stats: HeroStats;
+  skills: HeroSkill[];
+  loreTitle: string;
+  lore: string;
+  tags: string[];
+  communityTier: string;
+}
+
+export interface Profile {
+  id: string;
+  username: string;
+  avatar_url: string | null;
+  role: UserRole;
+  reputation: number;
+  xp: number;
+  banner_id: string;
+  custom_banner_url: string | null;
+  frame_id: string;
+  title_id: string;
+  bio: string;
+  created_at: string;
+}
+
+export type ProfilePreview = Pick<Profile, 'username' | 'avatar_url' | 'role' | 'frame_id' | 'title_id'>;
+
+export interface TierListRow {
+  id: string;
+  user_id: string;
+  title: string;
+  category: TierCategory;
+  patch: string;
+  tiers: Record<TierKey, string[]>;
+  upvotes_count: number;
+  created_at: string;
+  profiles?: ProfilePreview | null;
+}
+
+export interface CommunityPostRow {
+  id: string;
+  user_id: string;
+  type: PostType;
+  title: string;
+  content: string;
+  character_ids: string[];
+  metadata: Record<string, string>;
+  upvotes_count: number;
+  comments_count: number;
+  is_pinned: boolean;
+  created_at: string;
+  profiles?: ProfilePreview | null;
+}
+
+export interface PostCommentRow {
+  id: string;
+  post_id: string;
+  user_id: string;
+  content: string;
+  upvotes_count: number;
+  created_at: string;
+  profiles?: ProfilePreview | null;
+}
+
+export interface XpLeaderboardRow {
+  id: string;
+  username: string;
+  avatar_url: string | null;
+  role: UserRole;
+  frame_id: string;
+  title_id: string;
+  total_xp: number;
+  period_xp: number;
+  reputation: number;
+}
+
+export interface ChatMessageRow {
+  id: string;
+  user_id: string;
+  room: ChatRoom;
+  content: string;
+  created_at: string;
+  profiles?: ProfilePreview | null;
+}
+
+export interface ReportRow {
+  id: string;
+  reporter_id: string;
+  target_id: string;
+  target_type: ReportTargetType;
+  reason: string;
+  status: 'open' | 'reviewed' | 'dismissed';
+  created_at: string;
+}
+
+export interface LevelMilestone {
+  level: number;
+  minXp: number;
+  title: string;
+  color: string;
+}
+
+export interface RankInfo {
+  level: number;
+  title: string;
+  nextXp: number;
+  xpToNext: number;
+  progressPct: number;
+  color: string;
+}
+
+export interface CosmeticOption {
+  id: string;
+  label: string;
+  previewStyle: string;
+  minXp: number;
+}
+
+export interface TitleOption {
+  id: string;
+  label: string;
+  color: string;
+  minXp: number;
+  staffOnly?: boolean;
+}

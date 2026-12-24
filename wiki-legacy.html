@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anime Souls · Wiki &amp; Database</title>
+  <meta name="description" content="Anime Souls multilingual community wiki (EN / PT / ES) with all 179 heroes, Combat Math formulas, 1v1 stat comparator, team builder, tier lists, Prism Chest, and runes &amp; pets guide.">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221">
+  <script src="data/heroes.js?v=20261221" defer></script>
+  <script src="data/heroes_i18n.js?v=20261221" defer></script>
+  <script src="data/meta.js?v=20261221" defer></script>
+  <script src="assets/i18n.js?v=20261221" defer></script>
+  <script src="assets/logic.js?v=20261221" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="assets/motion.js?v=20261221" defer></script>
+  <script src="assets/app.js?v=20261221" defer></script>
+  <style>
+    html.is-embed .sidebar, html.is-embed .topbar, html.is-embed .site-footer { display: none !important; }
+    html.is-embed .app-shell { grid-template-columns: 1fr !important; }
+    html.is-embed .main-col { margin-left: 0 !important; padding-top: 0 !important; }
+  </style>
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Persistent Left Sidebar (Prydwen Style) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="pw-brand-bar">
+        <button type="button" class="pw-brand-btn" data-goto-view="home" aria-label="Anime Souls Wiki Home">
+          <span class="pw-brand-mark">AS</span>
+          <span class="pw-brand-text">
+            <strong class="brand-title" id="brand-title">ANIME SOULS</strong>
+            <small class="pw-brand-tag">WIKI &amp; DB</small>
+          </span>
+        </button>
+        <button type="button" class="pw-drawer-close" id="btn-close-drawer" aria-label="Close navigation">✕</button>
+      </div>
+
+      <button type="button" class="pw-game-switcher" data-goto-view="codex">
+        <img src="assets/banners/hero_group.jpg" alt="" aria-hidden="true">
+        <div class="pw-game-switcher-overlay">
+          <strong>Anime Souls</strong>
+          <span class="brand-sub" id="brand-sub">179 Heroes · Masked Court</span>
+        </div>
+      </button>
+
+      <div class="pw-sidebar-scroll">
+        <nav class="side-nav" id="side-nav">
+          <div class="nav-group-label" id="nav-grp-general">General</div>
+          <button type="button" class="nav-link is-active" data-view="home" title="Home">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span id="nav-lbl-home">Home</span>
+          </button>
+          <button type="button" class="nav-link" data-view="patches" title="Patch Notes">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span id="nav-lbl-patches">Patch Notes</span>
+          </button>
+          <button type="button" class="nav-link" data-view="events" title="Codes &amp; Events">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="1"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="nav-lbl-events">Codes &amp; Events</span>
+          </button>
+
+          <div class="nav-group-label" id="nav-grp-database">Database</div>
+          <button type="button" class="nav-link" data-view="codex" title="Characters">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="nav-lbl-codex">Characters</span>
+            <span class="nav-badge" id="nav-hero-count" hidden>179</span>
+          </button>
+          <button type="button" class="nav-link" data-view="prism" title="Prism Chest">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span id="nav-lbl-prism">Prism Chest</span>
+          </button>
+          <button type="button" class="nav-link" data-view="guide" title="Runes &amp; Pets">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 9 12 22 5 9 12 2"/></svg>
+            <span id="nav-lbl-guide">Runes &amp; Pets</span>
+          </button>
+
+          <div class="nav-group-label" id="nav-grp-tiers">Tier Lists</div>
+          <button type="button" class="nav-link" data-view="tiers" title="Tier List">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span id="nav-lbl-tiers">Tier List</span>
+          </button>
+          <button type="button" class="nav-link" data-view="compare" title="Hero Compare">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+            <span id="nav-lbl-compare">Hero Compare</span>
+          </button>
+
+          <div class="nav-group-label" id="nav-grp-tools">Guides &amp; Tools</div>
+          <button type="button" class="nav-link" data-view="builder" title="Team Builder">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span id="nav-lbl-builder">Team Builder</span>
+            <span class="nav-badge" id="nav-team-count" hidden>0/5</span>
+          </button>
+          <button type="button" class="nav-link" data-view="beginner" title="Beginner Guide">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span id="nav-lbl-beginner">Beginner Guide</span>
+          </button>
+          <button type="button" class="nav-link" data-view="modes" title="Game Modes">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="nav-lbl-modes">Game Modes</span>
+          </button>
+          <button type="button" class="nav-link" data-view="boss" title="Nightmare Boss">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="nav-lbl-boss">Nightmare Boss</span>
+          </button>
+          <button type="button" class="nav-link" data-view="math" title="Combat Math">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+            <span id="nav-lbl-math">Combat Math</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="collection-meter">
+            <span id="sidebar-collection-lbl">My Collection</span>
+            <strong class="tabular-num" id="sidebar-collection-val">0/179</strong>
+          </div>
+          <button type="button" class="btn-ghost full-w" id="btn-open-backup">Import / Export JSON</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Right Main Column (Fixed Topbar + Content + Footer) -->
+    <div class="pw-right-main">
+      <header class="pw-topbar" id="pw-topbar">
+        <div class="pw-topbar-left">
+          <button type="button" class="pw-collapse-btn" id="btn-mobile-menu" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <button type="button" class="pw-mobile-logo" data-goto-view="home" id="mobile-brand-title">Anime Souls</button>
+          <button type="button" class="sidebar-search pw-top-search" id="btn-global-search" aria-label="Search heroes">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="sidebar-search-lbl">Search characters…</span>
+            <kbd>/</kbd>
+          </button>
+        </div>
+
+        <div class="pw-topbar-right">
+          <div class="lang-switch" role="group" aria-label="Language selector" id="desktop-lang-switch">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="pt">PT</button>
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+          </div>
+          <a class="pw-top-btn pw-btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer" title="Join Official Discord">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3c-.2.4-.5.9-.6 1.3a18.2 18.2 0 0 0-5.6 0C9 3.9 8.8 3.4 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.5.2 18a19.9 19.9 0 0 0 6 3c.5-.6.9-1.3 1.3-2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.4 1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.6ZM8 15.3c-1.2 0-2.1-1-2.1-2.4 0-1.3.9-2.4 2.1-2.4 1.2 0 2.2 1.1 2.1 2.4 0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1-2.1-2.4 0-1.3.9-2.4 2.1-2.4 1.2 0 2.2 1.1 2.1 2.4 0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+            <span>Discord</span>
+          </a>
+          <a class="pw-top-btn pw-btn-play" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">
+            <span>Play</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <!-- VIEW 0: HOME -->
+        <section id="view-home" class="view-panel">
+          <div id="home-body"></div>
+        </section>
+
+        <!-- VIEW 1: HERO CODEX (PRYDWEN CHARACTERS) -->
+        <section id="view-codex" class="view-panel" hidden>
+          <div class="pw-sec-head pw-codex-head">
+            <div class="pw-sec-title-wrap">
+              <span class="pw-sec-sq"></span>
+              <h2 class="pw-sec-title" id="codex-heading">ALL CHARACTERS</h2>
+              <span id="results-count" class="pw-showing-count tabular-num">Showing 179 Characters</span>
+            </div>
+            <div class="segmented" role="group" aria-label="View mode" id="codex-view-toggle">
+              <button type="button" class="seg-btn is-active" data-codex-mode="grid" id="btn-view-grid">Cards</button>
+              <button type="button" class="seg-btn" data-codex-mode="table" id="btn-view-table">Stat Table</button>
+            </div>
+          </div>
+          <p class="sr-only" id="codex-sub">Search and explore all 179 heroes.</p>
+
+          <!-- Prydwen Compact Single-Row Filter Bar -->
+          <div class="pw-char-filter-bar">
+            <div class="pw-search-box">
+              <input id="search-input" type="search" placeholder="Search characters..." autocomplete="off">
+              <button type="button" class="pw-search-clear" id="btn-search-clear" aria-label="Clear search" hidden>✕</button>
+            </div>
+            <div class="pw-filter-group" id="pw-rarity-btns" role="group" aria-label="Rarity filter"></div>
+            <div class="pw-filter-group" id="pw-element-btns" role="group" aria-label="Element filter"></div>
+            <div class="pw-filter-group" id="pw-role-btns" role="group" aria-label="Class filter"></div>
+            <button type="button" class="pw-reset-btn" id="btn-clear-filters">✕ Reset</button>
+          </div>
+
+          <!-- Compact Collapsible Advanced Filters (Sort, Tier, Mechanics, Collection) -->
+          <details class="pw-adv-details">
+            <summary class="pw-adv-summary">
+              <span>Sort, Tier, Mechanics &amp; Collection Filters</span>
+            </summary>
+            <div class="pw-adv-body">
+              <div class="segmented" role="group" aria-label="Collection filter" id="own-filter-group">
+                <button type="button" class="seg-btn is-active" data-own="all" id="own-all">All (179)</button>
+                <button type="button" class="seg-btn" data-own="mine" id="own-mine">Marked Owned (0)</button>
+                <button type="button" class="seg-btn" data-own="locked" id="own-locked">Unmarked (179)</button>
+              </div>
+              <div class="facets-row" id="facets-row">
+                <label class="select-field">
+                  <span class="field-label" id="lbl-sort">Sort by</span>
+                  <select id="sort-select"></select>
+                </label>
+                <label class="select-field">
+                  <span class="field-label" id="lbl-rarity">Base Rarity</span>
+                  <select id="filter-rarity"></select>
+                </label>
+                <label class="select-field">
+                  <span class="field-label" id="lbl-role">Class</span>
+                  <select id="filter-role"></select>
+                </label>
+                <label class="select-field">
+                  <span class="field-label" id="lbl-element">Element</span>
+                  <select id="filter-element"></select>
+                </label>
+                <label class="select-field">
+                  <span class="field-label" id="lbl-tier">Community Tier</span>
+                  <select id="filter-tier"></select>
+                </label>
+              </div>
+              <div class="tags-strip" id="tags-strip" aria-label="Skill mechanics filter"></div>
+            </div>
+          </details>
+
+          <div id="codex-results"></div>
+        </section>
+
+        <!-- VIEW 2: FULL HERO SHEET PAGE -->
+        <section id="view-hero-detail" class="view-panel" hidden>
+          <div id="hero-detail-body"></div>
+        </section>
+
+        <!-- VIEW 3: HERO COMPARATOR (1v1) -->
+        <section id="view-compare" class="view-panel" hidden>
+          <div id="compare-body"></div>
+        </section>
+
+        <!-- VIEW 4: TEAM BUILDER -->
+        <section id="view-builder" class="view-panel" hidden>
+          <div id="builder-body"></div>
+        </section>
+
+        <!-- VIEW 5: COMMUNITY TIERS -->
+        <section id="view-tiers" class="view-panel" hidden>
+          <div id="tiers-body"></div>
+        </section>
+
+        <!-- VIEW 6: COMBAT MATH -->
+        <section id="view-math" class="view-panel" hidden>
+          <div id="math-body"></div>
+        </section>
+
+        <!-- VIEW 7: RUNES & PETS -->
+        <section id="view-guide" class="view-panel" hidden>
+          <div id="guide-body"></div>
+        </section>
+
+        <!-- VIEW 8: BEGINNER GUIDE -->
+        <section id="view-beginner" class="view-panel" hidden>
+          <div id="beginner-body"></div>
+        </section>
+
+        <!-- VIEW 9: PATCH NOTES -->
+        <section id="view-patches" class="view-panel" hidden>
+          <div id="patches-body"></div>
+        </section>
+
+        <!-- VIEW 10: CODES & EVENTS -->
+        <section id="view-events" class="view-panel" hidden>
+          <div id="events-body"></div>
+        </section>
+
+        <!-- VIEW 11: NIGHTMARE BOSS GUIDE -->
+        <section id="view-boss" class="view-panel" hidden>
+          <div id="boss-body"></div>
+        </section>
+
+        <!-- VIEW 12: PRISM CHEST -->
+        <section id="view-prism" class="view-panel" hidden>
+          <div id="prism-body"></div>
+        </section>
+
+        <!-- VIEW 13: GAME MODES HUB -->
+        <section id="view-modes" class="view-panel" hidden>
+          <div id="modes-body"></div>
+        </section>
+      </main>
+
+      <footer class="pw-footer">
+        <div><strong>ANIME SOULS WIKI</strong> · Community Database &amp; Tools (EN / PT / ES)</div>
+        <div class="muted-line">Not affiliated with Roblox Corporation. Game data &amp; formulas verified from in-game patches.</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (5 crisp thumb tabs + Menu drawer trigger) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Quick navigation">
+    <button type="button" class="mob-nav-btn is-active" data-view="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="codex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Codex</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="tiers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Tiers</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="builder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Builder</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-open-drawer="1" id="btn-mob-more">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- Backup / Restore JSON Modal -->
+  <dialog class="modal-dialog backup-modal" id="backup-modal" aria-labelledby="backup-title">
+    <div class="backup-shell">
+      <div class="modal-top">
+        <h2 id="backup-title" class="panel-title">Backup &amp; Restore Local Data</h2>
+        <button type="button" class="btn-ghost" id="btn-close-backup">Close</button>
+      </div>
+      <p class="page-sub" id="backup-desc">Your marked collection, custom notes, and saved teams are stored in your browser. Export or paste JSON below.</p>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btn-download-json">Download JSON</button>
+        <button type="button" class="btn-ghost" id="btn-copy-json">Copy JSON</button>
+      </div>
+      <textarea id="backup-textarea" rows="8" placeholder="Paste exported JSON here..."></textarea>
+      <div class="backup-footer">
+        <span id="backup-status" class="backup-status" role="status"></span>
+        <button type="button" class="btn-primary" id="btn-import-json">Import JSON</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
