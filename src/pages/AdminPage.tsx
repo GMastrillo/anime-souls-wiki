@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Flag,
   Pin,
-  Shield,
   ShieldAlert,
   Sparkles,
   Trash2,
@@ -153,16 +152,14 @@ export function AdminPage() {
 
   return (
     <div className="hub-content">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 26, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Shield size={24} color="#38bdf8" /> Painel de Administração
-          </h1>
-          <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
+          <h1 className="hub-sec-title">Painel de Administração</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             Gerencie administradores, moderadores, XP, denúncias e publicações da comunidade.
           </p>
         </div>
-        <span style={{ background: 'rgba(56,189,248,0.16)', color: '#7dd3fc', padding: '5px 12px', borderRadius: 999, fontWeight: 800, fontSize: 12.5 }}>
+        <span style={{ background: 'rgba(0,158,236,0.16)', color: '#009eec', padding: '5px 12px', borderRadius: 2, fontWeight: 800, fontSize: 12.5, border: '1px solid rgba(0,158,236,0.35)' }}>
           Cargo atual: {isAdmin ? 'ADMIN (Total)' : 'MOD'}
         </span>
       </div>
@@ -175,7 +172,7 @@ export function AdminPage() {
         </div>
         <div className="hub-card">
           <div style={{ fontSize: 12, color: '#94a3b8' }}>Admins / Mods</div>
-          <strong style={{ fontSize: 24, color: '#38bdf8' }}>
+          <strong style={{ fontSize: 24, color: '#009eec' }}>
             {profiles.filter((p) => p.role !== 'user').length}
           </strong>
         </div>
@@ -192,7 +189,7 @@ export function AdminPage() {
       </div>
 
       {statusMsg && (
-        <div className="hub-banner-notice" style={{ borderColor: '#38bdf8', color: '#bae6fd', background: 'rgba(56,189,248,0.12)' }}>
+        <div className="hub-banner-notice" style={{ borderColor: '#009eec', color: '#bae6fd', background: 'rgba(0,158,236,0.12)' }}>
           {statusMsg}
         </div>
       )}
@@ -229,7 +226,7 @@ export function AdminPage() {
             {filteredProfiles.map((p) => {
               const rank = computeRank(p.xp);
               return (
-                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '10px 12px', borderRadius: 10, background: '#0e1320' }}>
+                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '10px 12px', borderRadius: 2, background: '#1c1d21' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <img src={p.avatar_url ?? '/portraits/001.jpg'} alt={p.username} className="hub-avatar" />
                     <div>
@@ -270,7 +267,7 @@ export function AdminPage() {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {reports.map((r) => (
-                <div key={r.id} style={{ padding: 12, borderRadius: 10, background: '#0e1320', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                <div key={r.id} style={{ padding: 12, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                   <div>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                       <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: r.status === 'open' ? 'rgba(248,113,113,0.2)' : 'rgba(52,211,153,0.18)', color: r.status === 'open' ? '#fca5a5' : '#6ee7b7' }}>
@@ -307,7 +304,7 @@ export function AdminPage() {
             <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Publicações Recentes ({posts.length})</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {posts.map((p) => (
-                <div key={p.id} style={{ padding: 10, borderRadius: 8, background: '#0e1320', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div key={p.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.title}</div>
                     <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Por {p.profiles?.username ?? 'Jogador'} · 👍 {p.upvotes_count}</div>
@@ -329,7 +326,7 @@ export function AdminPage() {
             <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Tier Lists Recentes ({tierLists.length})</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {tierLists.map((tl) => (
-                <div key={tl.id} style={{ padding: 10, borderRadius: 8, background: '#0e1320', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div key={tl.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <Link to={`/tier-lists/${tl.id}`} style={{ minWidth: 0, textDecoration: 'none', color: '#eef2f8' }}>
                     <div style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tl.title}</div>
                     <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Por {tl.profiles?.username ?? 'Jogador'} · 👍 {tl.upvotes_count}</div>

@@ -38,12 +38,10 @@ export function RankingPage() {
 
   return (
     <div className="hub-content">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 26, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Trophy size={24} color="#f5c451" /> Ranking da Comunidade
-          </h1>
-          <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
+          <h1 className="hub-sec-title">Ranking da Comunidade</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             Suba de nível ajudando jogadores, publicando Tier Lists, Dicas e recebendo Likes.
           </p>
         </div>
@@ -53,8 +51,8 @@ export function RankingPage() {
       </div>
 
       {showHelp && (
-        <div className="hub-card" style={{ marginBottom: 18, borderColor: 'rgba(56,189,248,0.35)' }}>
-          <strong style={{ display: 'block', marginBottom: 8, color: '#7dd3fc' }}>Regras de XP (automáticas no servidor):</strong>
+        <div className="hub-card" style={{ marginBottom: 18, borderColor: 'rgba(0,158,236,0.35)' }}>
+          <strong style={{ display: 'block', marginBottom: 8, color: '#009eec' }}>Regras de XP (automáticas no servidor):</strong>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8, fontSize: 13, color: '#cbd5e1' }}>
             <div>• Publicar Tier List: <strong>+25 XP</strong></div>
             <div>• Publicar Dica ou Time: <strong>+15 XP</strong></div>
@@ -77,7 +75,7 @@ export function RankingPage() {
                 alt={myProfile?.username ?? 'Você'}
                 style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${myRank.color}` }}
               />
-              <span style={{ position: 'absolute', bottom: -2, right: -2, width: 24, height: 24, borderRadius: '50%', background: myRank.color, color: '#090c12', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #141a26' }}>
+              <span style={{ position: 'absolute', bottom: -2, right: -2, width: 24, height: 24, borderRadius: '50%', background: myRank.color, color: '#090c12', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                 {myRank.level}
               </span>
             </div>
@@ -110,8 +108,8 @@ export function RankingPage() {
                   alignItems: 'center',
                   gap: 10,
                   padding: '10px 12px',
-                  borderRadius: 10,
-                  background: unlocked ? 'rgba(56,189,248,0.08)' : '#0e1320',
+                  borderRadius: 2,
+                  background: unlocked ? 'rgba(0,158,236,0.08)' : '#1c1d21',
                   border: unlocked ? `1px solid ${m.color}` : '1px solid rgba(255,255,255,0.06)',
                   opacity: unlocked ? 1 : 0.65
                 }}
@@ -172,7 +170,7 @@ export function RankingPage() {
                     justifyContent: 'space-between',
                     gap: 12,
                     padding: '10px 14px',
-                    borderRadius: 10,
+                    borderRadius: 2,
                     textDecoration: 'none',
                     color: 'inherit',
                     background: pos <= 3 ? 'rgba(255,255,255,0.03)' : 'transparent'
@@ -190,7 +188,7 @@ export function RankingPage() {
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span>{r.username}</span>
-                        {r.role !== 'user' && <Shield size={13} color="#38bdf8" />}
+                        {r.role !== 'user' && <Shield size={13} color="#009eec" />}
                         <span style={{ fontSize: 11, fontWeight: 700, color: title.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 999 }}>
                           {title.label}
                         </span>

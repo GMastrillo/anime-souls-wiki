@@ -183,7 +183,7 @@ export function RealtimeChat() {
             const canDelete = Boolean(user && (user.id === m.user_id || isStaff));
             const role = m.profiles?.role ?? 'user';
             return (
-              <div key={m.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '6px 8px', borderRadius: 8, background: 'rgba(255,255,255,0.02)' }}>
+              <div key={m.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '6px 8px', borderRadius: 2, background: 'rgba(255,255,255,0.02)' }}>
                 <img
                   src={m.profiles?.avatar_url ?? '/portraits/001.jpg'}
                   alt={m.profiles?.username ?? 'Usuário'}
@@ -193,12 +193,12 @@ export function RealtimeChat() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <Link
                       to={`/perfil/${encodeURIComponent(m.profiles?.username ?? '')}`}
-                      style={{ fontWeight: 700, fontSize: 13.5, color: role !== 'user' ? '#7dd3fc' : '#eef2f8', textDecoration: 'none' }}
+                      style={{ fontWeight: 700, fontSize: 13.5, color: role !== 'user' ? '#009eec' : '#eef2f8', textDecoration: 'none' }}
                     >
                       {m.profiles?.username ?? 'Jogador'}
                     </Link>
                     {role !== 'user' && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 10.5, fontWeight: 800, color: '#38bdf8' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 10.5, fontWeight: 800, color: '#009eec' }}>
                         <Shield size={11} /> {role.toUpperCase()}
                       </span>
                     )}

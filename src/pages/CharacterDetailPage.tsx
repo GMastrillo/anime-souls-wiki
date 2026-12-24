@@ -57,7 +57,7 @@ export function CharacterDetailPage() {
           <img
             src={hero.art}
             alt={hero.name}
-            style={{ width: '100%', maxWidth: 320, borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ width: '100%', maxWidth: 320, borderRadius: 2, border: '1px solid rgba(255,255,255,0.1)' }}
           />
           {hero.loreTitle && (
             <p style={{ margin: '10px 0 4px', fontWeight: 700, color: '#f5c451' }}>{hero.loreTitle}</p>
@@ -80,27 +80,27 @@ export function CharacterDetailPage() {
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10, marginBottom: 18 }}>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>HP Base</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.health.base.toLocaleString('pt-BR')}</strong>
             </div>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>ATK Base</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.attack.base.toLocaleString('pt-BR')}</strong>
             </div>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>DEF Base</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.defense.base.toLocaleString('pt-BR')}</strong>
             </div>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>Velocidade</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.speed.base}</strong>
             </div>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>Taxa Crítica</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.critRate.base}%</strong>
             </div>
-            <div style={{ background: '#0e1320', padding: 10, borderRadius: 8 }}>
+            <div style={{ background: '#1c1d21', padding: 10, borderRadius: 2 }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>Dano Crítico</div>
               <strong style={{ fontSize: 16 }}>{hero.stats.critDamage.base}%</strong>
             </div>
@@ -109,10 +109,10 @@ export function CharacterDetailPage() {
           <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Habilidades</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {hero.skills.map((sk) => (
-              <div key={sk.name} style={{ background: '#0e1320', padding: 12, borderRadius: 10, borderLeft: '3px solid #38bdf8' }}>
+              <div key={sk.name} style={{ background: '#1c1d21', padding: 12, borderRadius: 2, borderLeft: '3px solid #009eec' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <strong>{sk.name}</strong>
-                  <span style={{ fontSize: 11.5, color: '#7dd3fc' }}>
+                  <span style={{ fontSize: 11.5, color: '#009eec' }}>
                     {sk.kind}{sk.meta ? ` · ${sk.meta}` : ''}
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export function CharacterDetailPage() {
       <section className="hub-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
           <h2 style={{ margin: 0, fontSize: 19, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <MessageSquare size={18} color="#38bdf8" /> Dicas e Times da Comunidade (Top 5)
+            <MessageSquare size={18} color="#009eec" /> Dicas e Times da Comunidade (Top 5)
           </h2>
           <Link to={`/comunidade?hero=${hero.id}`} className="hub-btn hub-btn-primary">
             <Plus size={15} /> Publicar Dica ou Time com {hero.name}
@@ -147,10 +147,10 @@ export function CharacterDetailPage() {
                 .map((cid) => HEROES_BY_ID.get(cid))
                 .filter((h): h is Hero => Boolean(h));
               return (
-                <article key={p.id} style={{ background: '#0e1320', padding: 14, borderRadius: 10 }}>
+                <article key={p.id} style={{ background: '#1c1d21', padding: 14, borderRadius: 2 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: p.type === 'team' ? 'rgba(56,189,248,0.18)' : 'rgba(245,196,81,0.18)', color: p.type === 'team' ? '#7dd3fc' : '#fde68a' }}>
+                      <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: p.type === 'team' ? 'rgba(0,158,236,0.18)' : 'rgba(245,196,81,0.18)', color: p.type === 'team' ? '#009eec' : '#fde68a' }}>
                         {p.type === 'team' ? 'TIME' : 'DICA'}
                       </span>
                       <strong>{p.title}</strong>
@@ -164,7 +164,7 @@ export function CharacterDetailPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
                       <Users size={14} color="#94a3b8" />
                       {teamHeroes.map((th) => (
-                        <Link key={th.id} to={`/personagens/${th.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#161e30', padding: '3px 7px', borderRadius: 6, textDecoration: 'none', color: '#e2e8f0', fontSize: 12 }}>
+                        <Link key={th.id} to={`/personagens/${th.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#2c2d33', padding: '3px 7px', borderRadius: 6, textDecoration: 'none', color: '#e2e8f0', fontSize: 12 }}>
                           <img src={th.portrait} alt={th.name} style={{ width: 20, height: 20, borderRadius: 4, objectFit: 'cover' }} />
                           {th.name}
                         </Link>
@@ -173,7 +173,7 @@ export function CharacterDetailPage() {
                   )}
                   <div style={{ marginTop: 8, fontSize: 12, color: '#94a3b8' }}>
                     Por{' '}
-                    <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ color: '#7dd3fc', textDecoration: 'none' }}>
+                    <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ color: '#009eec', textDecoration: 'none' }}>
                       {p.profiles?.username ?? 'Jogador'}
                     </Link>
                   </div>

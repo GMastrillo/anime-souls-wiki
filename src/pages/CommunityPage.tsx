@@ -289,23 +289,11 @@ export function CommunityPage() {
 
   return (
     <div className="hub-content">
-      {/* Banner Header do Feed Geral */}
-      <div
-        className="hub-card"
-        style={{
-          background: 'linear-gradient(135deg, rgba(37,99,235,0.28), rgba(236,72,153,0.18) 55%, rgba(16,21,33,0.96))',
-          marginBottom: 18,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 14
-        }}
-      >
+      {/* Header padrão Prydwen do Feed Geral */}
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <span style={{ fontSize: 11.5, fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.07em' }}>COMUNIDADE ANIME SOULS</span>
-          <h1 style={{ margin: '4px 0 4px', fontSize: 26 }}>Feed Geral, Hot Topics &amp; Chat</h1>
-          <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
+          <h1 className="hub-sec-title">Feed Geral, Hot Topics &amp; Chat</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             Publique dicas, times, dúvidas, ajude membros nos comentários e ganhe XP no Ranking.
           </p>
         </div>
@@ -475,7 +463,7 @@ export function CommunityPage() {
                               <span style={{ fontSize: 11, fontWeight: 700, color: authorTitle.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 999 }}>
                                 {authorTitle.label}
                               </span>
-                              {p.profiles?.role && p.profiles.role !== 'user' && <Shield size={13} color="#38bdf8" />}
+                              {p.profiles?.role && p.profiles.role !== 'user' && <Shield size={13} color="#009eec" />}
                             </div>
                             <div style={{ fontSize: 11.5, color: '#64748b' }}>
                               {new Date(p.created_at).toLocaleDateString('pt-BR')}
@@ -513,7 +501,7 @@ export function CommunityPage() {
                       {postHeroes.length > 0 && (
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
                           {postHeroes.map((h) => (
-                            <Link key={h.id} to={`/personagens/${h.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#0e1320', padding: '4px 8px', borderRadius: 7, textDecoration: 'none', color: '#e2e8f0', fontSize: 12.5, border: '1px solid rgba(255,255,255,0.08)' }}>
+                            <Link key={h.id} to={`/personagens/${h.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#1c1d21', padding: '4px 8px', borderRadius: 7, textDecoration: 'none', color: '#e2e8f0', fontSize: 12.5, border: '1px solid rgba(255,255,255,0.08)' }}>
                               <img src={h.portrait} alt={h.name} style={{ width: 22, height: 22, borderRadius: 4, objectFit: 'cover' }} />
                               {h.name}
                             </Link>
@@ -540,7 +528,7 @@ export function CommunityPage() {
                               const canDelC = Boolean(user && (user.id === c.user_id || isStaff));
                               const cTitle = getTitleOption(c.profiles?.title_id);
                               return (
-                                <div key={c.id} style={{ background: '#0e1320', padding: 10, borderRadius: 8, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                                <div key={c.id} style={{ background: '#1c1d21', padding: 10, borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                                   <div style={{ flex: 1 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
                                       <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: '#eef2f8', textDecoration: 'none' }}>
@@ -597,7 +585,7 @@ export function CommunityPage() {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {pinnedPosts.map((pp) => (
-                    <button key={pp.id} type="button" onClick={() => void toggleComments(pp.id)} style={{ textAlign: 'left', background: '#0e1320', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
+                    <button key={pp.id} type="button" onClick={() => void toggleComments(pp.id)} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 2, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
                       <div style={{ fontWeight: 700, fontSize: 13 }}>{pp.title}</div>
                       <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>{pp.profiles?.username ?? 'Staff'}</div>
                     </button>
@@ -615,7 +603,7 @@ export function CommunityPage() {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {hotTopics.map((ht, i) => (
-                    <button key={ht.id} type="button" onClick={() => setFeedFilter('hot')} style={{ textAlign: 'left', background: '#0e1320', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
+                    <button key={ht.id} type="button" onClick={() => setFeedFilter('hot')} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 2, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
                       <div style={{ fontWeight: 700, fontSize: 13 }}>#{i + 1} {ht.title}</div>
                       <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
                         👍 {ht.upvotes_count} · 💬 {ht.comments_count ?? 0} · {ht.profiles?.username ?? 'Jogador'}

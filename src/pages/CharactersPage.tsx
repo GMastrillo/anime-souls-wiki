@@ -57,7 +57,7 @@ export function CharactersPage() {
               <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
                 {h.displayRarity} · {h.element}
               </div>
-              <div style={{ fontSize: 11, color: '#7dd3fc', marginTop: 2 }}>
+              <div style={{ fontSize: 11, color: '#009eec', marginTop: 2 }}>
                 Tier {h.communityTier} · {h.role}
               </div>
             </div>

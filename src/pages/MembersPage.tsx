@@ -49,10 +49,10 @@ export function MembersPage() {
 
   return (
     <div className="hub-content">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 26 }}>Membros da Comunidade</h1>
-          <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
+          <h1 className="hub-sec-title">Membros da Comunidade</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             Explore perfis, títulos, reputação e encontre jogadores de Anime Souls.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function MembersPage() {
                       border: (PROFILE_FRAMES.find((f) => f.id === myProfile.frame_id) ?? PROFILE_FRAMES[0]).previewStyle
                     }}
                   />
-                  <span style={{ position: 'absolute', bottom: 0, right: -2, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#090c12', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #141a26' }}>
+                  <span style={{ position: 'absolute', bottom: 0, right: -2, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#090c12', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                     {myRank.level}
                   </span>
                 </div>
@@ -93,7 +93,7 @@ export function MembersPage() {
               </>
             ) : (
               <>
-                <Users size={36} color="#38bdf8" style={{ marginBottom: 8 }} />
+                <Users size={36} color="#009eec" style={{ marginBottom: 8 }} />
                 <div style={{ fontWeight: 700, marginBottom: 6 }}>Entre para aparecer aqui</div>
                 <p style={{ margin: '0 0 12px', fontSize: 12.5, color: '#94a3b8' }}>
                   Ganhe XP ajudando membros, personalize banner, foto e desbloqueie títulos.
@@ -168,16 +168,16 @@ export function MembersPage() {
                         <img
                           src={m.avatar_url ?? '/portraits/001.jpg'}
                           alt={m.username}
-                          style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, background: '#0d1017' }}
+                          style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, background: '#1c1d21' }}
                         />
-                        <span style={{ position: 'absolute', bottom: -2, right: -2, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#090c12', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #141a26' }}>
+                        <span style={{ position: 'absolute', bottom: -2, right: -2, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#090c12', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                           {rank.level}
                         </span>
                       </div>
 
                       <div style={{ marginTop: 8, fontWeight: 800, fontSize: 15, display: 'flex', alignItems: 'center', gap: 4 }}>
                         {m.username}
-                        {m.role !== 'user' && <Shield size={13} color="#38bdf8" />}
+                        {m.role !== 'user' && <Shield size={13} color="#009eec" />}
                       </div>
 
                       <span style={{ marginTop: 3, fontSize: 11.5, fontWeight: 700, color: title.color }}>

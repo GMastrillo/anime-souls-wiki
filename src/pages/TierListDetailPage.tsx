@@ -132,7 +132,7 @@ export function TierListDetailPage() {
       return;
     }
 
-    ctx.fillStyle = '#0d1017';
+    ctx.fillStyle = '#1c1d21';
     ctx.fillRect(0, 0, width, totalH);
 
     ctx.fillStyle = '#eef2f8';
@@ -150,7 +150,7 @@ export function TierListDetailPage() {
     for (let i = 0; i < TIER_KEYS.length; i++) {
       const tk = TIER_KEYS[i];
       const h = rowHeights[i];
-      ctx.fillStyle = '#141a26';
+      ctx.fillStyle = '#2c2d33';
       ctx.fillRect(20, y, width - 40, h);
 
       ctx.fillStyle = TIER_COLORS[tk];
@@ -214,7 +214,7 @@ export function TierListDetailPage() {
           <h1 style={{ margin: 0, fontSize: 26 }}>{tierList.title}</h1>
           <p style={{ margin: '6px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
             {CATEGORY_LABELS[tierList.category]} · {tierList.patch} · Criada por{' '}
-            <Link to={`/perfil/${encodeURIComponent(tierList.profiles?.username ?? '')}`} style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 700 }}>
+            <Link to={`/perfil/${encodeURIComponent(tierList.profiles?.username ?? '')}`} style={{ color: '#009eec', textDecoration: 'none', fontWeight: 700 }}>
               {tierList.profiles?.username ?? 'Jogador'}
             </Link>
           </p>

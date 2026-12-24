@@ -141,7 +141,7 @@ export const CATEGORY_LABELS: Record<TierCategory, string> = {
 };
 
 export const POST_TYPE_LABELS: Record<PostType, { label: string; color: string; bg: string }> = {
-  team: { label: 'TIME', color: '#7dd3fc', bg: 'rgba(56,189,248,0.18)' },
+  team: { label: 'TIME', color: '#009eec', bg: 'rgba(0,158,236,0.18)' },
   tip: { label: 'DICA', color: '#fde68a', bg: 'rgba(245,196,81,0.18)' },
   question: { label: 'DÚVIDA', color: '#fca5a5', bg: 'rgba(248,113,113,0.18)' },
   showcase: { label: 'SHOWCASE', color: '#d8b4fe', bg: 'rgba(192,132,252,0.18)' }
@@ -150,7 +150,7 @@ export const POST_TYPE_LABELS: Record<PostType, { label: string; color: string; 
 export const LEVEL_MILESTONES: LevelMilestone[] = [
   { level: 1, minXp: 0, title: 'Novato', color: '#8fa3bf' },
   { level: 2, minXp: 10, title: 'Explorador', color: '#60a5fa' },
-  { level: 3, minXp: 20, title: 'Aventureiro', color: '#38bdf8' },
+  { level: 3, minXp: 20, title: 'Aventureiro', color: '#009eec' },
   { level: 4, minXp: 40, title: 'Estrategista', color: '#34d399' },
   { level: 5, minXp: 80, title: 'Veterano', color: '#a855f7' },
   { level: 6, minXp: 160, title: 'Mestre da Torre', color: '#f59e0b' },
@@ -177,7 +177,7 @@ export const PROFILE_FRAMES: CosmeticOption[] = [
 
 export const PROFILE_TITLES: TitleOption[] = [
   { id: 'novato', label: 'Novato', color: '#94a3b8', minXp: 0 },
-  { id: 'estrategista', label: 'Estrategista', color: '#38bdf8', minXp: 20 },
+  { id: 'estrategista', label: 'Estrategista', color: '#009eec', minXp: 20 },
   { id: 'veterano', label: 'Veterano', color: '#c084fc', minXp: 80 },
   { id: 'cacador_boss', label: 'Caçador de Boss', color: '#fb923c', minXp: 160 },
   { id: 'mestre_torre', label: 'Mestre da Torre', color: '#f5c451', minXp: 320 },

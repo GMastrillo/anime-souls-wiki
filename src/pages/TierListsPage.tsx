@@ -96,17 +96,17 @@ export function TierListsPage() {
 
   return (
     <div className="hub-content">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+      <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 26 }}>Tier Lists da Comunidade</h1>
-          <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: 14 }}>
+          <h1 className="hub-sec-title">Tier Lists da Comunidade</h1>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
             Crie, vote e acompanhe o consenso da comunidade para cada modo do jogo.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 8 }}>
           <Link to="/wiki/tiers" className="hub-btn">Tier List Oficial (179)</Link>
           <Link to="/tier-lists/criar" className="hub-btn hub-btn-primary">
-            <Plus size={16} /> Criar Tier List
+            <Plus size={15} /> Criar Tier List
           </Link>
         </div>
       </div>
@@ -114,7 +114,7 @@ export function TierListsPage() {
       {!supabase && (
         <div className="hub-banner-notice">
           Supabase ainda não configurado (<code>.env</code> pendente). Você já pode testar o{' '}
-          <Link to="/tier-lists/criar" style={{ color: '#7dd3fc' }}>Builder interativo</Link> localmente.
+          <Link to="/tier-lists/criar" style={{ color: '#009eec' }}>Builder interativo</Link> localmente.
         </div>
       )}
 

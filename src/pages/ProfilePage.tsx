@@ -195,7 +195,7 @@ export function ProfilePage() {
                 borderRadius: '50%',
                 objectFit: 'cover',
                 border: (PROFILE_FRAMES.find((f) => f.id === (editing ? frameId : profile.frame_id)) ?? frame).previewStyle,
-                background: '#0d1017'
+                background: '#1c1d21'
               }}
             />
             <div>
@@ -208,7 +208,7 @@ export function ProfilePage() {
                   {equippedTitle.label}
                 </span>
                 {profile.role !== 'user' && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', padding: '3px 8px', borderRadius: 999, fontSize: 11.5, fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(0,158,236,0.18)', color: '#009eec', padding: '3px 8px', borderRadius: 999, fontSize: 11.5, fontWeight: 700 }}>
                     <Shield size={12} /> {profile.role.toUpperCase()}
                   </span>
                 )}
@@ -262,7 +262,7 @@ export function ProfilePage() {
                       onClick={() => setTitleId(t.id)}
                       className="hub-btn"
                       style={{
-                        borderColor: titleId === t.id ? '#38bdf8' : undefined,
+                        borderColor: titleId === t.id ? '#009eec' : undefined,
                         color: t.color,
                         opacity: locked ? 0.45 : 1,
                         padding: '6px 10px',
@@ -306,8 +306,8 @@ export function ProfilePage() {
                     onClick={() => setAvatarUrl(h.portrait)}
                     style={{
                       padding: 2,
-                      borderRadius: 8,
-                      border: avatarUrl === h.portrait ? '2px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
+                      borderRadius: 2,
+                      border: avatarUrl === h.portrait ? '2px solid #009eec' : '1px solid rgba(255,255,255,0.12)',
                       background: 'transparent',
                       cursor: 'pointer'
                     }}
@@ -348,7 +348,7 @@ export function ProfilePage() {
                       }}
                       className="hub-btn"
                       style={{
-                        borderColor: !customBannerUrl && bannerId === b.id ? '#38bdf8' : undefined,
+                        borderColor: !customBannerUrl && bannerId === b.id ? '#009eec' : undefined,
                         opacity: locked ? 0.45 : 1,
                         padding: '6px 10px',
                         fontSize: 12.5
@@ -376,7 +376,7 @@ export function ProfilePage() {
                       onClick={() => setFrameId(f.id)}
                       className="hub-btn"
                       style={{
-                        borderColor: frameId === f.id ? '#38bdf8' : undefined,
+                        borderColor: frameId === f.id ? '#009eec' : undefined,
                         opacity: locked ? 0.45 : 1,
                         padding: '6px 10px',
                         fontSize: 12.5
@@ -409,7 +409,7 @@ export function ProfilePage() {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {tierLists.map((tl) => (
-                <Link key={tl.id} to={`/tier-lists/${tl.id}`} style={{ padding: 12, borderRadius: 8, background: '#0e1320', textDecoration: 'none', color: '#eef2f8', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Link key={tl.id} to={`/tier-lists/${tl.id}`} style={{ padding: 12, borderRadius: 2, background: '#1c1d21', textDecoration: 'none', color: '#eef2f8', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <div style={{ fontWeight: 700 }}>{tl.title}</div>
                     <div style={{ fontSize: 12, color: '#94a3b8' }}>{CATEGORY_LABELS[tl.category]} · {tl.patch}</div>
@@ -425,14 +425,14 @@ export function ProfilePage() {
 
         <section className="hub-card">
           <h2 style={{ margin: '0 0 12px', fontSize: 17, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <MessageSquare size={18} color="#38bdf8" /> Publicações no Feed ({posts.length})
+            <MessageSquare size={18} color="#009eec" /> Publicações no Feed ({posts.length})
           </h2>
           {posts.length === 0 ? (
             <p style={{ color: '#94a3b8', fontSize: 13.5 }}>Nenhuma dica ou composição publicada ainda.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {posts.map((p) => (
-                <div key={p.id} style={{ padding: 12, borderRadius: 8, background: '#0e1320' }}>
+                <div key={p.id} style={{ padding: 12, borderRadius: 2, background: '#1c1d21' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <strong>{p.title}</strong>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, color: '#f5c451' }}>

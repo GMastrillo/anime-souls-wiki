@@ -299,7 +299,7 @@ export function TierListBuilderPage() {
           <div
             ref={setPoolRef}
             className={`hub-tier-dropzone${isPoolOver ? ' is-over' : ''}`}
-            style={{ maxHeight: 340, overflowY: 'auto', background: '#0c101a', borderRadius: 10 }}
+            style={{ maxHeight: 340, overflowY: 'auto', background: '#1c1d21', borderRadius: 2 }}
           >
             {poolHeroes.map((h) => (
               <DraggableHeroChip
