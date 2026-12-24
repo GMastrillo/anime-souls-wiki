@@ -57,7 +57,7 @@ export function TierListDetailPage() {
       }
       const { data } = await supabase
         .from('tier_lists')
-        .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .eq('id', id)
         .maybeSingle();
 

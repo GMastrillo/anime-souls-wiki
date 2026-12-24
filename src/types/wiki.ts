@@ -116,7 +116,7 @@ export interface AuditLogRow {
   profiles?: Pick<Profile, 'username'> | null;
 }
 
-export type ProfilePreview = Pick<Profile, 'username' | 'avatar_url' | 'role' | 'frame_id' | 'title_id'>;
+export type ProfilePreview = Pick<Profile, 'username' | 'avatar_url' | 'role' | 'frame_id' | 'title_id' | 'nick_color'>;
 
 export interface TierListRow {
   id: string;

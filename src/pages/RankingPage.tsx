@@ -5,7 +5,8 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
-import { computeRank, getTitleOption, LEVEL_MILESTONES, PROFILE_FRAMES } from '../data/wikiData';
+import { computeRank, getTitleOption, LEVEL_MILESTONES } from '../data/wikiData';
+import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import type { XpLeaderboardRow } from '../types/wiki';
 
 type PeriodKey = '7' | '30' | 'all';
@@ -154,10 +155,11 @@ export function RankingPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ position: 'relative' }}>
-              <img
+              <AvatarWithFrame
                 src={myProfile?.avatar_url ?? '/portraits/001.jpg'}
                 alt={myProfile?.username ?? ''}
-                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${myRank.color}` }}
+                size={64}
+                frameId={myProfile?.frame_id}
               />
               <span style={{ position: 'absolute', bottom: -2, right: -2, width: 24, height: 24, borderRadius: '50%', background: myRank.color, color: '#111318', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                 {myRank.level}
@@ -246,7 +248,6 @@ export function RankingPage() {
             {podiumOrder.map((r) => {
               const rankIdx = top3.findIndex((x) => x.id === r.id) + 1;
               const color = rankIdx === 1 ? '#f5c451' : rankIdx === 2 ? '#cbd5e1' : '#d97706';
-              const frame = PROFILE_FRAMES.find((f) => f.id === r.frame_id) ?? PROFILE_FRAMES[0];
               return (
                 <Link
                   key={r.id}
@@ -262,11 +263,14 @@ export function RankingPage() {
                   }}
                 >
                   <div style={{ fontWeight: 900, fontSize: rankIdx === 1 ? 18 : 14, color, marginBottom: 6 }}>#{rankIdx}</div>
-                  <img
-                    src={r.avatar_url ?? '/portraits/001.jpg'}
-                    alt={r.username}
-                    style={{ width: rankIdx === 1 ? 60 : 46, height: rankIdx === 1 ? 60 : 46, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, margin: '0 auto 6px', display: 'block' }}
-                  />
+                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6 }}>
+                    <AvatarWithFrame
+                      src={r.avatar_url ?? '/portraits/001.jpg'}
+                      alt={r.username}
+                      size={rankIdx === 1 ? 60 : 46}
+                      frameId={r.frame_id}
+                    />
+                  </div>
                   <div style={{ fontWeight: 800, fontSize: 13.5, color: r.nick_color ?? '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.username}</div>
                   <div style={{ color: '#f5c451', fontWeight: 800, fontSize: 12.5, marginTop: 2 }}>+{r.period_xp} XP</div>
                 </Link>
@@ -300,7 +304,6 @@ export function RankingPage() {
               const medalColor = pos === 1 ? '#f5c451' : pos === 2 ? '#cbd5e1' : pos === 3 ? '#d97706' : '#475569';
               const rank = computeRank(r.total_xp);
               const title = getTitleOption(r.title_id);
-              const frame = PROFILE_FRAMES.find((f) => f.id === r.frame_id) ?? PROFILE_FRAMES[0];
 
               return (
                 <Link
@@ -322,7 +325,7 @@ export function RankingPage() {
                     <span style={{ width: 28, height: 28, borderRadius: '50%', background: pos <= 3 ? medalColor : 'rgba(255,255,255,0.07)', color: pos <= 3 ? '#111318' : '#cbd5e1', fontWeight: 900, fontSize: 13, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
                       {pos}
                     </span>
-                    <img src={r.avatar_url ?? '/portraits/001.jpg'} alt={r.username} style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle }} />
+                    <AvatarWithFrame src={r.avatar_url ?? '/portraits/001.jpg'} alt={r.username} size={38} frameId={r.frame_id} />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                         <span style={{ color: r.nick_color ?? '#fff' }}>{r.username}</span>

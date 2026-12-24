@@ -25,7 +25,7 @@ export function CharacterDetailPage() {
       }
       const { data } = await supabase
         .from('community_posts')
-        .select('*, profiles(username, avatar_url, role, frame_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .contains('character_ids', [String(hero.id)])
         .order('upvotes_count', { ascending: false })
         .limit(5);

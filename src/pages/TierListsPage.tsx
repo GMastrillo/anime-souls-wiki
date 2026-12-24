@@ -82,7 +82,7 @@ export function TierListsPage() {
       }
       const query = supabase
         .from('tier_lists')
-        .select('*, profiles(username, avatar_url, role, frame_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .order(sortBy === 'votes' ? 'upvotes_count' : 'created_at', { ascending: false })
         .limit(60);
 

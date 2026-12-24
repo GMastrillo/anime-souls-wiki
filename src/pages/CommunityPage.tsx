@@ -23,9 +23,9 @@ import {
   HEROES,
   HEROES_BY_ID,
   POST_MODE_KEYS,
-  POST_TYPE_STYLES,
-  PROFILE_FRAMES
+  POST_TYPE_STYLES
 } from '../data/wikiData';
+import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import { RealtimeChat } from '../components/RealtimeChat';
 import { ReportModal } from '../components/ReportModal';
 import type { CommunityPostRow, Hero, PostCommentRow, PostMode, PostType } from '../types/wiki';
@@ -81,7 +81,7 @@ export function CommunityPage() {
 
       let query = supabase
         .from('community_posts')
-        .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .order('is_pinned', { ascending: false })
         .order('created_at', { ascending: false })
         .limit(80);
@@ -233,7 +233,7 @@ export function CommunityPage() {
         metadata: meta,
         image_url: primaryImg
       })
-      .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+      .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
       .single();
 
     if (error && error.message.includes('image_url')) {
@@ -247,7 +247,7 @@ export function CommunityPage() {
           character_ids: selectedHeroIds,
           metadata: meta
         })
-        .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .single();
       data = retry.data;
       error = retry.error;
@@ -314,7 +314,7 @@ export function CommunityPage() {
     if (!supabase) return;
     const { data } = await supabase
       .from('post_comments')
-      .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+      .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
       .eq('post_id', postId)
       .order('created_at', { ascending: true });
     setCommentsByPost((prev) => ({ ...prev, [postId]: (data ?? []) as PostCommentRow[] }));
@@ -333,7 +333,7 @@ export function CommunityPage() {
     const { data, error } = await supabase
       .from('post_comments')
       .insert({ post_id: postId, user_id: user.id, content: clean })
-      .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+      .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
       .single();
     setSendingComment(false);
     if (!error && data) {
@@ -478,7 +478,6 @@ export function CommunityPage() {
                 {displayedPosts.map((p) => {
                   const style = POST_TYPE_STYLES[p.type] ?? POST_TYPE_STYLES.tip;
                   const authorTitle = getTitleOption(p.profiles?.title_id);
-                  const authorFrame = PROFILE_FRAMES.find((f) => f.id === (p.profiles?.frame_id ?? 'none')) ?? PROFILE_FRAMES[0];
                   const postHeroes = p.character_ids.map((cid) => HEROES_BY_ID.get(cid)).filter((h): h is Hero => Boolean(h));
                   const voted = votedPostIds.has(p.id);
                   const canDelete = Boolean(user && (user.id === p.user_id || isStaff));
@@ -493,15 +492,15 @@ export function CommunityPage() {
                     <article key={p.id} className="hub-card" style={{ borderColor: p.is_pinned ? 'rgba(245,196,81,0.45)' : undefined }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                          <img
+                          <AvatarWithFrame
                             src={p.profiles?.avatar_url ?? '/portraits/001.jpg'}
-                            alt=""
-                            className="hub-avatar"
-                            style={{ width: 38, height: 38, border: authorFrame.previewStyle }}
+                            alt={p.profiles?.username ?? ''}
+                            size={38}
+                            frameId={p.profiles?.frame_id}
                           />
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, color: '#fff', textDecoration: 'none', fontSize: 14 }}>
+                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, color: p.profiles?.nick_color ?? '#fff', textDecoration: 'none', fontSize: 14 }}>
                                 {p.profiles?.username ?? hubT(lang, 'playerFallback')}
                               </Link>
                               <span style={{ fontSize: 11, fontWeight: 700, color: authorTitle.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 2 }}>
@@ -612,7 +611,7 @@ export function CommunityPage() {
                                 <div key={c.id} style={{ background: '#1c1d21', border: '1px solid #33343a', padding: 10, borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                                   <div style={{ flex: 1 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: '#fff', textDecoration: 'none' }}>
+                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: c.profiles?.nick_color ?? '#fff', textDecoration: 'none' }}>
                                         {c.profiles?.username ?? hubT(lang, 'playerFallback')}
                                       </Link>
                                       <span style={{ fontSize: 10.5, color: cTitle.color }}>{hubT(lang, cTitle.labelKey)}</span>

@@ -28,8 +28,9 @@ import {
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang, type WikiLang } from '../context/LangContext';
-import { HEROES, PROFILE_FRAMES } from '../data/wikiData';
+import { HEROES } from '../data/wikiData';
 import { AuthModal } from './AuthModal';
+import { AvatarWithFrame } from './AvatarWithFrame';
 
 const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
   en: {
@@ -240,7 +241,6 @@ export function Layout({ children }: { children: ReactNode }) {
     remoteTiers.length > 0 ||
     remoteMembers.length > 0;
 
-  const frameStyle = PROFILE_FRAMES.find((f) => f.id === (profile?.frame_id ?? 'none'))?.previewStyle ?? '2px solid rgba(255,255,255,0.2)';
 
   const closeSidebar = () => setSidebarOpen(false);
 
@@ -449,13 +449,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   style={{ padding: '4px 10px' }}
                   onClick={() => setMenuOpen((v) => !v)}
                 >
-                  <img
+                  <AvatarWithFrame
                     src={profile?.avatar_url ?? '/portraits/001.jpg'}
                     alt={profile?.username ?? 'Profile'}
-                    className="hub-avatar"
-                    style={{ width: 26, height: 26, border: frameStyle }}
+                    size={26}
+                    frameId={profile?.frame_id}
                   />
-                  <span className="hub-profile-name">{profile?.username ?? 'Player'}</span>
+                  <span className="hub-profile-name" style={{ color: profile?.nick_color ?? undefined }}>{profile?.username ?? 'Player'}</span>
                   {isStaff && <Shield size={14} color="#009eec" />}
                 </button>
                 {menuOpen && (

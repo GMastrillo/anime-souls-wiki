@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flag, Hash, Send, Shield, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { AvatarWithFrame } from './AvatarWithFrame';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
@@ -43,7 +44,7 @@ export function RealtimeChat() {
       if (!supabase) return;
       const { data } = await supabase
         .from('chat_messages')
-        .select('*, profiles(username, avatar_url, role, frame_id)')
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
         .eq('room', room)
         .order('created_at', { ascending: false })
         .limit(50);
@@ -65,7 +66,7 @@ export function RealtimeChat() {
           const inserted = payload.new as { id: string };
           const { data } = await supabase
             .from('chat_messages')
-            .select('*, profiles(username, avatar_url, role, frame_id)')
+            .select('*, profiles(username, avatar_url, role, frame_id, title_id, nick_color)')
             .eq('id', inserted.id)
             .maybeSingle();
           if (data && active) {
@@ -187,16 +188,17 @@ export function RealtimeChat() {
             const role = m.profiles?.role ?? 'user';
             return (
               <div key={m.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '6px 8px', borderRadius: 2, background: 'rgba(255,255,255,0.02)' }}>
-                <img
+                <AvatarWithFrame
                   src={m.profiles?.avatar_url ?? '/portraits/001.jpg'}
                   alt={m.profiles?.username ?? 'Usuário'}
-                  className="hub-avatar"
+                  size={34}
+                  frameId={m.profiles?.frame_id}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <Link
                       to={`/perfil/${encodeURIComponent(m.profiles?.username ?? '')}`}
-                      style={{ fontWeight: 700, fontSize: 13.5, color: role !== 'user' ? '#009eec' : '#eef2f8', textDecoration: 'none' }}
+                      style={{ fontWeight: 700, fontSize: 13.5, color: m.profiles?.nick_color ?? (role !== 'user' ? '#009eec' : '#eef2f8'), textDecoration: 'none' }}
                     >
                       {m.profiles?.username ?? 'Jogador'}
                     </Link>
