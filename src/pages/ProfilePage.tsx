@@ -65,6 +65,8 @@ export function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [frameId, setFrameId] = useState('none');
   const [liveNickColor, setLiveNickColor] = useState<string | null>(null);
+  const [profileBgUrl, setProfileBgUrl] = useState('');
+  const [profileBgOpacity, setProfileBgOpacity] = useState(88);
   const [cropState, setCropState] = useState<{ file: File; kind: 'avatar' | 'banner' } | null>(null);
   const [titleId, setTitleId] = useState('novato');
   const [shopFrames, setShopFrames] = useState<ShopItemRow[]>([]);
@@ -114,6 +116,8 @@ export function ProfilePage() {
       setAvatarUrl(typed.avatar_url ?? null);
       setFrameId(typed.frame_id ?? 'none');
       setTitleId(typed.title_id ?? 'novato');
+      setProfileBgUrl(typed.profile_bg_url ?? '');
+      setProfileBgOpacity(typed.profile_bg_opacity ?? 88);
 
       const invPromise = user && typed.id === user.id
         ? supabase.from('user_inventory').select('item_id').eq('user_id', typed.id)
@@ -218,8 +222,14 @@ export function ProfilePage() {
       return;
     }
 
+    const cleanBg = profileBgUrl.trim();
+    if (cleanBg && !cleanBg.startsWith('https://') && !cleanBg.startsWith('/')) {
+      setFeedback({ msg: 'Profile background URL must start with https:// or /', error: true });
+      return;
+    }
+
     setSaving(true);
-    const payload: Record<string, string | null> = {
+    const payload: Record<string, string | number | null> = {
       username: cleanUsername,
       bio: bio.trim(),
       banner_id: bannerId,
@@ -228,7 +238,9 @@ export function ProfilePage() {
       frame_id: frameId,
       title_id: titleId,
       roblox_username: robloxUsername.trim(),
-      discord_handle: discordHandle.trim()
+      discord_handle: discordHandle.trim(),
+      profile_bg_url: cleanBg || null,
+      profile_bg_opacity: Math.max(30, Math.min(100, profileBgOpacity))
     };
     let { error } = await supabase.from('profiles').update(payload).eq('id', profile.id);
     if (error && (error.message.includes('roblox_username') || error.message.includes('discord_handle'))) {
@@ -254,7 +266,9 @@ export function ProfilePage() {
       frame_id: frameId,
       title_id: titleId,
       roblox_username: robloxUsername.trim(),
-      discord_handle: discordHandle.trim()
+      discord_handle: discordHandle.trim(),
+      profile_bg_url: cleanBg || null,
+      profile_bg_opacity: Math.max(30, Math.min(100, profileBgOpacity))
     });
     setFeedback({ msg: hubT(lang, 'savedSuccess') });
     await refreshProfile();
@@ -634,6 +648,65 @@ export function ProfilePage() {
             }}
           />
 
+          {/* Steam-style Full-Page Profile Background */}
+          <div style={{ background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, padding: 14, display: 'grid', gap: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <strong style={{ fontSize: 13.5 }}>Full-Page Background (Steam-style)</strong>
+                <p style={{ margin: '2px 0 0', fontSize: 11.5, color: 'rgba(255,255,255,0.58)' }}>
+                  Paste a direct URL (.jpg, .png, .webp, .gif, .mp4, .webm) or choose a Wiki preset.
+                </p>
+              </div>
+              {profileBgUrl && (
+                <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => setProfileBgUrl('')}>
+                  Remove
+                </button>
+              )}
+            </div>
+
+            <input
+              className="hub-input"
+              placeholder="https://... (image, GIF or looping .mp4/.webm)"
+              value={profileBgUrl}
+              onChange={(e) => setProfileBgUrl(e.target.value)}
+            />
+
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {[
+                { label: 'Dawn Village', url: '/assets/banners/hero_town.jpg' },
+                { label: 'Night Camp', url: '/assets/banners/hero_camp.jpg' },
+                { label: 'Star Plaza', url: '/assets/banners/hero_plaza.jpg' },
+                { label: 'Summon Hall', url: '/assets/banners/hero_summon.jpg' },
+                { label: 'Heroes United', url: '/assets/banners/hero_group.jpg' }
+              ].map((pre) => (
+                <button
+                  key={pre.url}
+                  type="button"
+                  className={`hub-btn${profileBgUrl === pre.url ? ' hub-btn-primary' : ''}`}
+                  style={{ padding: '4px 10px', fontSize: 11.5 }}
+                  onClick={() => setProfileBgUrl(pre.url)}
+                >
+                  {pre.label}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)', whiteSpace: 'nowrap' }}>
+                Card opacity: <strong>{profileBgOpacity}%</strong>
+              </label>
+              <input
+                type="range"
+                min={35}
+                max={100}
+                step={1}
+                value={profileBgOpacity}
+                onChange={(e) => setProfileBgOpacity(Number(e.target.value))}
+                style={{ flex: 1, accentColor: '#009eec' }}
+              />
+            </div>
+          </div>
+
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="hub-btn" onClick={() => setTab('overview')}>
               <ArrowLeft size={15} /> {hubT(lang, 'closeEditor')}
@@ -657,7 +730,24 @@ export function ProfilePage() {
     );
   }
 
+  const activeBgUrl = profile.profile_bg_url?.trim() || '';
+  const isBgVideo = /\.(mp4|webm)(\?.*)?$/i.test(activeBgUrl);
+  const cardAlpha = Math.max(0.3, Math.min(1, (profile.profile_bg_opacity ?? 88) / 100));
+
   return (
+    <div
+      className={`hub-profile-steam-root${activeBgUrl ? ' has-bg' : ''}`}
+      style={{ ['--steam-card-alpha' as string]: String(cardAlpha) }}
+    >
+      {activeBgUrl && (
+        <div className="hub-profile-steam-bg" aria-hidden="true">
+          {isBgVideo ? (
+            <video src={activeBgUrl} autoPlay loop muted playsInline />
+          ) : (
+            <img src={activeBgUrl} alt="" />
+          )}
+        </div>
+      )}
     <div className="hub-content">
       {/* Header card with full-area banner behind avatar, name, bio, XP & handles */}
       <div className="hub-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
@@ -917,6 +1007,7 @@ export function ProfilePage() {
         targetType="profile_banner"
         onClose={() => setReportBannerOpen(false)}
       />
+    </div>
     </div>
   );
 }

@@ -75,6 +75,8 @@ export interface Profile {
   last_checkin_at?: string | null;
   nick_color?: string | null;
   nick_style?: 'solid' | 'gradient' | 'holographic' | null;
+  profile_bg_url?: string | null;
+  profile_bg_opacity?: number | null;
   banned_until?: string | null;
   ban_reason?: string;
   created_at: string;
@@ -172,6 +174,8 @@ export interface XpLeaderboardRow {
   title_id: string;
   nick_color?: string | null;
   nick_style?: 'solid' | 'gradient' | 'holographic' | null;
+  profile_bg_url?: string | null;
+  profile_bg_opacity?: number | null;
   coins?: number;
   streak_days?: number;
   total_xp: number;
