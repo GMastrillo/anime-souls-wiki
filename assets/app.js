@@ -2742,6 +2742,7 @@
         '<a href="#bg-sec-4" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-4\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc4) + '</a>' +
         '<a href="#bg-sec-5" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-5\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc5) + '</a>' +
         '<a href="#bg-sec-6" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-6\').scrollIntoView({behavior:\'smooth\'});return false;">' + esc(gTxt.toc6) + '</a>' +
+        '<a href="#bg-sec-7" class="pw-toc-link" onclick="document.getElementById(\'bg-sec-7\').scrollIntoView({behavior:\'smooth\'});return false;">' + (isPt ? '7. Atualização (Dez/2026)' : (ui.lang === 'es' ? '7. Actualización (Dic/2026)' : '7. New Updates (Dec 2026)')) + '</a>' +
       '</div>' +
 
       '<div class="pw-guide-article">' +
@@ -2818,6 +2819,46 @@
           '<div class="up-priority-grid" style="margin-bottom:18px">' + upHtml + '</div>' +
           '<h3 class="panel-title">' + esc(tr('beginnerTemplatesTitle')) + '</h3>' +
           '<div class="starter-templates-grid">' + templatesHtml + '</div>' +
+        '</section>' +
+
+        '<section class="spec-panel pw-guide-section" id="bg-sec-7">' +
+          '<h3 class="panel-title">' + (isPt
+            ? '7. O que mudou nas Últimas Atualizações (Natal & Infinite Dungeon)'
+            : (ui.lang === 'es'
+              ? '7. Novedades de las Últimas Actualizaciones (Navidad e Infinite Dungeon)'
+              : '7. Latest Update Changes (Christmas & Infinite Dungeon)')) + '</h3>' +
+          '<div class="pw-guide-callout" style="margin-bottom:12px">' + (isPt
+            ? 'A raridade mais alta agora se chama Monarch (antiga Unusual). Já são 179 heróis (+28 do Natal + Rikuto Divine em 24/12).'
+            : (ui.lang === 'es'
+              ? 'La rareza más alta ahora se llama Monarch (antes Unusual). Ya son 179 héroes (+28 de Navidad + Rikuto Divine).'
+              : 'The highest rarity is now named Monarch (formerly Unusual). Roster is now 179 heroes (+28 Christmas heroes + Rikuto Divine on Dec 24).')) + '</div>' +
+          '<ul class="pw-guide-list">' + (isPt ? [
+            'Infinite Dungeon (substitui Treasure Cavern): ondas infinitas sem limite diário de drops. A partir da Wave 1.000 não cai equipamento inicial e Prism Keys podem dropar.',
+            '4 Novos Elementos + Sinergia de Time: Wind, Earth, Electric e Cosmos (além de Magma e God, forte contra tudo). Times do mesmo elemento ganham até +11% HP e +10% ATK; 5 elementos diferentes também dão bônus forte. Funciona em Story, Tower, Boss Raid, Guild Raid e World Boss.',
+            'Abismo (Abyss): sem limite diário de Soulbind Fragments e Depth Drop a cada 6 horas. Após o Capítulo 20-50, basta passar o Abyss 400.',
+            'Aurora Fragments & Pink Star Reset: até 200 Aurora Fragments/dia em replays (a partir do Cap. 31+; antes era 60). Resetar estrelas rosa agora devolve 100% da Star Essence (não metade) + 100% dos Cores.',
+            'Co-op Boss & Extreme: não há mais regra de 80% de Sigil para Prism Key no Extreme; runs em loop agora dão loot completo e chance cheia de gear.',
+            'Runas & Bag: bolsa expande até 2.000 slots (400 Gems por +100) + Mass Salvage por raridade ou seleção múltipla.',
+            'Endgame novo: Capítulos 61–65 (The Masked Court: 3 times por fase, chefes Stage 50 exigem 4 times) e Torre 3001–4000 (The Hourglass Spire: corrida de DPS contra o tempo, rodando muito mais leve após o patch de 24/12).'
+          ] : ui.lang === 'es' ? [
+            'Infinite Dungeon (reemplaza Treasure Cavern): oleadas infinitas sin límite diario de drops. Desde Wave 1.000 no cae equipo inicial y pueden salir Prism Keys.',
+            '4 Nuevos Elementos + Sinergia: Wind, Earth, Electric y Cosmos (más Magma y God). Mismo elemento hasta +11% HP y +10% ATK; 5 elementos distintos también dan bono. Activo en Story, Tower, Boss Raid, Guild Raid y World Boss.',
+            'Abismo (Abyss): sin límite diario de Soulbind Fragments y Depth Drop cada 6 horas. Tras Cap. 20-50 solo necesitas Abyss 400.',
+            'Aurora Fragments y Pink Star Reset: hasta 200/día en replays (desde Cap. 31+). Resetear estrellas rosas devuelve 100% de Star Essence + 100% de Cores.',
+            'Co-op Boss y Extreme: sin regla de 80% Sigil para Prism Key; las runs en loop dan loot completo y chance completa de gear.',
+            'Runas: bolsa ampliable hasta 2.000 slots (400 Gems por +100) + Mass Salvage por rareza.',
+            'Nuevo Endgame: Capítulos 61–65 (The Masked Court: 3 equipos / jefes Stage 50 con 4 equipos) y Torre 3001–4000 (The Hourglass Spire: carrera de DPS).'
+          ] : [
+            'Infinite Dungeon (replaces Treasure Cavern): endless waves with NO daily drop limits. From Wave 1,000+ starter gear is gone and Prism Keys can drop.',
+            '4 New Elements + Team Synergy: Wind, Earth, Electric & Cosmos (plus Magma and God, strong vs every element). Matching elements grant up to +11% HP / +10% ATK; 5 different elements also grant a strong bonus. Active in Story, Tower, Boss Raid, Guild Raid & World Boss.',
+            'Abyss: NO daily limit on Soulbind Fragments and Depth drops every 6 hours (instead of once a day). After Chapter 20-50, you only need Abyss 400.',
+            'Aurora Fragments & Pink Star Reset: up to 200 Aurora Fragments/day from replays in every Chapter 31+ (was 60). Resetting pink stars now refunds 100% of Star Essence (not half) + 100% of Cores.',
+            'Co-op Boss & Extreme: no more 80% Sigil rule for the Prism Key in Extreme; looped Co-op Boss runs now give full loot and full gear chance.',
+            'Runes Bag & Mass Salvage: Rune bag expands up to 2,000 slots (400 Gems per +100) + mass salvage by selection or full rarity.',
+            'New Endgame: Chapters 61–65 (The Masked Court: 3-team stages & 4-team Stage 50 bosses) and Tower 3001–4000 (The Hourglass Spire: timed DPS race, smoothed in the Dec 24 patch).'
+          ]).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+          '<div class="field-label" style="margin:14px 0 8px">' + (isPt ? 'Novos destaques de Natal (Monarch / Secret)' : (ui.lang === 'es' ? 'Nuevos destacados de Navidad (Monarch / Secret)' : 'New Christmas Highlights (Monarch / Secret)')) + '</div>' +
+          '<div class="tier-chips-grid">' + ['Solvane', 'Mister Hallow', 'Velkiros', 'Aeonar', 'Karneth', 'Sister Amabel', 'Madaro', 'Shigaru', 'Sir Galvane'].map(heroChipByName).join('') + '</div>' +
         '</section>' +
       '</div>';
   }
