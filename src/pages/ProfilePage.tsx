@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
+  ArrowLeft,
   Award,
   Check,
   Copy,
@@ -8,12 +9,14 @@ import {
   Gamepad2,
   Image as ImageIcon,
   MessageSquare,
+  Search,
   Shield,
   Sparkles,
   ThumbsUp,
   Upload
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import { ProfileDashboardWidgets } from '../components/ProfileDashboardWidgets';
 import { ReportModal } from '../components/ReportModal';
 import {
@@ -34,14 +37,14 @@ import {
   PROFILE_TITLES,
   UPLOAD_MIN_XP
 } from '../data/wikiData';
-import type { CommunityPostRow, Profile, TierListRow } from '../types/wiki';
+import type { CommunityPostRow, Profile, ShopItemRow, TierListRow } from '../types/wiki';
 
 type ProfileTab = 'overview' | 'tiers' | 'posts' | 'customize';
 
 export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const navigate = useNavigate();
-  const { user, profile: myProfile, refreshProfile, openAuthModal } = useAuth();
+  const { user, profile: myProfile, isStaff, refreshProfile, openAuthModal } = useAuth();
   const { lang } = useLang();
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -59,6 +62,9 @@ export function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [frameId, setFrameId] = useState('none');
   const [titleId, setTitleId] = useState('novato');
+  const [shopFrames, setShopFrames] = useState<ShopItemRow[]>([]);
+  const [ownedFrameIds, setOwnedFrameIds] = useState<Set<string>>(new Set());
+  const [frameQuery, setFrameQuery] = useState('');
   const [heroAvatarQuery, setHeroAvatarQuery] = useState('');
   const [uploadingKind, setUploadingKind] = useState<'avatar' | 'banner' | null>(null);
   const [reportBannerOpen, setReportBannerOpen] = useState(false);
@@ -104,26 +110,43 @@ export function ProfilePage() {
       setFrameId(typed.frame_id ?? 'none');
       setTitleId(typed.title_id ?? 'novato');
 
-      const [tlRes, postRes] = await Promise.all([
+      const invPromise = user && typed.id === user.id
+        ? supabase.from('user_inventory').select('item_id').eq('user_id', typed.id)
+        : Promise.resolve({ data: [] as { item_id: string }[] });
+
+      const [tlRes, postRes, frameRes, invRes] = await Promise.all([
         supabase.from('tier_lists').select('*').eq('user_id', typed.id).order('created_at', { ascending: false }),
-        supabase.from('community_posts').select('*').eq('user_id', typed.id).order('created_at', { ascending: false })
+        supabase.from('community_posts').select('*').eq('user_id', typed.id).order('created_at', { ascending: false }),
+        supabase.from('shop_items').select('*').eq('category', 'frame').eq('is_active', true).order('sort_order', { ascending: true }),
+        invPromise
       ]);
 
       if (!active) return;
       setTierLists((tlRes.data ?? []) as TierListRow[]);
       setPosts((postRes.data ?? []) as CommunityPostRow[]);
+      setShopFrames((frameRes.data ?? []) as ShopItemRow[]);
+      setOwnedFrameIds(new Set(((invRes.data ?? []) as { item_id: string }[]).map((x) => x.item_id)));
       setLoading(false);
     }
 
     void load();
     return () => { active = false; };
-  }, [username, myProfile]);
+  }, [username, myProfile, user]);
 
   const avatarHeroMatches = useMemo(() => {
     const q = heroAvatarQuery.trim().toLowerCase();
     if (!q) return HEROES.slice(0, 14);
     return HEROES.filter((h) => h.name.toLowerCase().includes(q)).slice(0, 14);
   }, [heroAvatarQuery]);
+
+  const shopFrameMap = useMemo(
+    () => new Map(shopFrames.map((f) => [f.id, f])),
+    [shopFrames]
+  );
+
+  useEffect(() => {
+    if (tab === 'customize') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [tab]);
 
   async function handleCopy(key: string, val: string) {
     await navigator.clipboard.writeText(val);
@@ -259,6 +282,7 @@ export function ProfilePage() {
   const rank = computeRank(profile.xp);
   const bannerPreset = PROFILE_BANNERS.find((b) => b.id === activeBannerId) ?? PROFILE_BANNERS[0];
   const framePreset = PROFILE_FRAMES.find((f) => f.id === activeFrameId) ?? PROFILE_FRAMES[0];
+  const activeShopFrame = activeFrameId ? shopFrameMap.get(activeFrameId) : undefined;
   const equippedTitle = getTitleOption(activeTitleId);
 
   const bannerBg = activeCustomBanner
@@ -272,7 +296,282 @@ export function ProfilePage() {
   if (posts.length >= 3) badges.push(hubT(lang, 'badgeMentor'));
   if (profile.reputation >= 25) badges.push(hubT(lang, 'badgeHighlight'));
 
+  function frameName(item: ShopItemRow): string {
+    return lang === 'pt' ? item.name_pt : lang === 'es' ? item.name_es : item.name_en;
+  }
+
   const locale = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en-US';
+
+  if (isEditing) {
+    const q = frameQuery.trim().toLowerCase();
+    const availableShopFrames = shopFrames.filter((f) => isStaff || ownedFrameIds.has(f.id) || frameId === f.id);
+    const matchedShopFrames = availableShopFrames.filter((f) =>
+      !q || [f.name_en, f.name_pt, f.name_es, f.id].some((v) => (v ?? '').toLowerCase().includes(q))
+    );
+    const matchedLegacyFrames = PROFILE_FRAMES.filter((f) =>
+      !q || f.id.toLowerCase().includes(q) || hubT(lang, f.labelKey).toLowerCase().includes(q)
+    );
+    const totalAvailableFrames = availableShopFrames.length + PROFILE_FRAMES.length;
+    const previewAvatar = avatarUrl ?? '/portraits/001.jpg';
+
+    return (
+      <div className="hub-content">
+        <div
+          className="hub-card"
+          style={{
+            padding: '14px 18px',
+            marginBottom: 16,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
+            borderTop: '3px solid #009eec'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Sparkles size={20} color="#009eec" />
+            <div>
+              <h1 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>{hubT(lang, 'customizeProfile')}</h1>
+              <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'customizeSub')}</p>
+            </div>
+          </div>
+          <button type="button" className="hub-btn" onClick={() => setTab('overview')}>
+            <ArrowLeft size={15} /> {hubT(lang, 'closeEditor')}
+          </button>
+        </div>
+
+        <div className="hub-card" style={{ display: 'grid', gap: 18 }}>
+          {feedback && (
+            <div
+              className="hub-banner-notice"
+              style={{
+                margin: 0,
+                borderColor: feedback.error ? '#ef4444' : '#34d399',
+                color: feedback.error ? '#fecaca' : '#a7f3d0',
+                background: feedback.error ? 'rgba(239,68,68,0.14)' : 'rgba(52,211,153,0.14)'
+              }}
+            >
+              {feedback.msg}
+            </div>
+          )}
+
+          <div>
+            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'usernameLabel')}</label>
+            <input className="hub-input" maxLength={24} value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={hubT(lang, 'usernamePh')} />
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+            <div>
+              <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'robloxLabel')}</label>
+              <input className="hub-input" maxLength={40} value={robloxUsername} onChange={(e) => setRobloxUsername(e.target.value)} placeholder={hubT(lang, 'robloxPh')} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'discordLabel')}</label>
+              <input className="hub-input" maxLength={40} value={discordHandle} onChange={(e) => setDiscordHandle(e.target.value)} placeholder={hubT(lang, 'discordPh')} />
+            </div>
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bioLabel')}</label>
+            <input className="hub-input" maxLength={240} value={bio} onChange={(e) => setBio(e.target.value)} placeholder={hubT(lang, 'bioPh')} />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 6, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'titleLabel')}</label>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {PROFILE_TITLES.map((t) => {
+                const locked = (t.staffOnly && profile.role === 'user') || (profile.xp < t.minXp && profile.role === 'user');
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    disabled={locked}
+                    onClick={() => setTitleId(t.id)}
+                    className="hub-btn"
+                    style={{ borderColor: titleId === t.id ? '#009eec' : undefined, color: t.color, opacity: locked ? 0.45 : 1, padding: '6px 10px', fontSize: 12.5 }}
+                  >
+                    {hubT(lang, t.labelKey)} {locked ? (t.staffOnly ? '(Staff)' : `(${t.minXp} XP)`) : ''}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'avatarLabel')}</label>
+              <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
+                <Upload size={14} /> {uploadingKind === 'avatar' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadAvatarBtn') : hubT(lang, 'uploadLocked')}
+                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('avatar', f); }} />
+              </label>
+            </div>
+            <input className="hub-input" placeholder={hubT(lang, 'avatarSearchPh')} value={heroAvatarQuery} onChange={(e) => setHeroAvatarQuery(e.target.value)} style={{ marginBottom: 8 }} />
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {avatarHeroMatches.map((h) => (
+                <button
+                  key={h.id}
+                  type="button"
+                  onClick={() => setAvatarUrl(h.portrait)}
+                  style={{ padding: 2, borderRadius: 2, border: avatarUrl === h.portrait ? '2px solid #009eec' : '1px solid #33343a', background: 'transparent', cursor: 'pointer' }}
+                  title={h.name}
+                >
+                  <img src={h.portrait} alt={h.name} style={{ width: 42, height: 42, objectFit: 'cover', display: 'block' }} />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bannerLabel')}</label>
+              <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
+                <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('banner', f); }} />
+              </label>
+            </div>
+            <p style={{ margin: '0 0 10px', fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>{hubT(lang, 'bannerUploadHint')}</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
+              {PROFILE_BANNERS.map((b) => {
+                const locked = profile.xp < b.minXp && profile.role === 'user';
+                const selected = !customBannerUrl && bannerId === b.id;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    disabled={locked}
+                    onClick={() => { setBannerId(b.id); setCustomBannerUrl(null); }}
+                    style={{
+                      padding: 0,
+                      overflow: 'hidden',
+                      border: selected ? '2px solid #009eec' : '1px solid #33343a',
+                      background: '#1c1d21',
+                      color: '#fff',
+                      cursor: locked ? 'not-allowed' : 'pointer',
+                      opacity: locked ? 0.45 : 1,
+                      borderRadius: 2,
+                      textAlign: 'left'
+                    }}
+                  >
+                    <div style={{ height: 48, background: b.previewStyle }} />
+                    <div style={{ padding: '6px 8px', fontSize: 12, fontWeight: 700 }}>
+                      {hubT(lang, b.labelKey)} {locked ? `(${b.minXp} XP)` : ''}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+              <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'frameLabel')}</label>
+              <span style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>
+                {hubT(lang, 'framesAvailable')}: {totalAvailableFrames}
+              </span>
+            </div>
+            <div style={{ position: 'relative', marginBottom: 8 }}>
+              <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.45)' }} />
+              <input
+                className="hub-input"
+                style={{ paddingLeft: 31 }}
+                placeholder={hubT(lang, 'frameSearchPh')}
+                value={frameQuery}
+                onChange={(e) => setFrameQuery(e.target.value)}
+              />
+            </div>
+            <div className="hub-frame-scroll">
+              {matchedLegacyFrames.length + matchedShopFrames.length === 0 ? (
+                <p style={{ margin: 0, padding: 12, fontSize: 12.5, color: 'rgba(255,255,255,0.55)' }}>{hubT(lang, 'noFramesFound')}</p>
+              ) : (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(132px, 1fr))', gap: 8 }}>
+                  {matchedLegacyFrames.map((f) => {
+                    const locked = profile.xp < f.minXp && profile.role === 'user';
+                    const selected = frameId === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => setFrameId(f.id)}
+                        title={hubT(lang, f.labelKey)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          padding: '6px 8px',
+                          borderRadius: 2,
+                          background: selected ? 'rgba(0,158,236,0.14)' : '#23242a',
+                          border: `1px solid ${selected ? '#009eec' : '#33343a'}`,
+                          color: '#fff',
+                          cursor: locked ? 'not-allowed' : 'pointer',
+                          opacity: locked ? 0.45 : 1,
+                          textAlign: 'left',
+                          minWidth: 0
+                        }}
+                      >
+                        <AvatarWithFrame src={previewAvatar} alt="" size={34} frameId={f.id} previewValue={f.previewStyle} />
+                        <span style={{ minWidth: 0, flex: 1, fontSize: 11.5, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {hubT(lang, f.labelKey)}{locked ? ` (${f.minXp} XP)` : ''}
+                        </span>
+                        {selected && <Check size={13} color="#009eec" style={{ flexShrink: 0 }} />}
+                      </button>
+                    );
+                  })}
+
+                  {matchedShopFrames.map((item) => {
+                    const selected = frameId === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setFrameId(item.id)}
+                        title={frameName(item)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          padding: '6px 8px',
+                          borderRadius: 2,
+                          background: selected ? 'rgba(0,158,236,0.14)' : '#23242a',
+                          border: `1px solid ${selected ? '#009eec' : '#33343a'}`,
+                          color: '#fff',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          minWidth: 0
+                        }}
+                      >
+                        <AvatarWithFrame src={previewAvatar} alt="" size={34} previewValue={item.preview_value} />
+                        <span style={{ minWidth: 0, flex: 1 }}>
+                          <span style={{ display: 'block', fontSize: 11.5, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {frameName(item)}
+                          </span>
+                          <span style={{ display: 'block', fontSize: 9.5, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)' }}>
+                            {item.rarity}
+                          </span>
+                        </span>
+                        {selected && <Check size={13} color="#009eec" style={{ flexShrink: 0 }} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <p style={{ margin: '6px 0 0', fontSize: 11.5, color: 'rgba(255,255,255,0.45)' }}>{hubT(lang, 'framesScrollHint')}</p>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="hub-btn" onClick={() => setTab('overview')}>
+              <ArrowLeft size={15} /> {hubT(lang, 'closeEditor')}
+            </button>
+            <button type="button" className="hub-btn hub-btn-primary" disabled={saving} onClick={() => void saveCustomization()}>
+              <Check size={16} /> {saving ? hubT(lang, 'saving') : hubT(lang, 'saveProfile')}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="hub-content">
@@ -322,25 +621,21 @@ export function ProfilePage() {
         >
           <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
             <div style={{ position: 'relative', marginTop: -52, flexShrink: 0 }}>
-              <img
-                src={activeAvatar}
-                alt={profile.username}
-                style={{
-                  width: 104,
-                  height: 104,
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: framePreset.previewStyle,
-                  background: '#1c1d21',
-                  display: 'block',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.55)'
-                }}
-              />
+              <div style={{ filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.5))' }}>
+                <AvatarWithFrame
+                  src={activeAvatar}
+                  alt={profile.username}
+                  size={104}
+                  frameId={activeFrameId}
+                  previewValue={activeShopFrame ? activeShopFrame.preview_value : framePreset.previewStyle}
+                />
+              </div>
               <span
                 style={{
                   position: 'absolute',
                   bottom: 2,
                   right: 2,
+                  zIndex: 4,
                   minWidth: 28,
                   height: 28,
                   padding: '0 6px',
@@ -477,160 +772,6 @@ export function ProfilePage() {
           <strong style={{ fontSize: 22 }}>{posts.length}</strong>
         </div>
       </div>
-
-      {/* Tab Content */}
-      {tab === 'customize' && isOwnProfile && (
-        <div className="hub-card" style={{ display: 'grid', gap: 18, marginBottom: 18 }}>
-          {feedback && (
-            <div
-              className="hub-banner-notice"
-              style={{
-                margin: 0,
-                borderColor: feedback.error ? '#ef4444' : '#34d399',
-                color: feedback.error ? '#fecaca' : '#a7f3d0',
-                background: feedback.error ? 'rgba(239,68,68,0.14)' : 'rgba(52,211,153,0.14)'
-              }}
-            >
-              {feedback.msg}
-            </div>
-          )}
-
-          <div>
-            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'usernameLabel')}</label>
-            <input className="hub-input" maxLength={24} value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={hubT(lang, 'usernamePh')} />
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'robloxLabel')}</label>
-              <input className="hub-input" maxLength={40} value={robloxUsername} onChange={(e) => setRobloxUsername(e.target.value)} placeholder={hubT(lang, 'robloxPh')} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'discordLabel')}</label>
-              <input className="hub-input" maxLength={40} value={discordHandle} onChange={(e) => setDiscordHandle(e.target.value)} placeholder={hubT(lang, 'discordPh')} />
-            </div>
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bioLabel')}</label>
-            <input className="hub-input" maxLength={240} value={bio} onChange={(e) => setBio(e.target.value)} placeholder={hubT(lang, 'bioPh')} />
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 6, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'titleLabel')}</label>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {PROFILE_TITLES.map((t) => {
-                const locked = (t.staffOnly && profile.role === 'user') || (profile.xp < t.minXp && profile.role === 'user');
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    disabled={locked}
-                    onClick={() => setTitleId(t.id)}
-                    className="hub-btn"
-                    style={{ borderColor: titleId === t.id ? '#009eec' : undefined, color: t.color, opacity: locked ? 0.45 : 1, padding: '6px 10px', fontSize: 12.5 }}
-                  >
-                    {hubT(lang, t.labelKey)} {locked ? (t.staffOnly ? '(Staff)' : `(${t.minXp} XP)`) : ''}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
-              <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'avatarLabel')}</label>
-              <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
-                <Upload size={14} /> {uploadingKind === 'avatar' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadAvatarBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('avatar', f); }} />
-              </label>
-            </div>
-            <input className="hub-input" placeholder={hubT(lang, 'avatarSearchPh')} value={heroAvatarQuery} onChange={(e) => setHeroAvatarQuery(e.target.value)} style={{ marginBottom: 8 }} />
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {avatarHeroMatches.map((h) => (
-                <button
-                  key={h.id}
-                  type="button"
-                  onClick={() => setAvatarUrl(h.portrait)}
-                  style={{ padding: 2, borderRadius: 2, border: avatarUrl === h.portrait ? '2px solid #009eec' : '1px solid #33343a', background: 'transparent', cursor: 'pointer' }}
-                  title={h.name}
-                >
-                  <img src={h.portrait} alt={h.name} style={{ width: 42, height: 42, objectFit: 'cover', display: 'block' }} />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
-              <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bannerLabel')}</label>
-              <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
-                <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('banner', f); }} />
-              </label>
-            </div>
-            <p style={{ margin: '0 0 10px', fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>{hubT(lang, 'bannerUploadHint')}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
-              {PROFILE_BANNERS.map((b) => {
-                const locked = profile.xp < b.minXp && profile.role === 'user';
-                const selected = !customBannerUrl && bannerId === b.id;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    disabled={locked}
-                    onClick={() => { setBannerId(b.id); setCustomBannerUrl(null); }}
-                    style={{
-                      padding: 0,
-                      overflow: 'hidden',
-                      border: selected ? '2px solid #009eec' : '1px solid #33343a',
-                      background: '#1c1d21',
-                      color: '#fff',
-                      cursor: locked ? 'not-allowed' : 'pointer',
-                      opacity: locked ? 0.45 : 1,
-                      borderRadius: 2,
-                      textAlign: 'left'
-                    }}
-                  >
-                    <div style={{ height: 48, background: b.previewStyle }} />
-                    <div style={{ padding: '6px 8px', fontSize: 12, fontWeight: 700 }}>
-                      {hubT(lang, b.labelKey)} {locked ? `(${b.minXp} XP)` : ''}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 6, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'frameLabel')}</label>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {PROFILE_FRAMES.map((f) => {
-                const locked = profile.xp < f.minXp && profile.role === 'user';
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    disabled={locked}
-                    onClick={() => setFrameId(f.id)}
-                    className="hub-btn"
-                    style={{ borderColor: frameId === f.id ? '#009eec' : undefined, opacity: locked ? 0.45 : 1, padding: '6px 10px', fontSize: 12.5 }}
-                  >
-                    <span style={{ width: 16, height: 16, borderRadius: '50%', border: f.previewStyle, display: 'inline-block' }} />
-                    {hubT(lang, f.labelKey)} {locked ? `(${f.minXp} XP)` : ''}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button type="button" className="hub-btn hub-btn-primary" disabled={saving} onClick={() => void saveCustomization()}>
-              <Check size={16} /> {saving ? hubT(lang, 'saving') : hubT(lang, 'saveProfile')}
-            </button>
-          </div>
-        </div>
-      )}
 
       {(tab === 'overview' || tab === 'tiers') && (
         <section className="hub-card" style={{ marginBottom: 18 }}>
