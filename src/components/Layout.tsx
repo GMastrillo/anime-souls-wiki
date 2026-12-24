@@ -46,6 +46,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     members: 'Members',
     ranking: 'XP Ranking',
     shop: 'Soul Shop',
+    achievements: 'Achievements',
     admin: 'Admin Panel',
     codex: 'Hero Codex',
     prism: 'Prism Chest',
@@ -77,6 +78,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     members: 'Membros',
     ranking: 'Ranking XP',
     shop: 'Soul Shop',
+    achievements: 'Conquistas',
     admin: 'Painel ADM',
     codex: 'Codex de Heróis',
     prism: 'Baú Prisma',
@@ -108,6 +110,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     members: 'Miembros',
     ranking: 'Ranking XP',
     shop: 'Soul Shop',
+    achievements: 'Logros',
     admin: 'Panel ADM',
     codex: 'Códice de Héroes',
     prism: 'Cofre Prisma',
@@ -284,6 +287,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/membros" className="hub-nav-link" onClick={closeSidebar}><UserCheck size={16} /> {t.members}</NavLink>
           <NavLink to="/ranking" className="hub-nav-link" onClick={closeSidebar}><Trophy size={16} /> {t.ranking}</NavLink>
           <NavLink to="/loja" className="hub-nav-link" onClick={closeSidebar}><ShoppingBag size={16} /> {t.shop}</NavLink>
+          <NavLink to="/conquistas" className="hub-nav-link" onClick={closeSidebar}><Award size={16} /> {t.achievements}</NavLink>
           {isStaff && (
             <NavLink to="/admin" className="hub-nav-link" style={{ color: '#009eec' }} onClick={closeSidebar}>
               <Shield size={16} /> {t.admin}

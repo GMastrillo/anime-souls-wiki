@@ -13,6 +13,7 @@ import {
   Upload
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { ProfileDashboardWidgets } from '../components/ProfileDashboardWidgets';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
@@ -405,6 +406,9 @@ export function ProfilePage() {
           ))}
         </div>
       </div>
+
+      {/* Lote 2 & 3 Dashboard: XP Bar, 4 Stat Tiles, Checklist, Weekly Quests, Almost There */}
+      <ProfileDashboardWidgets userId={profile.id} isOwnProfile={isOwnProfile} />
 
       {/* Mini Stats Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 18 }}>
