@@ -358,6 +358,64 @@ export function ProfilePage() {
             </div>
           )}
 
+          {/* Live Profile Preview (sticky while editing) */}
+          <div
+            style={{
+              position: 'sticky',
+              top: 66,
+              zIndex: 15,
+              border: '1px solid #33343a',
+              borderRadius: 2,
+              overflow: 'hidden',
+              background: '#1c1d21',
+              boxShadow: '0 10px 28px rgba(0,0,0,0.55)'
+            }}
+          >
+            <div style={{ height: 112, background: bannerBg, position: 'relative' }}>
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.06) 0%, rgba(28,29,33,0.92) 100%)' }} />
+              <span style={{ position: 'absolute', top: 8, left: 10, fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', background: 'rgba(0,0,0,0.65)', color: '#009eec', padding: '2px 7px', borderRadius: 2 }}>
+                Live Preview
+              </span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '0 16px 14px', marginTop: -36, position: 'relative', zIndex: 2, flexWrap: 'wrap' }}>
+              <div style={{ position: 'relative', flexShrink: 0 }}>
+                <AvatarWithFrame
+                  src={previewAvatar}
+                  alt={editUsername || profile.username}
+                  size={74}
+                  frameId={frameId}
+                  previewValue={activeShopFrame ? activeShopFrame.preview_value : framePreset.previewStyle}
+                />
+                <span style={{ position: 'absolute', bottom: 0, right: 0, zIndex: 4, width: 24, height: 24, borderRadius: '50%', background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #1c1d21' }}>
+                  {rank.level}
+                </span>
+              </div>
+              <div style={{ paddingTop: 22, minWidth: 0, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
+                  <strong style={{ fontSize: 19 }}>
+                    <StyledName name={editUsername.trim() || profile.username} nickColor={profile.nick_color} />
+                  </strong>
+                  <span style={{ background: rank.color, color: '#111318', fontWeight: 900, fontSize: 10.5, padding: '1px 7px', borderRadius: 2 }}>
+                    {hubT(lang, 'levelShort')} {rank.level} · {hubT(lang, rank.titleKey)}
+                  </span>
+                  <span style={{ background: 'rgba(255,255,255,0.08)', color: equippedTitle.color, fontWeight: 800, fontSize: 10.5, padding: '1px 7px', borderRadius: 2 }}>
+                    {hubT(lang, equippedTitle.labelKey)}
+                  </span>
+                  {profile.role !== 'user' && (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, background: 'rgba(0,158,236,0.18)', color: '#009eec', padding: '1px 6px', borderRadius: 2, fontSize: 10.5, fontWeight: 800 }}>
+                      <Shield size={11} /> {profile.role.toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                {(bio || profile.bio) && (
+                  <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'rgba(255,255,255,0.72)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {bio || profile.bio}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div>
             <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'usernameLabel')}</label>
             <input className="hub-input" maxLength={24} value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={hubT(lang, 'usernamePh')} />
