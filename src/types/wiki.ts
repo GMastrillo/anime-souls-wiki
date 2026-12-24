@@ -70,9 +70,29 @@ export interface Profile {
   bio: string;
   roblox_username?: string;
   discord_handle?: string;
+  coins?: number;
+  streak_days?: number;
+  last_checkin_at?: string | null;
+  nick_color?: string | null;
   banned_until?: string | null;
   ban_reason?: string;
   created_at: string;
+}
+
+export type ShopCategory = 'frame' | 'banner' | 'title' | 'nick_color';
+export type ShopRarity = 'rare' | 'epic' | 'mythic' | 'divine' | 'monarch';
+
+export interface ShopItemRow {
+  id: string;
+  category: ShopCategory;
+  name_en: string;
+  name_pt: string;
+  name_es: string;
+  rarity: ShopRarity;
+  price: number;
+  preview_value: string;
+  is_active: boolean;
+  sort_order: number;
 }
 
 export interface SiteAnnouncementRow {
@@ -149,6 +169,9 @@ export interface XpLeaderboardRow {
   role: UserRole;
   frame_id: string;
   title_id: string;
+  nick_color?: string | null;
+  coins?: number;
+  streak_days?: number;
   total_xp: number;
   period_xp: number;
   reputation: number;

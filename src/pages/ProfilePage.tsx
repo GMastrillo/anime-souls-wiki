@@ -311,7 +311,7 @@ export function ProfilePage() {
 
             <div style={{ paddingTop: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: 25 }}>{profile.username}</h1>
+                <h1 style={{ margin: 0, fontSize: 25, color: profile.nick_color ?? '#fff' }}>{profile.username}</h1>
                 <span style={{ background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11.5, padding: '2px 9px', borderRadius: 2 }}>
                   {hubT(lang, 'levelShort')} {rank.level} · {hubT(lang, rank.titleKey)}
                 </span>

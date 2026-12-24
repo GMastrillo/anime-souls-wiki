@@ -10,6 +10,7 @@ import { TierListDetailPage } from './pages/TierListDetailPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { MembersPage } from './pages/MembersPage';
 import { RankingPage } from './pages/RankingPage';
+import { ShopPage } from './pages/ShopPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
 import { LegacyWikiPage } from './pages/LegacyWikiPage';
@@ -55,6 +56,7 @@ export function App() {
               <Route path="/comunidade" element={<CommunityPage />} />
               <Route path="/membros" element={<MembersPage />} />
               <Route path="/ranking" element={<RankingPage />} />
+              <Route path="/loja" element={<ShopPage />} />
               <Route path="/perfil/:username" element={<ProfilePage />} />
               <Route path="/admin" element={<AdminPage />} />
 

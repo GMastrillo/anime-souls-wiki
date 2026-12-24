@@ -161,14 +161,20 @@ export const POST_TYPE_STYLES: Record<PostType, { labelKey: string; color: strin
 
 export const LEVEL_MILESTONES: LevelMilestone[] = [
   { level: 1, minXp: 0, titleKey: 'lvl1', color: '#8fa3bf' },
-  { level: 2, minXp: 10, titleKey: 'lvl2', color: '#60a5fa' },
-  { level: 3, minXp: 20, titleKey: 'lvl3', color: '#009eec' },
-  { level: 4, minXp: 40, titleKey: 'lvl4', color: '#34d399' },
-  { level: 5, minXp: 80, titleKey: 'lvl5', color: '#a855f7' },
-  { level: 6, minXp: 160, titleKey: 'lvl6', color: '#f59e0b' },
-  { level: 7, minXp: 320, titleKey: 'lvl7', color: '#fb7185' },
-  { level: 8, minXp: 640, titleKey: 'lvl8', color: '#f5c451' },
-  { level: 9, minXp: 1280, titleKey: 'lvl9', color: '#ff4d8d' }
+  { level: 2, minXp: 40, titleKey: 'lvl2', color: '#60a5fa' },
+  { level: 3, minXp: 100, titleKey: 'lvl3', color: '#009eec' },
+  { level: 4, minXp: 180, titleKey: 'lvl4', color: '#34d399' },
+  { level: 5, minXp: 290, titleKey: 'lvl5', color: '#a855f7' },
+  { level: 6, minXp: 430, titleKey: 'lvl6', color: '#f59e0b' },
+  { level: 7, minXp: 610, titleKey: 'lvl7', color: '#fb7185' },
+  { level: 8, minXp: 840, titleKey: 'lvl8', color: '#f5c451' },
+  { level: 9, minXp: 1120, titleKey: 'lvl9', color: '#fb923c' },
+  { level: 10, minXp: 1460, titleKey: 'lvl6', color: '#38bdf8' },
+  { level: 11, minXp: 1870, titleKey: 'lvl7', color: '#818cf8' },
+  { level: 12, minXp: 2360, titleKey: 'lvl8', color: '#c084fc' },
+  { level: 13, minXp: 2940, titleKey: 'lvl8', color: '#f472b6' },
+  { level: 14, minXp: 3620, titleKey: 'lvl9', color: '#fbbf24' },
+  { level: 15, minXp: 4400, titleKey: 'lvl9', color: '#ff4d8d' }
 ];
 
 export const PROFILE_BANNERS: CosmeticOption[] = [
@@ -187,7 +193,13 @@ export const PROFILE_FRAMES: CosmeticOption[] = [
   { id: 'gold', labelKey: 'frameGold', previewStyle: '3px solid #f5c451', minXp: 20 },
   { id: 'secret', labelKey: 'frameSecret', previewStyle: '3px solid #ff4d6d', minXp: 80 },
   { id: 'eclipse', labelKey: 'frameEclipse', previewStyle: '3px solid #c77dff', minXp: 160 },
-  { id: 'monarch', labelKey: 'frameMonarch', previewStyle: '3px solid #009eec', minXp: 640 }
+  { id: 'monarch', labelKey: 'frameMonarch', previewStyle: '3px solid #009eec', minXp: 640 },
+  // Soul Shop frames
+  { id: 'frame_cyan', labelKey: 'frameCyan', previewStyle: '3px solid #009eec', minXp: 0 },
+  { id: 'frame_crimson', labelKey: 'frameCrimson', previewStyle: '3px solid #ef4444', minXp: 0 },
+  { id: 'frame_aurora', labelKey: 'frameAurora', previewStyle: '3px solid #38bdf8', minXp: 0 },
+  { id: 'frame_solar', labelKey: 'frameSolar', previewStyle: '3px solid #f5c451', minXp: 0 },
+  { id: 'frame_monarch', labelKey: 'frameMonarchShop', previewStyle: '3px solid #c084fc', minXp: 0 }
 ];
 
 export const PROFILE_TITLES: TitleOption[] = [
@@ -198,7 +210,13 @@ export const PROFILE_TITLES: TitleOption[] = [
   { id: 'mestre_torre', labelKey: 'titleTowerMaster', color: '#f5c451', minXp: 320 },
   { id: 'monarch_wiki', labelKey: 'titleMonarchWiki', color: '#ff4d8d', minXp: 640 },
   { id: 'goat', labelKey: 'titleGoat', color: '#fde047', minXp: 1280 },
-  { id: 'staff', labelKey: 'titleStaff', color: '#009eec', minXp: 0, staffOnly: true }
+  { id: 'staff', labelKey: 'titleStaff', color: '#009eec', minXp: 0, staffOnly: true },
+  // Soul Shop titles
+  { id: 'title_strategist', labelKey: 'titleEstrategista', color: '#38bdf8', minXp: 0 },
+  { id: 'title_tower_climber', labelKey: 'titleTowerMaster', color: '#fb923c', minXp: 0 },
+  { id: 'title_theorycrafter', labelKey: 'titleVeterano', color: '#c084fc', minXp: 0 },
+  { id: 'title_boss_slayer', labelKey: 'titleBossHunter', color: '#f5c451', minXp: 0 },
+  { id: 'title_wiki_monarch', labelKey: 'titleMonarchWiki', color: '#fde047', minXp: 0 }
 ];
 
 export function getTitleOption(titleId: string | undefined): TitleOption {

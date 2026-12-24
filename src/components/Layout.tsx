@@ -17,6 +17,7 @@ import {
   MessageSquare,
   Scale,
   Shield,
+  ShoppingBag,
   Sparkles,
   Trophy,
   User as UserIcon,
@@ -44,6 +45,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     communityTiers: 'Community Tiers',
     members: 'Members',
     ranking: 'XP Ranking',
+    shop: 'Soul Shop',
     admin: 'Admin Panel',
     codex: 'Hero Codex',
     prism: 'Prism Chest',
@@ -74,6 +76,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     communityTiers: 'Tier Lists da Comunidade',
     members: 'Membros',
     ranking: 'Ranking XP',
+    shop: 'Soul Shop',
     admin: 'Painel ADM',
     codex: 'Codex de Heróis',
     prism: 'Baú Prisma',
@@ -104,6 +107,7 @@ const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
     communityTiers: 'Tier Lists Comunidad',
     members: 'Miembros',
     ranking: 'Ranking XP',
+    shop: 'Soul Shop',
     admin: 'Panel ADM',
     codex: 'Códice de Héroes',
     prism: 'Cofre Prisma',
@@ -279,6 +283,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/tier-lists" className="hub-nav-link" onClick={closeSidebar}><Award size={16} /> {t.communityTiers}</NavLink>
           <NavLink to="/membros" className="hub-nav-link" onClick={closeSidebar}><UserCheck size={16} /> {t.members}</NavLink>
           <NavLink to="/ranking" className="hub-nav-link" onClick={closeSidebar}><Trophy size={16} /> {t.ranking}</NavLink>
+          <NavLink to="/loja" className="hub-nav-link" onClick={closeSidebar}><ShoppingBag size={16} /> {t.shop}</NavLink>
           {isStaff && (
             <NavLink to="/admin" className="hub-nav-link" style={{ color: '#009eec' }} onClick={closeSidebar}>
               <Shield size={16} /> {t.admin}
