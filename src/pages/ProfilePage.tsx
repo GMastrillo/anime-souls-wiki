@@ -63,6 +63,7 @@ export function ProfilePage() {
   const [customBannerUrl, setCustomBannerUrl] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [frameId, setFrameId] = useState('none');
+  const [liveNickColor, setLiveNickColor] = useState<string | null>(null);
   const [titleId, setTitleId] = useState('novato');
   const [shopFrames, setShopFrames] = useState<ShopItemRow[]>([]);
   const [ownedFrameIds, setOwnedFrameIds] = useState<Set<string>>(new Set());
@@ -358,7 +359,7 @@ export function ProfilePage() {
             </div>
           )}
 
-          {/* Live Profile Preview (sticky while editing) */}
+          {/* Live Profile Preview (full-area banner, sticky while editing) */}
           <div
             style={{
               position: 'sticky',
@@ -367,18 +368,16 @@ export function ProfilePage() {
               border: '1px solid #33343a',
               borderRadius: 2,
               overflow: 'hidden',
-              background: '#1c1d21',
+              background: bannerBg,
               boxShadow: '0 10px 28px rgba(0,0,0,0.55)'
             }}
           >
-            <div style={{ height: 112, background: bannerBg, position: 'relative' }}>
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.06) 0%, rgba(28,29,33,0.92) 100%)' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.18) 0%, rgba(14,16,22,0.55) 55%, rgba(18,20,26,0.92) 100%)', pointerEvents: 'none' }} />
+            <div style={{ position: 'relative', zIndex: 2, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', minHeight: 116 }}>
               <span style={{ position: 'absolute', top: 8, left: 10, fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', background: 'rgba(0,0,0,0.65)', color: '#009eec', padding: '2px 7px', borderRadius: 2 }}>
                 Live Preview
               </span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '0 16px 14px', marginTop: -36, position: 'relative', zIndex: 2, flexWrap: 'wrap' }}>
-              <div style={{ position: 'relative', flexShrink: 0 }}>
+              <div style={{ position: 'relative', flexShrink: 0, marginTop: 14 }}>
                 <AvatarWithFrame
                   src={previewAvatar}
                   alt={editUsername || profile.username}
@@ -390,25 +389,25 @@ export function ProfilePage() {
                   {rank.level}
                 </span>
               </div>
-              <div style={{ paddingTop: 22, minWidth: 0, flex: 1 }}>
+              <div style={{ paddingTop: 18, minWidth: 0, flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
                   <strong style={{ fontSize: 19 }}>
-                    <StyledName name={editUsername.trim() || profile.username} nickColor={profile.nick_color} />
+                    <StyledName name={editUsername.trim() || profile.username} nickColor={liveNickColor ?? profile.nick_color} />
                   </strong>
                   <span style={{ background: rank.color, color: '#111318', fontWeight: 900, fontSize: 10.5, padding: '1px 7px', borderRadius: 2 }}>
                     {hubT(lang, 'levelShort')} {rank.level} · {hubT(lang, rank.titleKey)}
                   </span>
-                  <span style={{ background: 'rgba(255,255,255,0.08)', color: equippedTitle.color, fontWeight: 800, fontSize: 10.5, padding: '1px 7px', borderRadius: 2 }}>
+                  <span style={{ background: 'rgba(255,255,255,0.12)', color: equippedTitle.color, fontWeight: 800, fontSize: 10.5, padding: '1px 7px', borderRadius: 2 }}>
                     {hubT(lang, equippedTitle.labelKey)}
                   </span>
                   {profile.role !== 'user' && (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, background: 'rgba(0,158,236,0.18)', color: '#009eec', padding: '1px 6px', borderRadius: 2, fontSize: 10.5, fontWeight: 800 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, background: 'rgba(0,158,236,0.22)', color: '#009eec', padding: '1px 6px', borderRadius: 2, fontSize: 10.5, fontWeight: 800 }}>
                       <Shield size={11} /> {profile.role.toUpperCase()}
                     </span>
                   )}
                 </div>
                 {(bio || profile.bio) && (
-                  <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'rgba(255,255,255,0.72)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'rgba(255,255,255,0.85)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {bio || profile.bio}
                   </p>
                 )}
@@ -621,11 +620,15 @@ export function ProfilePage() {
           </div>
 
           <NickStylePicker
-            username={profile.username}
-            currentColor={profile.nick_color}
+            username={editUsername.trim() || profile.username}
+            currentColor={liveNickColor ?? profile.nick_color}
+            onPreviewChange={(val) => setLiveNickColor(val)}
             onChanged={async () => {
               const { data } = await supabase!.from('profiles').select('*').eq('id', profile.id).maybeSingle();
-              if (data) setProfile(data as Profile);
+              if (data) {
+                setProfile(data as Profile);
+                setLiveNickColor(null);
+              }
             }}
           />
 
@@ -644,10 +647,10 @@ export function ProfilePage() {
 
   return (
     <div className="hub-content">
-      {/* Header card with properly layered banner + avatar */}
+      {/* Header card with full-area banner behind avatar, name, bio, XP & handles */}
       <div className="hub-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
-        <div style={{ height: 190, background: bannerBg, position: 'relative', zIndex: 0, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.04) 0%, rgba(10,12,16,0.12) 42%, rgba(28,29,33,0.92) 100%)' }} />
+        <div style={{ background: bannerBg, position: 'relative' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.12) 0%, rgba(14,16,22,0.52) 55%, rgba(20,22,28,0.92) 100%)', pointerEvents: 'none' }} />
           {isOwnProfile && (
             <button
               type="button"
@@ -674,22 +677,21 @@ export function ProfilePage() {
               <Flag size={12} /> {hubT(lang, 'reportBannerBtn')}
             </button>
           )}
-        </div>
 
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            padding: '0 24px 20px',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 18,
-            alignItems: 'flex-end',
-            justifyContent: 'space-between'
-          }}
-        >
-          <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative', marginTop: -52, flexShrink: 0 }}>
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              padding: '108px 24px 22px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 18,
+              alignItems: 'flex-end',
+              justifyContent: 'space-between'
+            }}
+          >
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+              <div style={{ position: 'relative', flexShrink: 0 }}>
               <div style={{ filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.5))' }}>
                 <AvatarWithFrame
                   src={activeAvatar}
@@ -786,9 +788,10 @@ export function ProfilePage() {
             <div style={{ height: 8, background: 'rgba(255,255,255,0.1)', overflow: 'hidden', borderRadius: 2 }}>
               <div style={{ width: `${rank.progressPct}%`, height: '100%', background: rank.color }} />
             </div>
-            <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.5)', marginTop: 4, textAlign: 'right' }}>
+            <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.65)', marginTop: 4, textAlign: 'right' }}>
               {hubT(lang, 'memberSince')} {new Date(profile.created_at).toLocaleDateString(locale)}
             </div>
+          </div>
           </div>
         </div>
 
