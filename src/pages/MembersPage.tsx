@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { Clock, Shield, Sparkles, Trophy, UserCheck, Users } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { computeRank, getTitleOption, PROFILE_BANNERS, PROFILE_FRAMES } from '../data/wikiData';
 import type { Profile } from '../types/wiki';
 
 export function MembersPage() {
   const { profile: myProfile, openAuthModal } = useAuth();
+  const { lang } = useLang();
   const [members, setMembers] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -51,13 +54,13 @@ export function MembersPage() {
     <div className="hub-content">
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 className="hub-sec-title">Membros da Comunidade</h1>
+          <h1 className="hub-sec-title">{hubT(lang, 'membersTitle')}</h1>
           <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            Explore perfis, títulos, reputação e encontre jogadores de Anime Souls.
+            {hubT(lang, 'membersSub')}
           </p>
         </div>
         <Link to="/ranking" className="hub-btn hub-btn-primary">
-          <Trophy size={15} /> Ver Ranking
+          <Trophy size={15} /> {hubT(lang, 'viewRanking')}
         </Link>
       </div>
 
@@ -88,7 +91,7 @@ export function MembersPage() {
                   {getTitleOption(myProfile.title_id).label} · {myProfile.xp} XP
                 </div>
                 <Link to={`/perfil/${encodeURIComponent(myProfile.username)}`} className="hub-btn hub-btn-primary" style={{ width: '100%', marginTop: 14 }}>
-                  Ver perfil
+                  {hubT(lang, 'viewProfile')}
                 </Link>
               </>
             ) : (
@@ -99,17 +102,17 @@ export function MembersPage() {
                   Ganhe XP ajudando membros, personalize banner, foto e desbloqueie títulos.
                 </p>
                 <button type="button" className="hub-btn hub-btn-primary" style={{ width: '100%' }} onClick={openAuthModal}>
-                  Entrar agora
+                  {hubT(lang, 'signInNow')}
                 </button>
               </>
             )}
           </div>
 
           <div className="hub-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <strong style={{ fontSize: 14 }}>Encontrar membros</strong>
+            <strong style={{ fontSize: 14 }}>{hubT(lang, 'findMembers')}</strong>
             <input
               className="hub-input"
-              placeholder="Pesquisar nick ou título..."
+              placeholder={hubT(lang, 'searchMembersPh')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -120,7 +123,7 @@ export function MembersPage() {
                 style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }}
                 onClick={() => setSortBy('xp')}
               >
-                <Sparkles size={13} /> Maior XP
+                <Sparkles size={13} /> {hubT(lang, 'sortXp')}
               </button>
               <button
                 type="button"
@@ -128,7 +131,7 @@ export function MembersPage() {
                 style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }}
                 onClick={() => setSortBy('recent')}
               >
-                <Clock size={13} /> Recentes
+                <Clock size={13} /> {hubT(lang, 'sortNewest')}
               </button>
             </div>
           </div>
@@ -137,7 +140,7 @@ export function MembersPage() {
         {/* Coluna Direita: Grade de Membros */}
         <section>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Todos os membros</h2>
+            <h2 style={{ margin: 0, fontSize: 18 }}>{hubT(lang, 'allMembers')}</h2>
             <span style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 9px', borderRadius: 999, fontSize: 12.5, color: '#cbd5e1', fontWeight: 700 }}>
               {filtered.length}
             </span>
@@ -193,7 +196,7 @@ export function MembersPage() {
                         className="hub-btn"
                         style={{ width: '100%', marginTop: 'auto', paddingTop: 8, paddingBottom: 8, fontSize: 12.5 }}
                       >
-                        <UserCheck size={14} /> Ver perfil
+                        <UserCheck size={14} /> {hubT(lang, 'viewProfile')}
                       </Link>
                     </div>
                   </div>

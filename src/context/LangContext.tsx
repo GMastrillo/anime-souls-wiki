@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
 export type WikiLang = 'en' | 'pt' | 'es';
 
@@ -38,6 +38,10 @@ const LangContext = createContext<LangContextValue | null>(null);
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<WikiLang>(() => readStoredLang());
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  }, [lang]);
 
   const setLang = useCallback((next: WikiLang) => {
     writeStoredLang(next);

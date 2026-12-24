@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { computeRank } from '../data/wikiData';
 import type { CommunityPostRow, Profile, ReportRow, TierListRow, UserRole } from '../types/wiki';
 
@@ -20,6 +22,7 @@ type AdminTab = 'users' | 'reports' | 'content';
 
 export function AdminPage() {
   const { user, isAdmin, isStaff, loading: authLoading } = useAuth();
+  const { lang } = useLang();
   const [tab, setTab] = useState<AdminTab>('users');
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [reports, setReports] = useState<ReportRow[]>([]);
@@ -140,11 +143,11 @@ export function AdminPage() {
       <div className="hub-content">
         <div className="hub-card" style={{ textAlign: 'center', padding: 40 }}>
           <ShieldAlert size={36} color="#f87171" style={{ marginBottom: 10 }} />
-          <h2 style={{ margin: '0 0 6px' }}>Acesso Restrito</h2>
+          <h2 style={{ margin: '0 0 6px' }}>{hubT(lang, 'restrictedTitle')}</h2>
           <p style={{ margin: '0 0 16px', color: '#94a3b8' }}>
-            Esta área é exclusiva para administradores e moderadores da Anime Souls Wiki.
+            {hubT(lang, 'restrictedSub')}
           </p>
-          <Link to="/" className="hub-btn hub-btn-primary">Voltar ao início</Link>
+          <Link to="/" className="hub-btn hub-btn-primary">{hubT(lang, 'backHome')}</Link>
         </div>
       </div>
     );
@@ -154,9 +157,9 @@ export function AdminPage() {
     <div className="hub-content">
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 className="hub-sec-title">Painel de Administração</h1>
+          <h1 className="hub-sec-title">{hubT(lang, 'adminTitle')}</h1>
           <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            Gerencie administradores, moderadores, XP, denúncias e publicações da comunidade.
+            {hubT(lang, 'adminSub')}
           </p>
         </div>
         <span style={{ background: 'rgba(0,158,236,0.16)', color: '#009eec', padding: '5px 12px', borderRadius: 2, fontWeight: 800, fontSize: 12.5, border: '1px solid rgba(0,158,236,0.35)' }}>

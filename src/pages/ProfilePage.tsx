@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { Award, Check, Image as ImageIcon, MessageSquare, Shield, Sparkles, ThumbsUp, Upload } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import {
   CATEGORY_LABELS,
   computeRank,
@@ -18,6 +20,7 @@ import type { CommunityPostRow, Profile, TierListRow } from '../types/wiki';
 export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const { user, profile: myProfile, refreshProfile } = useAuth();
+  const { lang } = useLang();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [tierLists, setTierLists] = useState<TierListRow[]>([]);
   const [posts, setPosts] = useState<CommunityPostRow[]>([]);
@@ -179,7 +182,7 @@ export function ProfilePage() {
               style={{ position: 'absolute', top: 14, right: 14 }}
               onClick={() => setEditing((v) => !v)}
             >
-              <Sparkles size={15} /> {editing ? 'Fechar editor' : 'Personalizar Perfil'}
+              <Sparkles size={15} /> {editing ? hubT(lang, 'closeEditor') : hubT(lang, 'customizeProfile')}
             </button>
           )}
         </div>
@@ -392,7 +395,7 @@ export function ProfilePage() {
 
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button type="button" className="hub-btn hub-btn-primary" disabled={saving} onClick={() => void saveCustomization()}>
-                <Check size={16} /> {saving ? 'Salvando...' : 'Salvar Personalização'}
+                <Check size={16} /> {saving ? hubT(lang, 'saving') : hubT(lang, 'saveProfile')}
               </button>
             </div>
           </div>

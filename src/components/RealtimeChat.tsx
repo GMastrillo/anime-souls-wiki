@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Flag, Hash, Send, Shield, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { ReportModal } from './ReportModal';
 import type { ChatMessageRow, ChatRoom } from '../types/wiki';
 
@@ -17,6 +19,7 @@ const SLOW_MODE_SECONDS = 5;
 
 export function RealtimeChat() {
   const { user, isStaff, openAuthModal } = useAuth();
+  const { lang } = useLang();
   const [room, setRoom] = useState<ChatRoom>('geral');
   const [messages, setMessages] = useState<ChatMessageRow[]>([]);
   const [draft, setDraft] = useState('');
@@ -165,7 +168,7 @@ export function RealtimeChat() {
             <strong>#{currentRoom.label}</strong>
             <span style={{ marginLeft: 8, fontSize: 12.5, color: '#94a3b8' }}>{currentRoom.desc}</span>
           </div>
-          <span style={{ fontSize: 11.5, color: '#64748b' }}>Slow mode: 5s · Sem links externos</span>
+          <span style={{ fontSize: 11.5, color: '#64748b' }}>{hubT(lang, 'chatSlowInfo')}</span>
         </div>
 
         <div className="hub-chat-messages">
@@ -243,12 +246,12 @@ export function RealtimeChat() {
             <input
               className="hub-input"
               maxLength={400}
-              placeholder={user ? `Enviar mensagem em #${currentRoom.label}...` : 'Faça login para conversar no chat'}
+              placeholder={user ? `#${currentRoom.label}...` : hubT(lang, 'chatLoginPh')}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
             />
             <button type="submit" className="hub-btn hub-btn-primary" disabled={sending || (cooldown > 0 && !isStaff)}>
-              <Send size={15} /> {cooldown > 0 && !isStaff ? `${cooldown}s` : 'Enviar'}
+              <Send size={15} /> {cooldown > 0 && !isStaff ? `${cooldown}s` : hubT(lang, 'chatSend')}
             </button>
           </div>
         </form>

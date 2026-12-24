@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { HelpCircle, Lock, Shield, Trophy } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { computeRank, getTitleOption, LEVEL_MILESTONES, PROFILE_FRAMES } from '../data/wikiData';
 import type { XpLeaderboardRow } from '../types/wiki';
 
@@ -10,6 +12,7 @@ type PeriodKey = '7' | '30' | 'all';
 
 export function RankingPage() {
   const { profile: myProfile } = useAuth();
+  const { lang } = useLang();
   const [period, setPeriod] = useState<PeriodKey>('7');
   const [rows, setRows] = useState<XpLeaderboardRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,13 +43,13 @@ export function RankingPage() {
     <div className="hub-content">
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 className="hub-sec-title">Ranking da Comunidade</h1>
+          <h1 className="hub-sec-title">{hubT(lang, 'rankingTitle')}</h1>
           <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            Suba de nível ajudando jogadores, publicando Tier Lists, Dicas e recebendo Likes.
+            {hubT(lang, 'rankingSub')}
           </p>
         </div>
         <button type="button" className="hub-btn" onClick={() => setShowHelp((v) => !v)}>
-          <HelpCircle size={15} /> Como funcionam os pontos?
+          <HelpCircle size={15} /> {hubT(lang, 'howPointsWork')}
         </button>
       </div>
 
@@ -92,7 +95,7 @@ export function RankingPage() {
               <Trophy size={14} /> Nível {myRank.level}
             </span>
             <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
-              {myRank.xpToNext > 0 ? `${myRank.xpToNext} pontos para subir de nível` : 'Nível máximo atingido!'}
+              {myRank.xpToNext > 0 ? `${myRank.xpToNext} ${hubT(lang, 'pointsToNext')}` : hubT(lang, 'maxLevel')}
             </div>
           </div>
         </div>
@@ -130,9 +133,9 @@ export function RankingPage() {
       {/* Filtros de Período */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
         {([
-          { id: '7', label: '7 dias' },
-          { id: '30', label: '30 dias' },
-          { id: 'all', label: 'Período Total' }
+          { id: '7', label: hubT(lang, 'period7') },
+          { id: '30', label: hubT(lang, 'period30') },
+          { id: 'all', label: hubT(lang, 'periodAll') }
         ] as { id: PeriodKey; label: string }[]).map((tab) => (
           <button
             key={tab.id}

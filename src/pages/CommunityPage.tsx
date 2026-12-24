@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { getTitleOption, HEROES, HEROES_BY_ID, POST_TYPE_LABELS } from '../data/wikiData';
 import { RealtimeChat } from '../components/RealtimeChat';
 import { ReportModal } from '../components/ReportModal';
@@ -24,6 +26,7 @@ type FeedFilter = 'all' | 'hot' | PostType;
 
 export function CommunityPage() {
   const { user, profile: myProfile, isStaff, openAuthModal } = useAuth();
+  const { lang } = useLang();
   const [searchParams] = useSearchParams();
   const initialHero = searchParams.get('hero') ?? '';
 
@@ -292,18 +295,18 @@ export function CommunityPage() {
       {/* Header padrão Prydwen do Feed Geral */}
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 className="hub-sec-title">Feed Geral, Hot Topics &amp; Chat</h1>
+          <h1 className="hub-sec-title">{hubT(lang, 'feedTitle')}</h1>
           <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            Publique dicas, times, dúvidas, ajude membros nos comentários e ganhe XP no Ranking.
+            {hubT(lang, 'feedSub')}
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" className={`hub-btn${section === 'feed' ? ' hub-btn-primary' : ''}`} onClick={() => setSection('feed')}>
-            <Flame size={15} /> Feed Geral
+            <Flame size={15} /> {hubT(lang, 'tabFeed')}
           </button>
           <button type="button" className={`hub-btn${section === 'chat' ? ' hub-btn-primary' : ''}`} onClick={() => setSection('chat')}>
-            <MessageSquare size={15} /> Chat ao Vivo
+            <MessageSquare size={15} /> {hubT(lang, 'tabChat')}
           </button>
         </div>
       </div>
@@ -333,7 +336,7 @@ export function CommunityPage() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <img src={myProfile?.avatar_url ?? '/portraits/001.jpg'} alt="" className="hub-avatar" />
-                <span>Criar uma publicação (dica, time, dúvida ou showcase)...</span>
+                <span>{hubT(lang, 'createPostBar')}</span>
               </div>
               <span className="hub-btn hub-btn-primary" style={{ padding: '6px 10px' }}><Plus size={15} /></span>
             </button>
@@ -408,12 +411,12 @@ export function CommunityPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {([
-                  { id: 'all', label: 'Todos' },
-                  { id: 'hot', label: '🔥 Hot Topics' },
-                  { id: 'team', label: 'Times' },
-                  { id: 'tip', label: 'Dicas' },
-                  { id: 'question', label: 'Dúvidas' },
-                  { id: 'showcase', label: 'Showcase' }
+                  { id: 'all', label: hubT(lang, 'filterAll') },
+                  { id: 'hot', label: hubT(lang, 'filterHot') },
+                  { id: 'team', label: hubT(lang, 'filterTeam') },
+                  { id: 'tip', label: hubT(lang, 'filterTip') },
+                  { id: 'question', label: hubT(lang, 'filterQuestion') },
+                  { id: 'showcase', label: hubT(lang, 'filterShowcase') }
                 ] as { id: FeedFilter; label: string }[]).map((f) => (
                   <button
                     key={f.id}
@@ -428,7 +431,7 @@ export function CommunityPage() {
               </div>
 
               <select className="hub-select" style={{ width: 'auto', maxWidth: 200 }} value={heroFilter} onChange={(e) => setHeroFilter(e.target.value)}>
-                <option value="">Herói: Todos</option>
+                <option value="">{hubT(lang, 'heroAll')}</option>
                 {HEROES.map((h) => <option key={h.id} value={String(h.id)}>{h.name}</option>)}
               </select>
             </div>
@@ -511,10 +514,10 @@ export function CommunityPage() {
 
                       <div style={{ display: 'flex', gap: 8, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                         <button type="button" className={`hub-btn${voted ? ' hub-btn-primary' : ''}`} style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => void togglePostVote(p)}>
-                          <ThumbsUp size={14} /> Curtir ({p.upvotes_count})
+                          <ThumbsUp size={14} /> {hubT(lang, 'likeBtn')} ({p.upvotes_count})
                         </button>
                         <button type="button" className="hub-btn" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => void toggleComments(p.id)}>
-                          <MessageCircle size={14} /> Comentários ({p.comments_count ?? 0})
+                          <MessageCircle size={14} /> {hubT(lang, 'commentsBtn')} ({p.comments_count ?? 0})
                         </button>
                       </div>
 
@@ -578,10 +581,10 @@ export function CommunityPage() {
           <aside style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="hub-card">
               <h3 style={{ margin: '0 0 10px', fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Pin size={15} color="#f5c451" /> Publicações Fixadas
+                <Pin size={15} color="#f5c451" /> {hubT(lang, 'pinnedTitle')}
               </h3>
               {pinnedPosts.length === 0 ? (
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>Nenhum aviso fixado pela staff no momento.</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>{hubT(lang, 'noPinned')}</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {pinnedPosts.map((pp) => (
@@ -596,10 +599,10 @@ export function CommunityPage() {
 
             <div className="hub-card">
               <h3 style={{ margin: '0 0 10px', fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Flame size={15} color="#fb7185" /> Hot Topics
+                <Flame size={15} color="#fb7185" /> {hubT(lang, 'hotTopicsTitle')}
               </h3>
               {hotTopics.length === 0 ? (
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>Publique e curta tópicos para eles aparecerem aqui!</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>{hubT(lang, 'noHot')}</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {hotTopics.map((ht, i) => (

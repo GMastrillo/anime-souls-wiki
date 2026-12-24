@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, BarChart3, Plus, ThumbsUp } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import {
   CATEGORY_LABELS,
   HEROES_BY_ID,
@@ -27,6 +29,7 @@ function scoreToTier(score: number): TierKey {
 }
 
 export function TierListsPage() {
+  const { lang } = useLang();
   const [activeTab, setActiveTab] = useState<'gallery' | 'average'>('gallery');
   const [category, setCategory] = useState<TierCategory | 'all'>('all');
   const [avgCategory, setAvgCategory] = useState<TierCategory>('pve');
@@ -98,15 +101,15 @@ export function TierListsPage() {
     <div className="hub-content">
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h1 className="hub-sec-title">Tier Lists da Comunidade</h1>
+          <h1 className="hub-sec-title">{hubT(lang, 'tiersTitle')}</h1>
           <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            Crie, vote e acompanhe o consenso da comunidade para cada modo do jogo.
+            {hubT(lang, 'tiersSub')}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
-          <Link to="/wiki/tiers" className="hub-btn">Tier List Oficial (179)</Link>
+          <Link to="/wiki/tiers" className="hub-btn">{hubT(lang, 'officialTiersBtn')}</Link>
           <Link to="/tier-lists/criar" className="hub-btn hub-btn-primary">
-            <Plus size={15} /> Criar Tier List
+            <Plus size={15} /> {hubT(lang, 'createTierBtn')}
           </Link>
         </div>
       </div>
@@ -124,14 +127,14 @@ export function TierListsPage() {
           className={`hub-btn${activeTab === 'gallery' ? ' hub-btn-primary' : ''}`}
           onClick={() => setActiveTab('gallery')}
         >
-          <Award size={16} /> Galeria ({filteredItems.length})
+          <Award size={16} /> {hubT(lang, 'tabGallery')} ({filteredItems.length})
         </button>
         <button
           type="button"
           className={`hub-btn${activeTab === 'average' ? ' hub-btn-primary' : ''}`}
           onClick={() => setActiveTab('average')}
         >
-          <BarChart3 size={16} /> Média da Comunidade
+          <BarChart3 size={16} /> {hubT(lang, 'tabAverage')}
         </button>
       </div>
 
