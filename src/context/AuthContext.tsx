@@ -75,10 +75,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) {
       return 'Supabase ainda não está configurado (.env pendente).';
     }
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const baseOrigin = isLocal ? window.location.origin : 'https://anime-souls-wiki.vercel.app';
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: window.location.origin + window.location.pathname
+        redirectTo: baseOrigin + window.location.pathname
       }
     });
     return error ? error.message : null;

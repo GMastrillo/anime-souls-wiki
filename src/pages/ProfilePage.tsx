@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Award,
   Check,
@@ -32,6 +32,7 @@ type ProfileTab = 'overview' | 'tiers' | 'posts' | 'customize';
 
 export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
+  const navigate = useNavigate();
   const { user, profile: myProfile, refreshProfile } = useAuth();
   const { lang } = useLang();
 
@@ -41,6 +42,7 @@ export function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<ProfileTab>('overview');
 
+  const [editUsername, setEditUsername] = useState('');
   const [bio, setBio] = useState('');
   const [robloxUsername, setRobloxUsername] = useState('');
   const [discordHandle, setDiscordHandle] = useState('');
@@ -83,6 +85,7 @@ export function ProfilePage() {
 
       const typed = prof as Profile;
       setProfile(typed);
+      setEditUsername(typed.username ?? '');
       setBio(typed.bio ?? '');
       setRobloxUsername(typed.roblox_username ?? '');
       setDiscordHandle(typed.discord_handle ?? '');
@@ -146,9 +149,17 @@ export function ProfilePage() {
 
   async function saveCustomization() {
     if (!supabase || !profile || !isOwnProfile) return;
-    setSaving(true);
     setFeedback(null);
+
+    const cleanUsername = editUsername.trim().replace(/\s+/g, '_');
+    if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(cleanUsername)) {
+      setFeedback({ msg: hubT(lang, 'usernameErrLen'), error: true });
+      return;
+    }
+
+    setSaving(true);
     const payload: Record<string, string | null> = {
+      username: cleanUsername,
       bio: bio.trim(),
       banner_id: bannerId,
       custom_banner_url: customBannerUrl,
@@ -167,11 +178,14 @@ export function ProfilePage() {
     }
     setSaving(false);
     if (error) {
-      setFeedback({ msg: error.message, error: true });
+      const isDup = error.code === '23505' || error.message.toLowerCase().includes('duplicate');
+      setFeedback({ msg: isDup ? hubT(lang, 'usernameTaken') : error.message, error: true });
       return;
     }
+    const usernameChanged = cleanUsername.toLowerCase() !== profile.username.toLowerCase();
     setProfile({
       ...profile,
+      username: cleanUsername,
       bio: bio.trim(),
       banner_id: bannerId,
       custom_banner_url: customBannerUrl,
@@ -183,6 +197,9 @@ export function ProfilePage() {
     });
     setFeedback({ msg: hubT(lang, 'savedSuccess') });
     await refreshProfile();
+    if (usernameChanged) {
+      navigate(`/perfil/${encodeURIComponent(cleanUsername)}`, { replace: true });
+    }
   }
 
   if (loading) return <div className="hub-content"><p>{hubT(lang, 'loading')}</p></div>;
@@ -425,6 +442,11 @@ export function ProfilePage() {
               {feedback.msg}
             </div>
           )}
+
+          <div>
+            <label style={{ display: 'block', fontSize: 12.5, marginBottom: 5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'usernameLabel')}</label>
+            <input className="hub-input" maxLength={24} value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={hubT(lang, 'usernamePh')} />
+          </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             <div>
