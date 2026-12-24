@@ -563,3 +563,93 @@
     min-height: 360px;
   }
 }
+
+/* === Avatar With Animated Circular Frame / APNG Overlay === */
+.hub-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hub-avatar-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.hub-avatar-overlay {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hub-frame-anim::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  z-index: 0;
+  animation: hubRingSpin 3.2s linear infinite;
+}
+
+.hub-frame-frost::before {
+  background: conic-gradient(#38bdf8, #e0f2fe, #0284c7, #bae6fd, #38bdf8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+
+.hub-frame-sakura::before {
+  background: conic-gradient(#fb7185, #fbcfe8, #f472b6, #ffe4e6, #fb7185);
+  box-shadow: 0 0 12px rgba(251, 113, 133, 0.55);
+  animation-duration: 5s;
+}
+
+.hub-frame-lightning::before {
+  background: conic-gradient(#38bdf8, #fde047, #6366f1, #ffffff, #38bdf8);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+  animation-duration: 1.4s;
+}
+
+.hub-frame-inferno::before {
+  background: conic-gradient(#ef4444, #f97316, #facc15, #dc2626, #ef4444);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.72);
+  animation-duration: 2.2s;
+}
+
+.hub-frame-cosmos::before {
+  background: conic-gradient(#c084fc, #38bdf8, #ec4899, #fde047, #c084fc);
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.85);
+  animation-duration: 2.6s;
+}
+
+.hub-frame-aurora::before {
+  background: conic-gradient(#34d399, #38bdf8, #a78bfa, #34d399);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+}
+
+.hub-frame-solar::before {
+  background: conic-gradient(#f5c451, #fde047, #f59e0b, #fef08a, #f5c451);
+  box-shadow: 0 0 14px rgba(245, 196, 81, 0.72);
+}
+
+.hub-frame-monarch::before {
+  background: conic-gradient(#c084fc, #f5c451, #009eec, #ff4d8d, #c084fc);
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.85);
+  animation-duration: 2s;
+}
+
+@keyframes hubRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

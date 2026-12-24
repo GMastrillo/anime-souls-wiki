@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Check, Coins, ShoppingBag, Sparkles } from 'lucide-react';
+import { Check, Coins, Search, ShoppingBag, Sparkles, Ticket } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
+import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import type { ShopCategory, ShopItemRow, ShopRarity } from '../types/wiki';
 
 const RARITY_COLOR: Record<ShopRarity, string> = {
@@ -16,8 +17,11 @@ const RARITY_COLOR: Record<ShopRarity, string> = {
 const LABELS = {
   en: {
     title: 'WIKI SOUL SHOP',
-    sub: 'Spend Soul Coins earned from posts, tier lists, likes & daily check-ins on exclusive Wiki cosmetics.',
+    sub: 'Spend Soul Coins earned from posts, tier lists, likes & check-ins on exclusive animated Wiki cosmetics.',
     balance: 'Your balance',
+    searchPh: 'Search shop...',
+    codePh: 'Promo code...',
+    redeem: 'Redeem',
     all: 'All',
     frame: 'Frames',
     banner: 'Banners',
@@ -27,12 +31,15 @@ const LABELS = {
     equip: 'Equip',
     equipped: 'Equipped',
     loginToBuy: 'Sign in to buy',
-    empty: 'No items in this category yet.'
+    empty: 'No items match your filter.'
   },
   pt: {
     title: 'LOJINHA DA WIKI (SOUL SHOP)',
-    sub: 'Gaste Soul Coins ganhas com posts, tier lists, likes e check-in diário em cosméticos exclusivos da Wiki.',
+    sub: 'Gaste Soul Coins em molduras animadas circulares, banners do jogo, títulos e cores de nick.',
     balance: 'Seu saldo',
+    searchPh: 'Buscar na loja...',
+    codePh: 'Cupom / código...',
+    redeem: 'Resgatar',
     all: 'Todos',
     frame: 'Molduras',
     banner: 'Banners',
@@ -42,12 +49,15 @@ const LABELS = {
     equip: 'Equipar',
     equipped: 'Equipado',
     loginToBuy: 'Entre para comprar',
-    empty: 'Nenhum item nesta categoria.'
+    empty: 'Nenhum item encontrado.'
   },
   es: {
     title: 'TIENDA DE LA WIKI (SOUL SHOP)',
-    sub: 'Gasta Soul Coins ganadas con posts, tier lists, likes y check-in diario en cosméticos exclusivos de la Wiki.',
+    sub: 'Gasta Soul Coins en marcos animados circulares, banners del juego, títulos y colores de nick.',
     balance: 'Tu saldo',
+    searchPh: 'Buscar en la tienda...',
+    codePh: 'Código / cupón...',
+    redeem: 'Canjear',
     all: 'Todos',
     frame: 'Marcos',
     banner: 'Banners',
@@ -57,7 +67,7 @@ const LABELS = {
     equip: 'Equipar',
     equipped: 'Equipado',
     loginToBuy: 'Entra para comprar',
-    empty: 'No hay artículos en esta categoría.'
+    empty: 'No se encontraron artículos.'
   }
 };
 
@@ -69,32 +79,33 @@ export function ShopPage() {
   const [items, setItems] = useState<ShopItemRow[]>([]);
   const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<'all' | ShopCategory>('all');
+  const [query, setQuery] = useState('');
+  const [promoCode, setPromoCode] = useState('');
+  const [redeeming, setRedeeming] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      if (!supabase) return;
-      const { data: shopData } = await supabase
-        .from('shop_items')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order', { ascending: true });
-      if (!active) return;
-      setItems((shopData ?? []) as ShopItemRow[]);
+  async function loadShop() {
+    if (!supabase) return;
+    const { data: shopData } = await supabase
+      .from('shop_items')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true });
+    setItems((shopData ?? []) as ShopItemRow[]);
 
-      if (user) {
-        const { data: inv } = await supabase
-          .from('user_inventory')
-          .select('item_id')
-          .eq('user_id', user.id);
-        if (active) setOwnedIds(new Set(((inv ?? []) as { item_id: string }[]).map((x) => x.item_id)));
-      }
+    if (user) {
+      const { data: inv } = await supabase
+        .from('user_inventory')
+        .select('item_id')
+        .eq('user_id', user.id);
+      setOwnedIds(new Set(((inv ?? []) as { item_id: string }[]).map((x) => x.item_id)));
     }
-    void load();
-    return () => { active = false; };
+  }
+
+  useEffect(() => {
+    void loadShop();
   }, [user]);
 
   const coins = profile?.coins ?? 0;
@@ -143,11 +154,39 @@ export function ShopPage() {
       setErr(error.message);
       return;
     }
-    setMsg(`★ ${itemName(item)} equipped!`);
+    setMsg(`★ ${itemName(item)}!`);
     await refreshProfile();
   }
 
-  const visible = tab === 'all' ? items : items.filter((i) => i.category === tab);
+  async function handleRedeem(e: React.FormEvent) {
+    e.preventDefault();
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    if (!supabase || !promoCode.trim()) return;
+    setRedeeming(true);
+    setMsg(null);
+    setErr(null);
+    const { data, error } = await supabase.rpc('redeem_promo_code', { p_code: promoCode.trim() });
+    setRedeeming(false);
+    if (error) {
+      setErr(error.message);
+      return;
+    }
+    const res = data as { code: string; coins_gained: number; xp_gained: number } | null;
+    setMsg(`✓ ${res?.code}: +${res?.coins_gained ?? 0} Soul Coins · +${res?.xp_gained ?? 0} XP!`);
+    setPromoCode('');
+    await refreshProfile();
+    await loadShop();
+  }
+
+  const q = query.trim().toLowerCase();
+  const visible = items.filter((i) => {
+    if (tab !== 'all' && i.category !== tab) return false;
+    if (q && !itemName(i).toLowerCase().includes(q) && !i.rarity.toLowerCase().includes(q)) return false;
+    return true;
+  });
 
   return (
     <div className="hub-content">
@@ -186,6 +225,35 @@ export function ShopPage() {
         </div>
       )}
 
+      {/* Search + Promo Code bar */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginBottom: 14 }}>
+        <div style={{ position: 'relative' }}>
+          <Search size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.45)' }} />
+          <input
+            className="hub-input"
+            style={{ paddingLeft: 32 }}
+            placeholder={t.searchPh}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <form onSubmit={(e) => void handleRedeem(e)} style={{ display: 'flex', gap: 6 }}>
+          <div style={{ position: 'relative', flex: 1 }}>
+            <Ticket size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#f5c451' }} />
+            <input
+              className="hub-input"
+              style={{ paddingLeft: 32 }}
+              placeholder={t.codePh}
+              value={promoCode}
+              onChange={(e) => setPromoCode(e.target.value)}
+            />
+          </div>
+          <button type="submit" className="hub-btn hub-btn-primary" disabled={redeeming || !promoCode.trim()}>
+            {t.redeem}
+          </button>
+        </form>
+      </div>
+
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
         {([
           { id: 'all', label: t.all },
@@ -210,7 +278,7 @@ export function ShopPage() {
           {t.empty}
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))', gap: 14 }}>
           {visible.map((item) => {
             const owned = ownedIds.has(item.id);
             const equipped = isEquipped(item);
@@ -239,12 +307,14 @@ export function ShopPage() {
                 </div>
 
                 {/* Live Preview Box */}
-                <div style={{ height: 82, display: 'grid', placeItems: 'center', background: '#23242a', border: '1px solid #33343a', overflow: 'hidden', borderRadius: 2 }}>
+                <div style={{ height: 96, display: 'grid', placeItems: 'center', background: '#23242a', border: '1px solid #33343a', overflow: 'hidden', borderRadius: 2 }}>
                   {item.category === 'frame' && (
-                    <img
+                    <AvatarWithFrame
                       src={profile?.avatar_url ?? '/portraits/001.jpg'}
                       alt={itemName(item)}
-                      style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: item.preview_value.split(';')[0] }}
+                      size={56}
+                      frameId={item.id}
+                      previewValue={item.preview_value}
                     />
                   )}
                   {item.category === 'nick_color' && (
