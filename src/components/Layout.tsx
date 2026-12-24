@@ -133,7 +133,22 @@ export function Layout({ children }: { children: ReactNode }) {
   const [remotePosts, setRemotePosts] = useState<{ id: string; title: string; type: string }[]>([]);
   const [remoteTiers, setRemoteTiers] = useState<{ id: string; title: string; category: string }[]>([]);
   const [remoteMembers, setRemoteMembers] = useState<{ id: string; username: string; avatar_url: string | null }[]>([]);
+  const [announcement, setAnnouncement] = useState<{ id: string; message: string; kind: string; link_url: string | null } | null>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!supabase) return;
+    void supabase
+      .from('site_announcements')
+      .select('id, message, kind, link_url')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) setAnnouncement(data as { id: string; message: string; kind: string; link_url: string | null });
+      });
+  }, []);
 
   const t = NAV_LABELS[lang];
   const qClean = quickQuery.trim().toLowerCase();
@@ -486,6 +501,31 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
         </header>
+
+        {announcement && (
+          <div
+            style={{
+              padding: '8px 18px',
+              background: announcement.kind === 'warning' ? 'rgba(237,52,62,0.22)' : announcement.kind === 'event' ? 'rgba(245,196,81,0.16)' : 'rgba(0,158,236,0.16)',
+              borderBottom: '1px solid #33343a',
+              fontSize: 13,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              flexWrap: 'wrap'
+            }}
+          >
+            <span>{announcement.message}</span>
+            {announcement.link_url && (
+              announcement.link_url.startsWith('/') ? (
+                <Link to={announcement.link_url} style={{ color: '#009eec', fontWeight: 700, textDecoration: 'underline' }}>View →</Link>
+              ) : (
+                <a href={announcement.link_url} target="_blank" rel="noopener noreferrer" style={{ color: '#009eec', fontWeight: 700, textDecoration: 'underline' }}>View →</a>
+              )
+            )}
+          </div>
+        )}
 
         <main style={{ flex: 1 }}>{children}</main>
       </div>

@@ -70,7 +70,30 @@ export interface Profile {
   bio: string;
   roblox_username?: string;
   discord_handle?: string;
+  banned_until?: string | null;
+  ban_reason?: string;
   created_at: string;
+}
+
+export interface SiteAnnouncementRow {
+  id: string;
+  message: string;
+  kind: 'info' | 'event' | 'warning';
+  link_url: string | null;
+  is_active: boolean;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface AuditLogRow {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  target_type: string;
+  target_id: string;
+  details: string;
+  created_at: string;
+  profiles?: Pick<Profile, 'username'> | null;
 }
 
 export type ProfilePreview = Pick<Profile, 'username' | 'avatar_url' | 'role' | 'frame_id' | 'title_id'>;

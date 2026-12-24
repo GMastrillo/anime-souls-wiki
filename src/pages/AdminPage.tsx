@@ -2,8 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
+  Ban,
   CheckCircle2,
   Flag,
+  History,
+  Megaphone,
+  MessageSquare,
   Pin,
   ShieldAlert,
   Sparkles,
@@ -15,22 +19,42 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
-import { computeRank } from '../data/wikiData';
-import type { CommunityPostRow, Profile, ReportRow, TierListRow, UserRole } from '../types/wiki';
+import { computeRank, PROFILE_TITLES } from '../data/wikiData';
+import type {
+  AuditLogRow,
+  ChatMessageRow,
+  CommunityPostRow,
+  Profile,
+  ReportRow,
+  SiteAnnouncementRow,
+  TierListRow,
+  UserRole
+} from '../types/wiki';
 
-type AdminTab = 'users' | 'reports' | 'content';
+type AdminTab = 'users' | 'announcements' | 'chat' | 'reports' | 'content' | 'logs';
 
 export function AdminPage() {
   const { user, isAdmin, isStaff, loading: authLoading } = useAuth();
   const { lang } = useLang();
+
   const [tab, setTab] = useState<AdminTab>('users');
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [posts, setPosts] = useState<CommunityPostRow[]>([]);
   const [tierLists, setTierLists] = useState<TierListRow[]>([]);
+  const [chatMsgs, setChatMsgs] = useState<ChatMessageRow[]>([]);
+  const [announcements, setAnnouncements] = useState<SiteAnnouncementRow[]>([]);
+  const [logs, setLogs] = useState<AuditLogRow[]>([]);
+
   const [search, setSearch] = useState('');
+  const [chatRoomFilter, setChatRoomFilter] = useState('all');
   const [loading, setLoading] = useState(true);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  // Announcement composer
+  const [annMessage, setAnnMessage] = useState('');
+  const [annKind, setAnnKind] = useState<'info' | 'event' | 'warning'>('event');
+  const [annLink, setAnnLink] = useState('');
 
   useEffect(() => {
     if (!isStaff || !supabase) {
@@ -41,17 +65,23 @@ export function AdminPage() {
     async function loadAll() {
       if (!supabase) return;
       setLoading(true);
-      const [pRes, rRes, postRes, tlRes] = await Promise.all([
+      const [pRes, rRes, postRes, tlRes, cRes, aRes, lRes] = await Promise.all([
         supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(200),
         supabase.from('reports').select('*').order('created_at', { ascending: false }).limit(100),
         supabase.from('community_posts').select('*, profiles(username, avatar_url, role, frame_id, title_id)').order('created_at', { ascending: false }).limit(50),
-        supabase.from('tier_lists').select('*, profiles(username, avatar_url, role, frame_id, title_id)').order('created_at', { ascending: false }).limit(50)
+        supabase.from('tier_lists').select('*, profiles(username, avatar_url, role, frame_id, title_id)').order('created_at', { ascending: false }).limit(50),
+        supabase.from('chat_messages').select('*, profiles(username, avatar_url, role, frame_id, title_id)').order('created_at', { ascending: false }).limit(60),
+        supabase.from('site_announcements').select('*').order('created_at', { ascending: false }).limit(20),
+        supabase.from('admin_audit_logs').select('*, profiles(username)').order('created_at', { ascending: false }).limit(80)
       ]);
       if (!active) return;
       setProfiles((pRes.data ?? []) as Profile[]);
       setReports((rRes.data ?? []) as ReportRow[]);
       setPosts((postRes.data ?? []) as CommunityPostRow[]);
       setTierLists((tlRes.data ?? []) as TierListRow[]);
+      setChatMsgs((cRes.data ?? []) as ChatMessageRow[]);
+      setAnnouncements((aRes.data ?? []) as SiteAnnouncementRow[]);
+      setLogs((lRes.data ?? []) as AuditLogRow[]);
       setLoading(false);
     }
     void loadAll();
@@ -64,11 +94,21 @@ export function AdminPage() {
     return profiles.filter((p) => p.username.toLowerCase().includes(q) || p.role.includes(q));
   }, [profiles, search]);
 
+  const filteredChat = useMemo(() => {
+    if (chatRoomFilter === 'all') return chatMsgs;
+    return chatMsgs.filter((m) => m.room === chatRoomFilter);
+  }, [chatMsgs, chatRoomFilter]);
+
   const openReportsCount = reports.filter((r) => r.status === 'open').length;
+
+  async function refreshLogs() {
+    if (!supabase) return;
+    const { data } = await supabase.from('admin_audit_logs').select('*, profiles(username)').order('created_at', { ascending: false }).limit(80);
+    setLogs((data ?? []) as AuditLogRow[]);
+  }
 
   async function handleRoleChange(target: Profile, nextRole: UserRole) {
     if (!supabase || !isAdmin) return;
-    setStatusMsg(null);
     const { error } = await supabase.rpc('admin_set_user_role', { target_user_id: target.id, new_role: nextRole });
     if (error) {
       setStatusMsg(error.message);
@@ -76,16 +116,103 @@ export function AdminPage() {
     }
     setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, role: nextRole } : p)));
     setStatusMsg(`${target.username} → ${nextRole.toUpperCase()}`);
+    void refreshLogs();
   }
 
-  async function handleAddXp(target: Profile, delta: number) {
+  async function handleSetXpDelta(target: Profile, delta: number) {
     if (!supabase || !isStaff) return;
     const nextXp = Math.max(0, target.xp + delta);
-    const { error } = await supabase.from('profiles').update({ xp: nextXp }).eq('id', target.id);
-    if (!error) {
-      setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, xp: nextXp } : p)));
-      setStatusMsg(`${target.username}: ${nextXp} XP`);
+    const { error } = await supabase.rpc('admin_set_xp', { target_user_id: target.id, new_xp: nextXp });
+    if (error) {
+      setStatusMsg(error.message);
+      return;
     }
+    setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, xp: nextXp } : p)));
+    setStatusMsg(`${target.username}: ${nextXp} XP`);
+    void refreshLogs();
+  }
+
+  async function handleTitleChange(target: Profile, nextTitle: string) {
+    if (!supabase || !isStaff) return;
+    const { error } = await supabase.rpc('admin_set_title', { target_user_id: target.id, new_title: nextTitle });
+    if (error) {
+      setStatusMsg(error.message);
+      return;
+    }
+    setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, title_id: nextTitle } : p)));
+    setStatusMsg(`${target.username}: title → ${nextTitle}`);
+    void refreshLogs();
+  }
+
+  async function handleBan(target: Profile, hours: number) {
+    if (!supabase || !isStaff) return;
+    const reason = hours === 0 ? '' : (window.prompt(`Reason for ${target.username}:`) ?? 'Moderation action');
+    const { data, error } = await supabase.rpc('admin_set_ban', {
+      target_user_id: target.id,
+      duration_hours: hours,
+      reason
+    });
+    if (error) {
+      setStatusMsg(error.message);
+      return;
+    }
+    setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, banned_until: (data as string | null) ?? null, ban_reason: reason } : p)));
+    setStatusMsg(hours === 0 ? `${target.username} unbanned.` : `${target.username} muted/banned.`);
+    void refreshLogs();
+  }
+
+  async function handleCreateAnnouncement(e: React.FormEvent) {
+    e.preventDefault();
+    if (!supabase || !user || annMessage.trim().length < 3) return;
+    const { data, error } = await supabase
+      .from('site_announcements')
+      .insert({
+        message: annMessage.trim(),
+        kind: annKind,
+        link_url: annLink.trim() || null,
+        is_active: true,
+        created_by: user.id
+      })
+      .select('*')
+      .single();
+    if (error || !data) {
+      setStatusMsg(error?.message ?? 'Error creating announcement.');
+      return;
+    }
+    setAnnouncements((prev) => [data as SiteAnnouncementRow, ...prev]);
+    setAnnMessage('');
+    setAnnLink('');
+    setStatusMsg('Global announcement published!');
+  }
+
+  async function toggleAnnouncement(a: SiteAnnouncementRow) {
+    if (!supabase) return;
+    const { error } = await supabase.from('site_announcements').update({ is_active: !a.is_active }).eq('id', a.id);
+    if (!error) setAnnouncements((prev) => prev.map((x) => (x.id === a.id ? { ...x, is_active: !a.is_active } : x)));
+  }
+
+  async function deleteAnnouncement(id: string) {
+    if (!supabase) return;
+    const { error } = await supabase.from('site_announcements').delete().eq('id', id);
+    if (!error) setAnnouncements((prev) => prev.filter((x) => x.id !== id));
+  }
+
+  async function deleteChatMessage(id: string) {
+    if (!supabase) return;
+    const { error } = await supabase.from('chat_messages').delete().eq('id', id);
+    if (!error) setChatMsgs((prev) => prev.filter((m) => m.id !== id));
+  }
+
+  async function purgeUserChat(userId: string, uname: string) {
+    if (!supabase || !window.confirm(`Delete ALL chat messages from ${uname}?`)) return;
+    const { data, error } = await supabase.rpc('admin_purge_user_chat', { target_user_id: userId });
+    if (error) {
+      setStatusMsg(error.message);
+      return;
+    }
+    setChatMsgs((prev) => prev.filter((m) => m.user_id !== userId));
+    setStatusMsg(`Purged ${data ?? 0} messages from ${uname}.`);
+    void refreshLogs();
   }
 
   async function handleReportStatus(reportId: string, status: 'reviewed' | 'dismissed') {
@@ -102,6 +229,7 @@ export function AdminPage() {
       await handleReportStatus(rep.id, 'reviewed');
       if (rep.target_type === 'post') setPosts((prev) => prev.filter((p) => p.id !== rep.target_id));
       if (rep.target_type === 'tier_list') setTierLists((prev) => prev.filter((t) => t.id !== rep.target_id));
+      if (rep.target_type === 'chat_message') setChatMsgs((prev) => prev.filter((m) => m.id !== rep.target_id));
     }
   }
 
@@ -151,7 +279,7 @@ export function AdminPage() {
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))', gap: 12, marginBottom: 18 }}>
         <div className="hub-card">
           <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminMembersStat')}</div>
           <strong style={{ fontSize: 24 }}>{profiles.length}</strong>
@@ -168,19 +296,32 @@ export function AdminPage() {
           <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminContentStat')}</div>
           <strong style={{ fontSize: 24 }}>{posts.length} / {tierLists.length}</strong>
         </div>
+        <div className="hub-card">
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>Chat Msgs (latest)</div>
+          <strong style={{ fontSize: 24, color: '#f5c451' }}>{chatMsgs.length}</strong>
+        </div>
       </div>
 
       {statusMsg && <div className="hub-banner-notice">{statusMsg}</div>}
 
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
         <button type="button" className={`hub-btn${tab === 'users' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('users')}>
-          <Users size={15} /> {hubT(lang, 'adminTabUsers')} ({profiles.length})
+          <Users size={14} /> {hubT(lang, 'adminTabUsers')} ({profiles.length})
+        </button>
+        <button type="button" className={`hub-btn${tab === 'announcements' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('announcements')}>
+          <Megaphone size={14} /> Announcements ({announcements.filter((a) => a.is_active).length})
+        </button>
+        <button type="button" className={`hub-btn${tab === 'chat' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('chat')}>
+          <MessageSquare size={14} /> Live Chat Mod
         </button>
         <button type="button" className={`hub-btn${tab === 'reports' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('reports')}>
-          <Flag size={15} /> {hubT(lang, 'adminTabReports')} ({openReportsCount})
+          <Flag size={14} /> {hubT(lang, 'adminTabReports')} ({openReportsCount})
         </button>
         <button type="button" className={`hub-btn${tab === 'content' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('content')}>
-          <Award size={15} /> {hubT(lang, 'adminTabContent')}
+          <Award size={14} /> {hubT(lang, 'adminTabContent')}
+        </button>
+        <button type="button" className={`hub-btn${tab === 'logs' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('logs')}>
+          <History size={14} /> Audit Log ({logs.length})
         </button>
       </div>
 
@@ -193,34 +334,166 @@ export function AdminPage() {
             <input className="hub-input" style={{ maxWidth: 260 }} placeholder={hubT(lang, 'adminSearchPh')} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {filteredProfiles.map((p) => {
               const rank = computeRank(p.xp);
+              const isBanned = Boolean(p.banned_until && new Date(p.banned_until).getTime() > Date.now());
               return (
-                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '10px 12px', borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a' }}>
+                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '12px', borderRadius: 2, background: '#1c1d21', border: isBanned ? '1px solid #ef4444' : '1px solid #33343a' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <img src={p.avatar_url ?? '/portraits/001.jpg'} alt={p.username} className="hub-avatar" />
                     <div>
-                      <Link to={`/perfil/${encodeURIComponent(p.username)}`} style={{ fontWeight: 700, color: '#fff', textDecoration: 'none' }}>{p.username}</Link>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <Link to={`/perfil/${encodeURIComponent(p.username)}`} style={{ fontWeight: 700, color: '#fff', textDecoration: 'none' }}>{p.username}</Link>
+                        {isBanned && (
+                          <span style={{ fontSize: 10.5, fontWeight: 800, background: 'rgba(239,68,68,0.2)', color: '#fca5a5', padding: '1px 6px', borderRadius: 2 }}>
+                            BANNED / MUTED
+                          </span>
+                        )}
+                      </div>
                       <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
                         {hubT(lang, 'levelShort')} {rank.level} · {p.xp} XP · {p.reputation} {hubT(lang, 'likesLabel')}
                       </div>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                    <button type="button" className="hub-btn" style={{ padding: '5px 9px', fontSize: 12 }} onClick={() => void handleAddXp(p, 50)}>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void handleSetXpDelta(p, -50)}>-50 XP</button>
+                    <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void handleSetXpDelta(p, 50)}>
                       <Sparkles size={12} /> +50 XP
                     </button>
-                    <select className="hub-select" style={{ width: 135, padding: '6px 10px', fontSize: 13 }} disabled={!isAdmin || p.id === user.id} value={p.role} onChange={(e) => void handleRoleChange(p, e.target.value as UserRole)}>
+
+                    <select
+                      className="hub-select"
+                      style={{ width: 135, padding: '5px 8px', fontSize: 12 }}
+                      value={p.title_id}
+                      onChange={(e) => void handleTitleChange(p, e.target.value)}
+                    >
+                      {PROFILE_TITLES.map((t) => (
+                        <option key={t.id} value={t.id}>{hubT(lang, t.labelKey)}</option>
+                      ))}
+                    </select>
+
+                    <select
+                      className="hub-select"
+                      style={{ width: 118, padding: '5px 8px', fontSize: 12 }}
+                      disabled={!isAdmin || p.id === user.id}
+                      value={p.role}
+                      onChange={(e) => void handleRoleChange(p, e.target.value as UserRole)}
+                    >
                       <option value="user">{hubT(lang, 'roleUser')}</option>
                       <option value="mod">{hubT(lang, 'roleMod')}</option>
                       <option value="admin">{hubT(lang, 'roleAdmin')}</option>
                     </select>
+
+                    {p.id !== user.id && (
+                      isBanned ? (
+                        <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12, borderColor: '#34d399', color: '#6ee7b7' }} onClick={() => void handleBan(p, 0)}>
+                          Unban
+                        </button>
+                      ) : (
+                        <select
+                          className="hub-select"
+                          style={{ width: 112, padding: '5px 8px', fontSize: 12, borderColor: 'rgba(239,68,68,0.4)', color: '#fca5a5' }}
+                          defaultValue=""
+                          onChange={(e) => {
+                            const val = Number(e.target.value);
+                            if (e.target.value !== '') void handleBan(p, val);
+                            e.target.value = '';
+                          }}
+                        >
+                          <option value="">Mute / Ban</option>
+                          <option value="1">Mute 1h</option>
+                          <option value="24">Mute 24h</option>
+                          <option value="168">Ban 7d</option>
+                          <option value="-1">Perm Ban</option>
+                        </select>
+                      )
+                    )}
                   </div>
                 </div>
               );
             })}
           </div>
+        </div>
+      ) : tab === 'announcements' ? (
+        <div className="hub-card" style={{ display: 'grid', gap: 16 }}>
+          <form onSubmit={(e) => void handleCreateAnnouncement(e)} style={{ display: 'grid', gap: 10 }}>
+            <strong style={{ fontSize: 15 }}>Publish Global Site Banner (no deploy needed)</strong>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 140px', gap: 10 }}>
+              <input className="hub-input" maxLength={280} placeholder="e.g., 🎄 x5 Summon Odds Event ends Friday 21:00 BRT!" value={annMessage} onChange={(e) => setAnnMessage(e.target.value)} />
+              <select className="hub-select" value={annKind} onChange={(e) => setAnnKind(e.target.value as 'info' | 'event' | 'warning')}>
+                <option value="event">Event</option>
+                <option value="info">Info</option>
+                <option value="warning">Warning</option>
+              </select>
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <input className="hub-input" style={{ flex: 1 }} placeholder="Optional link (e.g., /wiki/events or https://...)" value={annLink} onChange={(e) => setAnnLink(e.target.value)} />
+              <button type="submit" className="hub-btn hub-btn-primary">
+                <Megaphone size={14} /> Publish Banner
+              </button>
+            </div>
+          </form>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {announcements.length === 0 ? (
+              <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)' }}>No announcements yet.</p>
+            ) : announcements.map((a) => (
+              <div key={a.id} style={{ padding: 12, background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <div>
+                  <span style={{ fontSize: 10.5, fontWeight: 800, marginRight: 8, color: a.is_active ? '#34d399' : '#94a3b8' }}>
+                    {a.is_active ? 'ACTIVE' : 'OFF'} · {a.kind.toUpperCase()}
+                  </span>
+                  <span style={{ fontSize: 13.5 }}>{a.message}</span>
+                </div>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button type="button" className="hub-btn" style={{ padding: '5px 10px', fontSize: 12 }} onClick={() => void toggleAnnouncement(a)}>
+                    {a.is_active ? 'Disable' : 'Enable'}
+                  </button>
+                  <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '5px 8px' }} onClick={() => void deleteAnnouncement(a.id)}>
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : tab === 'chat' ? (
+        <div className="hub-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+            <strong style={{ fontSize: 15 }}>Live Chat Moderation ({filteredChat.length})</strong>
+            <select className="hub-select" style={{ width: 'auto' }} value={chatRoomFilter} onChange={(e) => setChatRoomFilter(e.target.value)}>
+              <option value="all">All rooms</option>
+              <option value="geral">#general</option>
+              <option value="montar-time">#team-help</option>
+              <option value="duvidas">#questions</option>
+            </select>
+          </div>
+          {filteredChat.length === 0 ? (
+            <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)' }}>No messages found.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {filteredChat.map((m) => (
+                <div key={m.id} style={{ padding: 10, background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: 200 }}>
+                    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
+                      <strong style={{ color: '#009eec' }}>#{m.room}</strong> · <strong style={{ color: '#fff' }}>{m.profiles?.username ?? 'Player'}</strong> · {new Date(m.created_at).toLocaleString()}
+                    </div>
+                    <div style={{ fontSize: 13.5, marginTop: 3 }}>{m.content}</div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void purgeUserChat(m.user_id, m.profiles?.username ?? 'user')}>
+                      <Ban size={12} /> Purge user
+                    </button>
+                    <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '5px 8px' }} onClick={() => void deleteChatMessage(m.id)}>
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ) : tab === 'reports' ? (
         <div className="hub-card">
@@ -259,7 +532,7 @@ export function AdminPage() {
             </div>
           )}
         </div>
-      ) : (
+      ) : tab === 'content' ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
           <section className="hub-card">
             <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>{hubT(lang, 'recentPosts')} ({posts.length})</h3>
@@ -299,6 +572,24 @@ export function AdminPage() {
               ))}
             </div>
           </section>
+        </div>
+      ) : (
+        <div className="hub-card">
+          <strong style={{ display: 'block', marginBottom: 12, fontSize: 15 }}>Staff Audit Log (latest {logs.length})</strong>
+          {logs.length === 0 ? (
+            <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)' }}>No staff actions logged yet.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {logs.map((lg) => (
+                <div key={lg.id} style={{ padding: '8px 12px', background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, fontSize: 12.5, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <span>
+                    <strong style={{ color: '#009eec' }}>{lg.profiles?.username ?? 'Staff'}</strong> · <strong>{lg.action}</strong> ({lg.target_type}: <code>{lg.target_id.slice(0, 8)}</code>) {lg.details && `— ${lg.details}`}
+                  </span>
+                  <span style={{ color: 'rgba(255,255,255,0.5)' }}>{new Date(lg.created_at).toLocaleString()}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
