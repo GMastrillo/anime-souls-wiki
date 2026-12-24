@@ -100,7 +100,31 @@ window.WIKI_META = {
       "resists": "Rare (Ember + Earth)",
       "bondStat": "Team Synergy",
       "bondTiers": [
-        "Rare Dual Element"
+        "Karneth · Rajeel · Atlas · Brannoc · Edran · Starric"
+      ]
+    },
+    {
+      "id": "Eclipse",
+      "resists": "Rare (Light + Shadow)",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Solvane"
+      ]
+    },
+    {
+      "id": "Starbloom",
+      "resists": "Rare (Blossom + Cosmos)",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Nova Rae"
+      ]
+    },
+    {
+      "id": "Storm",
+      "resists": "Rare (Tide + Electric)",
+      "bondStat": "Team Synergy",
+      "bondTiers": [
+        "Thundrax"
       ]
     },
     {
@@ -1158,29 +1182,38 @@ window.WIKI_META = {
 
 // === 151-HERO META TIERS (BY CLASS & MODE) + BEGINNER GUIDE (1-1 TO 20-50) ===
 window.WIKI_META_151 = {
-  version: "2026-12-18 (151 Heroes)",
+  version: "2026-12-24 (179 Heroes)",
   tiersByHero: {
+    "Solvane": "SSS", "Velkiros": "SSS", "Aeonar": "SSS", "Shigaru": "SSS",
+    "Daimonar": "SSS", "Eschael": "SSS", "Seraphel": "SSS",
     "Zaindros": "SSS", "Lirith & Naema": "SSS", "Yujin": "SSS", "Varek": "SSS",
-    "Megira": "SSS", "Haswald": "SSS", "Helior": "SSS", "Velune": "SSS",
+    "Megira": "SSS", "Haswald": "SSS", "Velune": "SSS",
     "Jehanne": "SSS", "Tessai": "S", "Kairo & Lumi": "SSS",
-    "Daimonar": "SS", "Eschael": "SS", "Seraphel": "SS", "Sorin": "SS", "Kageo": "SS",
+    "Mister Hallow": "SS", "Karneth": "SS", "Malphias": "SS", "Shizuori": "SS",
+    "Sir Galvane": "SS", "Eirwyn": "SS", "Nyx": "SS",
+    "Helior": "SS", "Sorin": "SS", "Kageo": "SS",
     "Kolgrim": "SS", "Gerhardt": "SS", "Moshan": "SS", "Shoro": "SS",
     "Lucan": "SS", "Elvira": "SS", "Irisel": "SS", "Hinae": "SS", "Hoshimi": "A",
     "Rosalind": "SS", "Asena": "SS", "Elowen": "SS", "Emperor Zheng": "SS", "Ecrina": "SS",
+    "Sister Amabel": "S", "Madaro": "S", "Togane": "S", "Rugan": "S",
+    "Qinglan": "S", "Tetsuro": "S", "Vance": "S", "Kazimir": "S",
+    "Nova Rae": "S", "Renjiro": "S", "Nera": "S", "Evelith": "S",
+    "Thundrax": "S", "Azgareth": "S",
     "Aurum": "S", "Aurelia Quill": "S", "Gryffen": "S", "Valdric": "S", "Rodrigo": "S",
-    "Bernhard": "B", "Pyrra": "S", "Maharoth": "S", "Aurelian": "S", "Aquelle": "S",
+    "Bernhard": "S", "Pyrra": "S", "Maharoth": "S", "Aurelian": "S", "Aquelle": "S",
     "Kazen": "S", "Sukuro": "S", "Teshin": "S", "Igrath": "S", "Kael Shade": "S",
     "Akari": "S", "Noctra": "B", "Tate": "S", "Elisande": "S", "Shunrai": "S",
+    "Brakkus": "A", "Kenro": "A", "Harwick": "A",
     "Enjiro": "A", "Naumea": "A", "Nyle": "A", "Sakamori": "A", "Caelan": "A",
     "Hayato": "A", "Dex & Caprice": "A", "Chozen": "A", "Jaxen Asaro": "A",
     "Rajeel": "A", "Bastian Star": "A", "Corvin": "A", "Starric": "A"
   },
   modeHighlights: {
-    campaign: ["Zaindros", "Varek", "Lirith & Naema", "Velune", "Jehanne", "Megira", "Haswald", "Helior", "Hoshimi", "Irisel", "Lucan"],
-    pvp: ["Zaindros", "Daimonar", "Moshan", "Varek", "Yujin", "Velune", "Haswald", "Tessai", "Helior", "Hinae"],
-    raid: ["Varek", "Emperor Zheng", "Ecrina", "Helior", "Asena", "Irisel", "Lucan", "Valdric", "Enjiro"],
-    abyss: ["Zaindros", "Varek", "Jehanne", "Megira", "Haswald", "Shoro", "Helior", "Lucan", "Hoshimi"],
-    tower: ["Velune", "Varek", "Tessai", "Zaindros", "Lirith & Naema", "Jehanne", "Hoshimi", "Hinae"]
+    campaign: ["Aeonar", "Solvane", "Velkiros", "Shigaru", "Sir Galvane", "Zaindros", "Varek", "Lirith & Naema", "Velune", "Jehanne", "Megira", "Haswald", "Helior", "Hoshimi", "Irisel", "Lucan"],
+    pvp: ["Aeonar", "Solvane", "Mister Hallow", "Velkiros", "Shizuori", "Sir Galvane", "Nyx", "Zaindros", "Daimonar", "Moshan", "Varek", "Yujin", "Velune", "Haswald", "Tessai", "Helior", "Hinae"],
+    raid: ["Aeonar", "Velkiros", "Shigaru", "Eirwyn", "Karneth", "Varek", "Emperor Zheng", "Ecrina", "Helior", "Asena", "Irisel", "Lucan", "Valdric", "Enjiro"],
+    abyss: ["Solvane", "Aeonar", "Velkiros", "Shigaru", "Sir Galvane", "Zaindros", "Varek", "Jehanne", "Megira", "Haswald", "Shoro", "Helior", "Lucan", "Hoshimi"],
+    tower: ["Aeonar", "Solvane", "Eirwyn", "Shigaru", "Karneth", "Velune", "Varek", "Tessai", "Zaindros", "Lirith & Naema", "Jehanne", "Hoshimi", "Hinae"]
   },
   beginnerGuide: {
     cap: "Stage 1-1 to 20-50",
@@ -1238,6 +1271,47 @@ window.WIKI_META_151.devRules = [
 ];
 
 window.WIKI_META_151.patchNotes = [
+  {
+    date: "23/12/2026 · 21:01",
+    title: "🎄 ANIME SOULS – THE BIG CHRISTMAS UPDATE",
+    sections: [
+      {
+        heading: "🎁 CHRISTMAS GIFT & 🍀 x5 SUMMON ODDS (UNTIL 25 DEC 21:00 BRT)",
+        items: [
+          "Christmas Gift in Mail: 500 Soul Relics and 500 Summon Scrolls for everyone who played before this update.",
+          "Summon Scrolls: x5 on every hero (Monarch 0.0005%, Secret 0.05%, Divine 0.5%, Mythic 1.25%, Legendary 2.5%, Epic 7.5%, Rare 20%).",
+          "Soul Relics: x5 on Mythic (30%), Divine (5%), Secret (0.5%) and Monarch (0.005%), x2 on Legendary (24%).",
+          "Prism Chest: x5 on Monarch items (0.48%) and the Prismheart Egg (2.5%)."
+        ]
+      },
+      {
+        heading: "⚔️ 28 NEW HEROES (FROM 24 DEC · 11:00 BRT / 15:00 CET)",
+        items: [
+          "5 Monarchs: Solvane (Eclipse), Mister Hallow (Shadow), Velkiros (Wind/Shadow), Aeonar (Cosmos/Light), Karneth (Magma).",
+          "6 Secrets: Malphias (Ember), Shizuori (Wind/Blossom), Sir Galvane (Light), Sister Amabel (first Secret healer, Ember), plus Madaro (Ember) and Shigaru (Shadow).",
+          "17 Divines: Togane, Rugan, Qinglan, Tetsuro, Brakkus, Eirwyn, Vance, Kazimir, Nova Rae (Starbloom), Nyx, Kenro, Renjiro, Nera, Evelith, Thundrax (Storm), Harwick, Azgareth."
+        ]
+      },
+      {
+        heading: "🎭 CHAPTERS 61-65 & ⏳ HOURGLASS SPIRE (3001-4000)",
+        items: [
+          "Chapters 61-65 (The Masked Court): hero-only stages with 3 teams (15 heroes) and 4-team Stage 50 bosses (18.5B–28.6B) + Fill all teams button.",
+          "Tower Floors 3001-4000 (The Hourglass Spire): timed DPS race (60s down to 30s), Sand Marks (1–3) & 60 chests (~4.1B gold, 145 Soul Relics, 625 Aurora Fragments).",
+          "Aurora Stars 4–7 (up to +105% HP/ATK/DEF) + Aurora Star Reset (all Cores + 50% Star Essence refunded for Gems)."
+        ]
+      },
+      {
+        heading: "♾️ INFINITE DUNGEON, RUNES, SYNERGY & DEALS",
+        items: [
+          "Unified SUMMON window with tabs + crystal Prism Chest look (A new tier above Monarch is coming...).",
+          "Infinite Dungeon: no daily drop limits, no Limited drops, no Runes (Rune Dust stays), Wave 1,000+ drops no starter sets, per-wave loot table, faster chest collection.",
+          "Runes: bag grows from 300 up to 2,000 slots (400 Gems for +100) + Mass salvage (pick many runes or a whole rarity at once).",
+          "Elements: Boss Raid, Guild Raid and World Boss now use the new team synergy too. Midnight Masquerade adds 1 Monarch Hero Chest.",
+          "Fixes: Monarch item star upgrade hang fixed, single-element filter fixed, Eschael & Seraphel sprite size matched. Coming soon: Trading, Player House, Spirit Fruits."
+        ]
+      }
+    ]
+  },
   {
     date: "22/12/2026 · 21:39",
     title: "♾️ ANIME SOULS – INFINITE DUNGEON UPDATE",
@@ -1460,9 +1534,9 @@ window.WIKI_META_151.events = [
     id: "christmas_5x_odds",
     name: { en: "Christmas Special: 5x Pull Odds", pt: "Especial de Natal: 5x Chances de Invocação", es: "Especial de Navidad: 5x Probabilidades" },
     desc: {
-      en: "5x Pull Odds event active December 24–26.",
-      pt: "Evento de 5x Chances de Invocação ativo de 24 a 26 de dezembro.",
-      es: "Evento de 5x Probabilidades de invocación activo del 24 al 26 de diciembre."
+      en: "5x Pull Odds on Summon Scrolls, Soul Relics & Prism Chest until Sat 26 Dec, 01:00 CET.",
+      pt: "5x Chances de Invocação em Scrolls, Soul Relics e Prism Chest até sáb. 26 dez, 01:00 CET.",
+      es: "5x Probabilidades en Scrolls, Soul Relics y Prism Chest hasta sáb. 26 dic, 01:00 CET."
     },
     image: "updates/christmas_5x_odds.jpg",
     schedule: "December 24–26 (CET)",
@@ -1503,6 +1577,10 @@ window.WIKI_META_151.codes = [
 
 
 window.WIKI_META_151.top3TiersByHero = {
+  "Aeonar": "SSS",
+  "Solvane": "SSS",
+  "Velkiros": "SSS",
+  "Shigaru": "SSS",
   "Seraphel": "SSS",
   "Kairo & Lumi": "SSS",
   "Lirith & Naema": "SSS",
@@ -1510,20 +1588,59 @@ window.WIKI_META_151.top3TiersByHero = {
   "Megira": "SSS",
   "Haswald": "SSS",
   "Zaindros": "SSS",
+  "Daimonar": "SSS",
+  "Yujin": "SSS",
+  "Mister Hallow": "SS",
+  "Karneth": "SS",
+  "Sir Galvane": "SS",
+  "Shizuori": "SS",
+  "Malphias": "SS",
+  "Eirwyn": "SS",
+  "Nyx": "SS",
   "Eschael": "SS",
-  "Brannoc": "SS",
-  "Akari": "SS",
-  "Pyrra": "SS",
-  "Garon": "SS",
   "Sorin": "SS",
-  "Yujin": "SS",
+  "Helior": "SS",
+  "Irisel": "SS",
+  "Hinae": "SS",
+  "Shoro": "SS",
+  "Lucan": "SS",
   "Elvira": "SS",
+  "Pyrra": "SS",
+  "Kolgrim": "SS",
+  "Velune": "SS",
+  "Sister Amabel": "S",
+  "Madaro": "S",
+  "Togane": "S",
+  "Rugan": "S",
+  "Qinglan": "S",
+  "Tetsuro": "S",
+  "Vance": "S",
+  "Kazimir": "S",
+  "Nova Rae": "S",
+  "Renjiro": "S",
+  "Nera": "S",
+  "Evelith": "S",
+  "Thundrax": "S",
+  "Azgareth": "S",
   "Tessai": "S",
-  "Kolgrim": "S",
   "Aurelian": "S",
-  "Velune": "S",
   "Kael Shade": "S",
   "Nyle": "S",
+  "Maharoth": "S",
+  "Gerhardt": "S",
+  "Moshan": "S",
+  "Asena": "S",
+  "Elowen": "S",
+  "Emperor Zheng": "S",
+  "Ecrina": "S",
+  "Bernhard": "S",
+  "Kageo": "S",
+  "Brakkus": "A",
+  "Kenro": "A",
+  "Harwick": "A",
+  "Akari": "A",
+  "Brannoc": "A",
+  "Garon": "A",
   "Ravenna": "A",
   "Edrissa": "A",
   "Igrath": "A",
@@ -1537,12 +1654,9 @@ window.WIKI_META_151.top3TiersByHero = {
   "Aquelle": "A",
   "Kagen": "A",
   "Seo Ha-Rin": "A",
-  "Bernhard": "A",
-  "Helior": "A",
   "Shunrai": "A",
   "Maximus": "A",
   "Aurum": "A",
-  "Moshan": "B",
   "Bastian Star": "B",
   "Enjiro": "B",
   "Naumea": "B",
@@ -1557,7 +1671,6 @@ window.WIKI_META_151.top3TiersByHero = {
   "Rodrigo": "B",
   "Silas": "B",
   "Gryffen": "B",
-  "Ecrina": "B",
   "Draven": "B",
   "Tsukina": "B",
   "Ripcord": "B",
@@ -1568,7 +1681,6 @@ window.WIKI_META_151.top3TiersByHero = {
   "Corvin": "B",
   "Tenma": "B",
   "Rajeel": "B",
-  "Daimonar": "B",
   "Aurelia Quill": "B",
   "Hayato": "B",
   "Hoshimi": "B",
@@ -1598,12 +1710,9 @@ window.WIKI_META_151.top3TiersByHero = {
   "Naruse": "C",
   "Glacivar": "C",
   "Hibara": "C",
-  "Maharoth": "C",
   "Nitra": "C",
-  "Hinae": "C",
   "Starric": "C",
   "Isamu": "C",
-  "Asena": "C",
   "Shinro": "C",
   "Kurogane": "C",
   "Rubo": "C",
@@ -1614,33 +1723,26 @@ window.WIKI_META_151.top3TiersByHero = {
   "Edran": "C",
   "Atlas": "C",
   "Noctra": "C",
-  "Shoro": "C",
   "Diablo": "C",
   "Kiyora": "C",
   "Tate": "C",
-  "Lucan": "C",
-  "Gerhardt": "C",
   "Giovan": "C",
   "Vorgath": "C",
   "Arlen": "C",
   "Kokuren": "C",
   "Hisoro": "C",
-  "Kageo": "C",
   "Elathorn": "C",
   "Morwen": "C",
   "Mortis": "C",
   "Teshin": "C",
-  "Emperor Zheng": "C",
   "Shalvia": "C",
   "Makara": "C",
   "Kaida": "C",
   "Elisande": "C",
   "Lindar": "C",
   "Ignis": "C",
-  "Irisel": "C",
   "Arthelle": "C",
   "Marisel": "C",
-  "Elowen": "C",
   "Raiga": "C",
   "Renzo": "C",
   "Scarla": "C",

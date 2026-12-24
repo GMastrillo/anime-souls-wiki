@@ -155,6 +155,9 @@
     if (el === 'Electric') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>';
     if (el === 'Cosmos') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-25 12 12)"/></svg>';
     if (el === 'Magma') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l4 7 5 11H3l5-11 4-7z"/></svg>';
+    if (el === 'Eclipse') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M15 5a7 7 0 0 0 0 14 5.5 5.5 0 0 1 0-14z" fill="#0f1116"/></svg>';
+    if (el === 'Starbloom') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>';
+    if (el === 'Storm') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6l0-8z"/></svg>';
     if (el === 'God') return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.2 1.2 6.3L12 16.5 6.3 19.5l1.2-6.3L3 9l6-1 3-6z"/></svg>';
     return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>';
   }
@@ -2289,7 +2292,7 @@
         '</figure>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>' + esc(tr('elementLabel')) + '</th><th>' + esc(tr('thResists')) + '</th><th>' + esc(tr('thBondStat')) + '</th><th>' + esc(tr('thBondTiers')) + '</th></tr></thead><tbody>' + elBondsRows + '</tbody></table></div>' +
         '<h4 class="sub-panel-title" style="margin:14px 0 8px">New Team Synergy (Replaces Old Bonds in Most Modes)</h4>' +
-        '<p class="muted-line" style="margin:0 0 8px">Best fitting bonus applies to whole team. Boss Raid, Guild Raid &amp; World Boss still use old bonds. God heroes do not count for synergy (max 1 God per team).</p>' +
+        '<p class="muted-line" style="margin:0 0 8px">Best fitting bonus applies to whole team (including Boss Raid, Guild Raid &amp; World Boss). God heroes do not count for synergy (max 1 God per team).</p>' +
         '<div class="table-wrap" style="margin-bottom:12px"><table class="codex-table"><thead><tr><th>Team Composition</th><th class="num-col">HP</th><th class="num-col">ATK</th></tr></thead><tbody>' +
           '<tr><td>5 heroes of one element</td><td class="num-col tabular-num">+11%</td><td class="num-col tabular-num">+10%</td></tr>' +
           '<tr><td>4 heroes of one element</td><td class="num-col tabular-num">+9%</td><td class="num-col tabular-num">+7.5%</td></tr>' +
@@ -2396,7 +2399,7 @@
 
     var arrowSvg = '<svg class="pw-cat-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>';
     var dbCards = [
-      { view: 'codex', img: 'assets/banners/hero_town.jpg', title: tr('portalCodexTitle'), pill: '151', pillKind: 'info' },
+      { view: 'codex', img: 'assets/banners/hero_town.jpg', title: tr('portalCodexTitle'), pill: '179', pillKind: 'info' },
       { view: 'tiers', img: 'assets/banners/hero_summon.jpg', title: tr('portalTiersTitle'), pill: 'UPD', pillKind: 'new' },
       { view: 'prism', img: 'assets/banners/hero_plaza.jpg', title: 'Prism Chest', pill: 'NEW', pillKind: 'new' },
       { view: 'guide', img: 'assets/banners/hero_camp.jpg', title: tr('portalGuideTitle'), pill: '', pillKind: '' },
@@ -2951,10 +2954,11 @@
           '<div class="spec-panel" style="margin-bottom:14px">' +
             '<h3 class="panel-title">Core Rules &amp; Scaling</h3>' +
             '<ul class="pw-guide-list">' +
-              '<li>Replaces Treasure Cavern; unlocks at player level 10 and runs on any screen while in-game (leaving pauses).</li>' +
+              '<li>Replaces Treasure Cavern; unlocks after Chapter 1 or at player level 10 (whichever comes first).</li>' +
               '<li>10s per wave (3s if your team has 2x wave power). Every 10th wave is a boss; losing resets to the start of the last 10 waves.</li>' +
               '<li>Enemy power: Wave 1 = 2,500 · Wave 100 = 250K · Wave 1,000 = 1B (+3M per wave after).</li>' +
-              '<li>Daily time multiplier (resets 00:00 UTC): First hour x2 · Hours 1–4 x1 · After 4h x0.1.</li>' +
+              '<li>No daily drop limits on any rarity. Runes and Limited hero shards no longer drop here (Rune Dust still drops).</li>' +
+              '<li>From Wave 1,000+, starter gear sets (Frostbone, Rimefang, Emberforged) stop dropping. Daily time multiplier (00:00 UTC): 1st hour x2 · Hours 1–4 x1 · After 4h x0.1.</li>' +
               '<li>Prism Keys from Wave 1,000+: ~0.072/hr in first 4 hours (no daily limit). Frames: Mushroom Grove (Wave 300), Duck Splash (Wave 750).</li>' +
             '</ul>' +
           '</div>' +
@@ -2968,7 +2972,6 @@
               '<tr><td>Legendary</td><td class="num-col tabular-num">0.1</td><td class="num-col tabular-num">0.8</td><td class="num-col tabular-num">2.5</td><td class="num-col tabular-num">4</td></tr>' +
               '<tr><td>Mythic</td><td class="num-col tabular-num">0.01</td><td class="num-col tabular-num">0.15</td><td class="num-col tabular-num">1</td><td class="num-col tabular-num">1.6</td></tr>' +
               '<tr><td>Divine</td><td class="num-col tabular-num">0.001</td><td class="num-col tabular-num">0.03</td><td class="num-col tabular-num">0.35</td><td class="num-col tabular-num">0.7</td></tr>' +
-              '<tr><td>Limited</td><td class="num-col tabular-num">none</td><td class="num-col tabular-num">0.0005</td><td class="num-col tabular-num">0.004</td><td class="num-col tabular-num">0.008</td></tr>' +
               '<tr><td>Secret</td><td class="num-col tabular-num">none</td><td class="num-col tabular-num">0.001</td><td class="num-col tabular-num">0.01</td><td class="num-col tabular-num">0.02</td></tr>' +
             '</tbody></table></div>' +
           '</div>' +
@@ -2984,7 +2987,6 @@
             '<div class="table-wrap"><table class="codex-table"><thead><tr><th>Rarity</th><th>Drops</th><th class="num-col">Rate / Hour</th></tr></thead><tbody>' +
               '<tr><td style="color:#fbbf24"><strong>Prism Key</strong></td><td>Prism Key</td><td class="num-col tabular-num">6.9%</td></tr>' +
               '<tr><td style="color:var(--rar-secret)"><strong>Secret (2%/hr)</strong></td><td>Secret Rune (1%) · Hero Souls (1%)</td><td class="num-col tabular-num">1% each</td></tr>' +
-              '<tr><td style="color:var(--rar-limited)"><strong>Limited (0.8%/hr)</strong></td><td>Rodrigo Soul x13</td><td class="num-col tabular-num">0.8%</td></tr>' +
               '<tr><td style="color:var(--rar-divine)"><strong>Divine (50%/hr)</strong></td><td>Divine Treasure, Divine XP Elixir, Soul Relic, Divine Rune, Seraph Gear, Soulbind Fragment x2, Aurora Fragment x2, Star Ember x2, Worldroot Gear (6.1% ea) · Roseglass Gear (3.1%) · Prism Shard (1.9%) · Starcrown Gear (1.3%) · Soulbound Core / Aurora Core (0.31% ea)</td><td class="num-col tabular-num">0.31%–6.1%</td></tr>' +
               '<tr><td style="color:var(--rar-mythic)"><strong>Mythic (1.6/hr)</strong></td><td>Elderbark Gear, Gold Hoard, Gold Treasure, Mythic XP Elixir, Mythic Rune, Hero Souls, Voidstorm Gear (20% ea) · Gems x10 (1.1%)</td><td class="num-col tabular-num">1.1%–20%</td></tr>' +
               '<tr><td style="color:var(--rar-legendary)"><strong>Legendary (4.0/hr)</strong></td><td>Abyssal Gear, Gold Sack, Mega XP Potion, Legendary Rune, Hero Souls, Star Essence x3, Wildheart Gear (40% ea) · Guild Coin x10 (23%) · Candy Jar (14%)</td><td class="num-col tabular-num">14%–40%</td></tr>' +
@@ -3140,20 +3142,29 @@
     },
     {
       id: 'chapters',
-      title: 'Chapters 31–60 & Aurora Stars',
-      badge: 'LV 450',
+      title: 'Chapters 31–65 & Aurora Stars',
+      badge: 'CH 65',
       pillKind: 'new',
       img: 'assets/banners/hero_camp.jpg',
-      summary: 'Aurora Return (31–40), Three-Team Trial (41–50), Starless Sea (51–55) & Prism Rift (56–60).',
+      summary: 'Aurora Return (31–40), Three-Team Trial (41–50), Starless Sea (51–55), Prism Rift (56–60) & Masked Court (61–65).',
       body: function () {
         return (
           '<div class="spec-panel" style="margin-bottom:14px">' +
-            '<h3 class="panel-title">Chapter Progression (31–60)</h3>' +
+            '<h3 class="panel-title">Chapter Progression (31–65)</h3>' +
             '<ul class="pw-guide-list">' +
-              '<li>Chapters 31–40 (The Aurora Return): rainbow buffs (Rage +30% ATK, Bloom +40% HP, Rush +20% SPD, Ward 30% shield, Siphon lifesteal, Veil no counter +60% DEF). Drops Aurora Fragments (50 = 1 Core; A7 → +3 Aurora Stars, +15% HP/ATK/DEF each).</li>' +
+              '<li>Chapters 31–40 (The Aurora Return): rainbow buffs (Rage, Bloom, Rush, Ward, Siphon, Veil). Drops Aurora Fragments (50 = 1 Core; A7 → up to 7 Aurora Stars, +15% HP/ATK/DEF each = +105% total; Reset Aurora Stars costs 1,000–2,000 Gems and refunds 100% Cores + 50% Star Essence).</li>' +
               '<li>Chapters 41–50 (Three-Team Trial): 3 waves per stage using 3 teams of 5 (15 different heroes).</li>' +
               '<li>Chapters 51–55 (The Starless Sea): Falling Dark (+15% enemy ATK every 5s; kills reset). 55-50: Vhorune, the Star Eater (3 forms, 3 teams, Lv 400 cap).</li>' +
               '<li>Chapters 56–60 (The Prism Rift): up to 8 enemies per fight, Lv 450 cap (levels 325+ cost 4x–10x gold/EXP). 60-50: The Prismwright.</li>' +
+              '<li>Chapters 61–65 (The Masked Court): Lv 450, 3 fights per stage (3 teams / 15 heroes) + Falling Dark. Stage 50 bosses (The Jester, The Saint, The Ringmaster, The Maestro, The Masked King) have 4 masks requiring 4 teams (20 heroes; 4th mask is much weaker). Power: 14.4B (61-1) → 28.6B (65-50).</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="spec-panel">' +
+            '<h3 class="panel-title">Tower Floors 3001–4000: The Hourglass Spire</h3>' +
+            '<ul class="pw-guide-list">' +
+              '<li>Win before the timer runs out (60s on 3001–3100 down to 30s on 3901–4000). No laws, no Divine Blessings, no element rules; AUTO works.</li>' +
+              '<li>Power: 8B (3001) → 21B (4000). Every 100th floor: Sand Warden (heals 25% HP once at half time).</li>' +
+              '<li>Sand Marks (3 marks ≤40% time, 2 ≤70%, 1 slower): every 50 marks opens a chest (60 chests total). Full 3001–4000 clear + 60 chests ≈ 4.1B Gold, 145 Soul Relics, 625 Aurora Fragments, 600 Soulbind Fragments, 3,200 Star Essence, 66,500 Candy, 400 Scrolls.</li>' +
             '</ul>' +
           '</div>'
         );

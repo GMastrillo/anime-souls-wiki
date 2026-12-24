@@ -11604,5 +11604,2186 @@ window.WIKI_HEROES = [
       }
     ],
     "cleanArt": "art/151.jpg"
+  },
+  {
+    "id": 152,
+    "name": "Solvane",
+    "portrait": "portraits/152.jpg",
+    "owned": false,
+    "baseRarity": "Unusual",
+    "currentRarity": "Unusual",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Eclipse",
+    "power": 5611,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4331,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 764,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 184,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 105,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Gold in the Cracks",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "320% ATK to one enemy. Then every ally that has fallen in this battle uses its own skill again from inside him, at half ATK."
+      },
+      {
+        "name": "They Walk With Me",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "When an ally falls he carries it: +20% ATK for each one, and he heals 15% of his max HP."
+      },
+      {
+        "name": "Total Eclipse",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "The whole team leaves the field for 2 turns: nothing can touch them, and they do not move. He fights alone and CANNOT FALL. Every half turn he hits all enemies for 140% of his own ATK plus 70% of the ATK of every ally he sent away. He gains no energy until they come back, healed by 15% of their max HP and with 40 more energy."
+      }
+    ],
+    "loreTitle": "The Last Eclipse",
+    "lore": "Half of him is sunrise, half of him is night. He has watched every friend he ever had fall, and he took all of them with him.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "heal",
+      "energy"
+    ],
+    "communityTier": "SSS",
+    "art": "art/152.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 153,
+    "name": "Mister Hallow",
+    "portrait": "portraits/153.jpg",
+    "owned": false,
+    "baseRarity": "Unusual",
+    "currentRarity": "Unusual",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Support",
+    "element": "Shadow",
+    "power": 5321,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 5276,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 470,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 304,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 112,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "It Is Written",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "280% ATK to the enemy with the lowest HP% and its name goes into his book for 2 turns: your team's basic attacks and every skill that hits \"one enemy\" go to it, from any row, and it takes 35% more damage. If it falls while it is written, the whole team gets +8% ATK for the rest of the battle and 20 energy."
+      },
+      {
+        "name": "Let's Be Friends",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "An enemy that has hurt him becomes his friend: for its next 2 moves its hits deal NO damage to him at all. A boss is only friends for 1 move and still deals half damage."
+      },
+      {
+        "name": "The Last Day",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "He names the date the world ends: 2 turns from now. Until then NOBODY can fall, on either side: everyone holds on at 1 HP. Then the end comes: 520% ATK to all enemies. He gains no energy until then. For 3 turns after an end, the next one comes at once."
+      }
+    ],
+    "loreTitle": "Everybody's Friend",
+    "lore": "He drew the end of the world when he was ten years old. Nobody remembers his face. Everybody remembers being his friend.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "stat_buff",
+      "energy",
+      "damage_reduction"
+    ],
+    "communityTier": "SS",
+    "art": "art/153.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 154,
+    "name": "Velkiros",
+    "portrait": "portraits/154.jpg",
+    "owned": false,
+    "baseRarity": "Unusual",
+    "currentRarity": "Unusual",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Wind",
+    "power": 7517,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 7134,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 800,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 343,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 104,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Black Lance",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "360% ATK to the enemy with the most HP. The lance stays in and explodes one turn later: 150% ATK to all enemies."
+      },
+      {
+        "name": "Nothing Remains",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "The HP he takes is gone for good: every hit also cuts the target's MAX HP by the HP it lost. After 35% is gone the enemy falls into Despair: it can't be healed, shielded or saved from defeat for the rest of the battle. A boss keeps its max HP and takes 15% more damage from him instead."
+      },
+      {
+        "name": "Second Heaven",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "330% ATK to all enemies. For 3 turns his basic attacks hit EVERY enemy."
+      }
+    ],
+    "loreTitle": "The Fourth Emptiness",
+    "lore": "He asked what a heart is. Somebody showed him. He is still not sure what to do with it.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "anti_heal"
+    ],
+    "communityTier": "SSS",
+    "art": "art/154.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
+  },
+  {
+    "id": 155,
+    "name": "Aeonar",
+    "portrait": "portraits/155.jpg",
+    "owned": false,
+    "baseRarity": "Unusual",
+    "currentRarity": "Unusual",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Support",
+    "element": "Cosmos",
+    "power": 5707,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 5783,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 506,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 340,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 108,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Unmake",
+        "kind": "Active",
+        "meta": "7s cooldown",
+        "desc": "200% ATK to the enemy with the highest ATK, and its skill stops existing: it can't use that skill again for the rest of the battle. He never picks an enemy twice while another one still has its skill. A boss keeps its skill and takes 200% ATK more."
+      },
+      {
+        "name": "Light and Dark",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "He creates two armies out of your team. The first half of your line-up is Light: 12% less damage taken. The other half is Dark: +12% ATK."
+      },
+      {
+        "name": "Let There Be",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "100% ATK to all enemies. Then he says the word and EVERY ally uses its ultimate right now, at 45% of its ATK. It costs them no energy."
+      }
+    ],
+    "loreTitle": "The One Who Spoke First",
+    "lore": "He made light and dark, and then he made them fight, because eternity is very long and he was bored.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "damage_reduction",
+      "stat_buff",
+      "energy"
+    ],
+    "communityTier": "SSS",
+    "art": "art/155.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Light"
+  },
+  {
+    "id": 156,
+    "name": "Karneth",
+    "portrait": "portraits/156.jpg",
+    "owned": false,
+    "baseRarity": "Unusual",
+    "currentRarity": "Unusual",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Magma",
+    "power": 6124,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 6010,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 661,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 284,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Planting",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "280% ATK to the enemy with the fewest crystals and 2 crystals grow inside it. Basic attacks plant 1."
+      },
+      {
+        "name": "It Grows",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every turn the crystals in every enemy DOUBLE: 1, 2, 4, 8, 16. At 32 the enemy shatters from inside: 550% ATK that ignores DEF, and 2 crystals fly into every other enemy, where it starts again. They keep growing after he has fallen."
+      },
+      {
+        "name": "Red Harvest",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "220% ATK to all enemies, +14% ATK for every crystal inside the target. The crystals stay in."
+      }
+    ],
+    "loreTitle": "The Red Harvest",
+    "lore": "He found one red crystal in a dead field and took it home. That field is a mountain now, and it follows him.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "dot"
+    ],
+    "communityTier": "SS",
+    "art": "art/156.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 157,
+    "name": "Malphias",
+    "portrait": "portraits/157.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Ember",
+    "power": 7036,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3816,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 699,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 168,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 105,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Kneel",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "250% ATK to the enemy with the highest ATK and it kneels for 2 turns: it fights with the ATK of the WEAKEST enemy on its team. A boss, or the last enemy, gets -25% ATK instead."
+      },
+      {
+        "name": "All According to Plan",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Everything that goes wrong for your team was his plan. Every debuff an enemy puts on an ally (once per move), every ally that drops below half HP for the first time and every ally that falls (counts twice) is 1 Plan, max 10. Each Plan gives your WHOLE team +3% ATK for the rest of the battle."
+      },
+      {
+        "name": "The Final Step",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "230% ATK to all enemies, +35% ATK for every Plan."
+      }
+    ],
+    "loreTitle": "The Smiling Strategist",
+    "lore": "You broke his army, burned his fortress and took his mask. He bowed and thanked you. It was all in the plan.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "stat_buff"
+    ],
+    "communityTier": "SS",
+    "art": "art/157.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 158,
+    "name": "Shizuori",
+    "portrait": "portraits/158.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Wind",
+    "power": 5706,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3020,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 564,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 136,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 107,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Six Golden Hands",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "150% ATK and 2 stitches on the 3 enemies closest to a finished cloth."
+      },
+      {
+        "name": "Your Fate, in Silk",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every move an enemy makes sews 1 stitch into its own cloth (a boss sews 2). At 5 the cloth is finished and that enemy meets the ending she made for it, then she starts a new one. MELEE and ASSASSIN: 420% ATK that ignores DEF. RANGED and MAGE: 280% ATK, all energy gone and Silenced for 1 turn. TANK: 280% ATK and it loses half its DEF for good (once). HEALER and SUPPORT: 280% ATK and its healing is halved for 3 turns. Monsters get the 420%, a boss gets 1400%."
+      },
+      {
+        "name": "The Cloth Is Finished",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "200% ATK and 3 stitches on all enemies."
+      }
+    ],
+    "loreTitle": "The Loom of Endings",
+    "lore": "She took your measurements when you walked in. The cloth is nearly done. It is your size.",
+    "tags": [
+      "aoe",
+      "cc",
+      "anti_heal"
+    ],
+    "communityTier": "SS",
+    "art": "art/158.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Blossom"
+  },
+  {
+    "id": 159,
+    "name": "Sister Amabel",
+    "portrait": "portraits/159.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Healer",
+    "element": "Ember",
+    "power": 5738,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4564,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 356,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 245,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 110,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Evening Prayer",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "Heals the most hurt ally for 240% ATK and all others for 110% ATK."
+      },
+      {
+        "name": "No Prayer Is Wasted",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Healing can't be wasted: ALL healing on your team above full HP, no matter from whom, turns into holy fire and hits a random enemy for the same amount (max 200% ATK each time, ignores DEF). Every enemy that falls heals the whole team for 60% ATK."
+      },
+      {
+        "name": "One Flame",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "Every ally gets the SAME HP% as your healthiest ally (each regains at most 25% of its max HP, half of that from her 4th ultimate on). Then 200% ATK to all enemies."
+      }
+    ],
+    "loreTitle": "The Prayer That Burns",
+    "lore": "She folds her hands, closes her eyes and says it softly. The monsters burn first. The tears come after.",
+    "tags": [
+      "heal",
+      "aoe"
+    ],
+    "communityTier": "S",
+    "art": "art/159.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 160,
+    "name": "Sir Galvane",
+    "portrait": "portraits/160.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Tank",
+    "element": "Light",
+    "power": 7949,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 7814,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 474,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 443,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 90,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Stand Behind Me",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "260% ATK to the enemy that hurt your team last. The ally with the lowest HP% gets a shield of 6% of HIS max HP."
+      },
+      {
+        "name": "That Did Not Happen",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Once per turn, when an enemy hit leaves another ally below 35% HP, he was faster: that hit is UNDONE and he strikes the attacker for 170% ATK. Only a third of a boss's hit is undone."
+      },
+      {
+        "name": "Worldcutter",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "He cuts space itself: 400% ATK to the enemy with the most HP that NOTHING can reduce. No DEF, shield, damage cut, tank or passive counts. All other enemies take 170% ATK."
+      }
+    ],
+    "loreTitle": "The Champion of the Weak",
+    "lore": "Somebody needed help. He was there. When they asked him why, he did not understand the question.",
+    "tags": [
+      "shield",
+      "single_target",
+      "aoe",
+      "damage_reduction"
+    ],
+    "communityTier": "SS",
+    "art": "art/160.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 161,
+    "name": "Madaro",
+    "portrait": "portraits/161.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Ember",
+    "power": 8496,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 5990,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 659,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 288,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Scorched Line",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "360% ATK to the enemy in front and the ground under it burns for 3 turns."
+      },
+      {
+        "name": "Nothing Grows Back",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Enemies on burning ground take 60% ATK every turn and only get half of any healing. He gets +6% ATK for every enemy on burning ground (max 5)."
+      },
+      {
+        "name": "Field of Ash",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "300% ATK to all enemies and all their ground burns for 3 turns. Enemies that were already burning take 150% ATK more."
+      }
+    ],
+    "loreTitle": "Ghost of the Red Clan",
+    "lore": "He never asks for the field back. He burns it, and waits to see who is still standing on it.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "dot",
+      "anti_heal"
+    ],
+    "communityTier": "S",
+    "art": "art/161.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 162,
+    "name": "Shigaru",
+    "portrait": "portraits/162.jpg",
+    "owned": false,
+    "baseRarity": "Secret",
+    "currentRarity": "Secret",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Shadow",
+    "power": 8028,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4293,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 801,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 193,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 105,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Hairline Crack",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "380% ATK to the enemy with the most cracks and 2 more cracks. Basic attacks add 1 (max 5 on one enemy)."
+      },
+      {
+        "name": "Nothing Holds",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every crack makes that enemy take 8% more damage from your whole team (a boss 4%) and makes heals and shields on it 10% weaker. When a cracked enemy falls, its cracks jump to another enemy."
+      },
+      {
+        "name": "All Fall Down",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "300% ATK to all enemies, +50% ATK for every crack in the target. The cracks stay."
+      }
+    ],
+    "loreTitle": "The Decay Heir",
+    "lore": "Everything has a weak spot. He is patient enough to make one.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "anti_heal",
+      "stat_buff"
+    ],
+    "communityTier": "SSS",
+    "art": "art/162.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 163,
+    "name": "Togane",
+    "portrait": "portraits/163.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Ranged DPS",
+    "element": "Ember",
+    "power": 7833,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4128,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 684,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 206,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 110,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 15,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Broken Arrow",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "Fires 2 copied blades as one arrow: 360% ATK to one enemy and 110% ATK to all others. Without 2 blades only the first part."
+      },
+      {
+        "name": "Copied Steel",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every time ANY hero, friend or enemy, uses a skill he copies a blade from it (max 12)."
+      },
+      {
+        "name": "Field of Borrowed Blades",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "280% ATK to all enemies. Then he throws every copied blade: 80% ATK each at random enemies."
+      }
+    ],
+    "loreTitle": "The Borrowed Arsenal",
+    "lore": "None of his swords are real. He says that has never helped the people they hit.",
+    "tags": [
+      "single_target",
+      "aoe"
+    ],
+    "communityTier": "S",
+    "art": "art/163.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 164,
+    "name": "Rugan",
+    "portrait": "portraits/164.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Shadow",
+    "power": 6818,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4805,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 529,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 231,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Rust-Black Blade",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "330% ATK to one enemy, 80% ATK more for every enemy ultimate he has swallowed since his last skill (max 3)."
+      },
+      {
+        "name": "No Energy at All",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "He has no energy. Nobody can give it to him or take it away. Instead every 6th move he makes is his ultimate, and he can't be silenced. Enemy ultimates deal 40% less damage to him: the blade swallows the rest."
+      },
+      {
+        "name": "Union Dive",
+        "kind": "Ultimate",
+        "meta": "Every 6th move",
+        "desc": "450% ATK to all enemies, through shields."
+      }
+    ],
+    "loreTitle": "The Boy Without a Spark",
+    "lore": "He was born with no magic at all. So was the devil who shares his body. They are very loud about it.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "damage_reduction"
+    ],
+    "communityTier": "S",
+    "art": "art/164.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 165,
+    "name": "Qinglan",
+    "portrait": "portraits/165.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Tide",
+    "power": 6372,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4493,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 494,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 216,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Undertow",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "The current drags an enemy out of the back row: 340% ATK, and for 2 turns it counts as standing in the FRONT row."
+      },
+      {
+        "name": "High Water",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every move your team makes raises the water by 1. At 15 the flood comes: 170% ATK to all enemies, and the water starts to rise again."
+      },
+      {
+        "name": "Dragon Gate",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "360% ATK to all enemies and the water rises by 6."
+      }
+    ],
+    "loreTitle": "The Rising River",
+    "lore": "Where she comes from the river has a name, a temper and antlers.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "cc"
+    ],
+    "communityTier": "S",
+    "art": "art/165.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 166,
+    "name": "Tetsuro",
+    "portrait": "portraits/166.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Assassin",
+    "element": "Electric",
+    "power": 7819,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3528,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 721,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 151,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 122,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 20,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 175,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Thousand Sparks",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "350% ATK to an enemy in the back row. If it stands alone in its row it takes 520% ATK."
+      },
+      {
+        "name": "Nobody Beside Me",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "While no living ally stands in his row: +35% ATK and 15% less damage taken."
+      },
+      {
+        "name": "Storm Without a Sound",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "300% ATK to all enemies. Every enemy that stands alone in its row is struck a second time for 150% ATK."
+      }
+    ],
+    "loreTitle": "The Lone Thunder",
+    "lore": "He walks alone. People keep walking next to him anyway. It is starting to bother him less.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "damage_reduction",
+      "stat_buff"
+    ],
+    "communityTier": "S",
+    "art": "art/166.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
+  },
+  {
+    "id": 167,
+    "name": "Brakkus",
+    "portrait": "portraits/167.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Earth",
+    "power": 5781,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4290,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 438,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 195,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Is That All?",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "130% ATK to one enemy, and he keeps punching: every punch has an 80% chance that another one follows (max 8)."
+      },
+      {
+        "name": "A Good Fight",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "The more enemies, the better his mood: +8% ATK for every enemy still standing. Whenever one falls he laughs and heals 8% of his max HP."
+      },
+      {
+        "name": "Stand Ready",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "He lands on the enemy team: 520% ATK to the first row, 360% ATK to the next one and 240% ATK to the last."
+      }
+    ],
+    "loreTitle": "The Old Conqueror",
+    "lore": "Most people beg. Some people run. He hopes, every single time, for the other kind.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "heal",
+      "stat_buff"
+    ],
+    "communityTier": "A",
+    "art": "art/167.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Frost"
+  },
+  {
+    "id": 168,
+    "name": "Eirwyn",
+    "portrait": "portraits/168.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Wind",
+    "power": 4415,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 2250,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 437,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 105,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 109,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Tailwind",
+        "kind": "Active",
+        "meta": "7s cooldown",
+        "desc": "250% ATK to one enemy. Then the wind carries the ally with the highest ATK: it moves again RIGHT NOW, at 60% of its ATK."
+      },
+      {
+        "name": "Four-Leaf Luck",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every 4th hit of your team is lucky, no matter who lands it: a sure crit with 20% more damage."
+      },
+      {
+        "name": "Spirit Storm",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "330% ATK to all enemies and the storm pushes them back: the next move of each one comes a quarter turn later."
+      }
+    ],
+    "loreTitle": "The Wind's Favourite",
+    "lore": "The wind chose him when he was a baby. It has been showing off in front of everyone ever since.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "stat_buff",
+      "cc"
+    ],
+    "communityTier": "SS",
+    "art": "art/168.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Blossom"
+  },
+  {
+    "id": 169,
+    "name": "Vance",
+    "portrait": "portraits/169.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Wind",
+    "power": 6699,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4834,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 512,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 228,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Straight Through",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "He flies through one enemy in every row, front to back, and gets faster: 150%, then 210%, then 270% ATK."
+      },
+      {
+        "name": "Get Up",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "The first time he drops below 75%, 50% and 25% HP he gets up again: nothing can hurt him for half a turn, he gains 25 energy and his next hit deals 60% more damage."
+      },
+      {
+        "name": "Break the Sky",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "480% ATK to the enemy with the most HP and 260% ATK to all others, +15% for every time he had to get up."
+      }
+    ],
+    "loreTitle": "The Unbroken",
+    "lore": "He has lost most of his big fights. Ask the people who beat him how they are doing.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "energy",
+      "damage_reduction"
+    ],
+    "communityTier": "S",
+    "art": "art/169.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Tide"
+  },
+  {
+    "id": 170,
+    "name": "Kazimir",
+    "portrait": "portraits/170.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Ember",
+    "power": 6139,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4223,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 483,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 207,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Tearing Claws",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "5 claws of 65% ATK into one enemy. Each claw digs deeper: the next one is 12% stronger."
+      },
+      {
+        "name": "Come At Me",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every 2nd enemy ultimate he jumps into it and they clash, ATK against ATK with a bit of luck. If he wins, the ultimate deals 50% less damage to your whole team and he hits back for 200% ATK. If he loses it still deals 15% less."
+      },
+      {
+        "name": "Ten Claw Ruin",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "Ten claws fall on random enemies for 150% ATK each."
+      }
+    ],
+    "loreTitle": "The King Who Bites",
+    "lore": "Somebody once called him number six. There are five empty chairs now.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "damage_reduction"
+    ],
+    "communityTier": "S",
+    "art": "art/170.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 171,
+    "name": "Nova Rae",
+    "portrait": "portraits/171.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Starbloom",
+    "power": 7000,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3744,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 699,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 168,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 105,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Playing Tag",
+        "kind": "Active",
+        "meta": "5s cooldown",
+        "desc": "Tags 2 random enemies for 220% ATK each."
+      },
+      {
+        "name": "Don't Break Yet",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "She does not want the game to end: the first time her hit would defeat an enemy she leaves it at 1 HP (not a boss), and gets 40 energy and +12% ATK for the rest of the battle. Once per enemy."
+      },
+      {
+        "name": "Oops",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "600% ATK to all enemies. She can't really aim it: every other ally loses 8% of its current HP."
+      }
+    ],
+    "loreTitle": "The Little Calamity",
+    "lore": "She has destroyed one country, two moons and every birthday cake she was ever trusted with.",
+    "tags": [
+      "aoe",
+      "energy",
+      "stat_buff"
+    ],
+    "communityTier": "S",
+    "art": "art/171.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 172,
+    "name": "Nyx",
+    "portrait": "portraits/172.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Support",
+    "element": "Electric",
+    "power": 5735,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3888,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 382,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 238,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 112,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Upload Bug",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "190% ATK and 1 Bug on 2 random enemies."
+      },
+      {
+        "name": "Not Responding",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Each Bug gives an enemy a 7% chance that its move CRASHES: it does nothing at all that turn (max 4 Bugs, half the chance on a boss). Her basic attacks add a Bug every 2nd time."
+      },
+      {
+        "name": "Format Everything",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "260% ATK and 1 Bug on all enemies. The next move of the enemy with the most Bugs crashes for sure (not a boss)."
+      }
+    ],
+    "loreTitle": "The Rooftop Hacker",
+    "lore": "She doesn't break into reality. She logs in.",
+    "tags": [
+      "aoe",
+      "cc"
+    ],
+    "communityTier": "SS",
+    "art": "art/172.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Frost"
+  },
+  {
+    "id": 173,
+    "name": "Kenro",
+    "portrait": "portraits/173.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Assassin",
+    "element": "Wind",
+    "power": 5989,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 2667,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 525,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 114,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 130,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 20,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 175,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Dash Kick",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "310% ATK to the enemy he has lapped the most."
+      },
+      {
+        "name": "You're Too Slow",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "The whole battle is a race. For every move he has made more than his target he deals 9% more damage to it (max 72%)."
+      },
+      {
+        "name": "Full Throttle",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "For 1.5 turns he moves 3 TIMES as fast. Then he is out of breath and rests for half a turn. Starts with 240% ATK to all enemies."
+      }
+    ],
+    "loreTitle": "The Borrowed Speed",
+    "lore": "An old ghost who loved running lives in him. He is shy about it until the race starts.",
+    "tags": [
+      "single_target",
+      "aoe"
+    ],
+    "communityTier": "A",
+    "art": "art/173.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Light"
+  },
+  {
+    "id": 174,
+    "name": "Renjiro",
+    "portrait": "portraits/174.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Earth",
+    "power": 4780,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3401,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 367,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 164,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Shake It Out",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "320% ATK to one enemy and 1 treasure falls out of it."
+      },
+      {
+        "name": "Finders Keepers",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every time an enemy has lost another 25% of its max HP it drops a treasure (4 each). The next ally that moves picks one up: +4% ATK for the rest of the battle (max 5 per ally) and a heal of 50% of his ATK."
+      },
+      {
+        "name": "Dragon's Hoard",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "340% ATK to all enemies and 1 treasure falls for every enemy hit."
+      }
+    ],
+    "loreTitle": "The Treasure Fist",
+    "lore": "He left home with a red sash, two gold bands and a map. The map was wrong. He has never been happier.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "heal",
+      "stat_buff"
+    ],
+    "communityTier": "S",
+    "art": "art/174.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Blossom"
+  },
+  {
+    "id": 175,
+    "name": "Nera",
+    "portrait": "portraits/175.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Support",
+    "element": "Wind",
+    "power": 3966,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 2891,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 258,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 167,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 110,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Seal of the Beak",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "240% ATK to the enemy with the most energy below 100, and its energy is sealed for 1.5 turns: it can't rise."
+      },
+      {
+        "name": "Sealed Wounds",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "10% of all damage your allies take is sealed away and does not hurt. Every 3 turns the seals open and they take HALF of it, never enough to fall. The rest is gone."
+      },
+      {
+        "name": "Five Hundred Years",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "180% ATK to all enemies, and the energy of the 2 with the most of it is sealed for 1 turn. Heals every ally for 60% ATK, and everything sealed in your team disappears for good."
+      }
+    ],
+    "loreTitle": "The Swallow of Seals",
+    "lore": "She spent five hundred years as a small bird. She still thinks people talk too much.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "heal",
+      "damage_reduction",
+      "energy"
+    ],
+    "communityTier": "S",
+    "art": "art/175.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Shadow"
+  },
+  {
+    "id": 176,
+    "name": "Evelith",
+    "portrait": "portraits/176.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Mage DPS",
+    "element": "Frost",
+    "power": 6037,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3105,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 614,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 145,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 105,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Crimson Glance",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "270% ATK to the enemy with the most energy."
+      },
+      {
+        "name": "Hope Makes You Shine",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "She aims at the glow: every point of energy an enemy has makes her hits on it 0.8% stronger (up to 80%)."
+      },
+      {
+        "name": "Go On, Believe",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "First every enemy GAINS 15 energy. Then 300% ATK to all of them, and that hit takes 25 energy away again."
+      }
+    ],
+    "loreTitle": "The Red-Eyed Elf",
+    "lore": "She waits until you are sure you have won. She says hope makes a better target.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "energy"
+    ],
+    "communityTier": "S",
+    "art": "art/176.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 177,
+    "name": "Thundrax",
+    "portrait": "portraits/177.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Tank",
+    "element": "Storm",
+    "power": 4784,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4532,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 296,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 257,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 90,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 5,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "I Read This in a Comic!",
+        "kind": "Active",
+        "meta": "7s cooldown",
+        "desc": "240% ATK to one enemy, taunts all enemies for 1 turn and gets a shield of 6% of his max HP."
+      },
+      {
+        "name": "Weather Around Him",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Every turn 2 lightning bolts hit anyone on the field at random, friend or enemy. An enemy takes 70% ATK. An ally loves it: 6 energy."
+      },
+      {
+        "name": "Laughing Storm",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "280% ATK to all enemies and 6 lightning bolts at once."
+      }
+    ],
+    "loreTitle": "The Storm on Holiday",
+    "lore": "He sank islands for a thousand years. Then somebody gave him a comic book. He has not looked up since.",
+    "tags": [
+      "shield",
+      "cc",
+      "aoe",
+      "energy"
+    ],
+    "communityTier": "S",
+    "art": "art/177.jpg",
+    "statNote": "lv1_index"
+  },
+  {
+    "id": 178,
+    "name": "Harwick",
+    "portrait": "portraits/178.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Melee DPS",
+    "element": "Earth",
+    "power": 6164,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 4452,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 471,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 210,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 100,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 10,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 150,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "You Are Next, Sir",
+        "kind": "Active",
+        "meta": "5s cooldown",
+        "desc": "Serves the enemies in order, one per cast: 310% ATK to the next one he has not served yet. When every enemy still standing has been served he brings the bill: 180% ATK to all of them, and he starts over."
+      },
+      {
+        "name": "One at a Time, Please",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "Manners matter: each turn only the FIRST enemy that hits him deals full damage. Everyone else deals 40% less to him until the next turn."
+      },
+      {
+        "name": "Service of the House",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "560% ATK to the next enemy in order and 220% ATK to all others. All of them count as served."
+      }
+    ],
+    "loreTitle": "The Iron Etiquette",
+    "lore": "He irons his gloves before a fight and apologises after it. In between there is one second nobody survives.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "damage_reduction"
+    ],
+    "communityTier": "A",
+    "art": "art/178.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Light"
+  },
+  {
+    "id": 179,
+    "name": "Azgareth",
+    "portrait": "portraits/179.jpg",
+    "owned": false,
+    "baseRarity": "Divine",
+    "currentRarity": "Divine",
+    "promoted": false,
+    "stars": 0,
+    "starColors": {
+      "gold": 0,
+      "blue": 0,
+      "pink": 0
+    },
+    "role": "Ranged DPS",
+    "element": "Cosmos",
+    "power": 7058,
+    "level": 1,
+    "gearCount": 0,
+    "hasRelic": false,
+    "stats": {
+      "health": {
+        "base": 3918,
+        "bonus": 0
+      },
+      "attack": {
+        "base": 601,
+        "bonus": 0
+      },
+      "defense": {
+        "base": 185,
+        "bonus": 0
+      },
+      "speed": {
+        "base": 110,
+        "bonus": 0
+      },
+      "critRate": {
+        "base": 15,
+        "bonus": 0
+      },
+      "critDamage": {
+        "base": 160,
+        "bonus": 0
+      }
+    },
+    "skills": [
+      {
+        "name": "Between the Horns",
+        "kind": "Active",
+        "meta": "6s cooldown",
+        "desc": "One move to charge, the next one to fire: 460% ATK to one enemy and 230% ATK to every enemy in the next row behind it. Every hit he takes while he charges makes it 10% stronger (max 5)."
+      },
+      {
+        "name": "Nobody Left Inside",
+        "kind": "Passive",
+        "meta": "",
+        "desc": "For every ally that has fallen: +12% ATK and +6% SPD. He can't be controlled, driven mad or challenged."
+      },
+      {
+        "name": "Grey Extinction",
+        "kind": "Ultimate",
+        "meta": "100 energy",
+        "desc": "390% ATK to all enemies. If the beam is charged he fires it too."
+      }
+    ],
+    "loreTitle": "The Grey Instinct",
+    "lore": "There was a person in there. Something hurt it so badly that it left, and this is what stayed to protect the body.",
+    "tags": [
+      "single_target",
+      "aoe",
+      "stat_buff"
+    ],
+    "communityTier": "S",
+    "art": "art/179.jpg",
+    "statNote": "lv1_index",
+    "firstElement": "Frost"
   }
 ];
