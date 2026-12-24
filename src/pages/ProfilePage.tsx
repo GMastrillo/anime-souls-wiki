@@ -20,6 +20,7 @@ import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import { ProfileDashboardWidgets } from '../components/ProfileDashboardWidgets';
 import { StyledName } from '../components/StyledName';
 import { NickStylePicker } from '../components/NickStylePicker';
+import { ImageCropModal } from '../components/ImageCropModal';
 import { ReportModal } from '../components/ReportModal';
 import {
   detectImageFile,
@@ -64,6 +65,7 @@ export function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [frameId, setFrameId] = useState('none');
   const [liveNickColor, setLiveNickColor] = useState<string | null>(null);
+  const [cropState, setCropState] = useState<{ file: File; kind: 'avatar' | 'banner' } | null>(null);
   const [titleId, setTitleId] = useState('novato');
   const [shopFrames, setShopFrames] = useState<ShopItemRow[]>([]);
   const [ownedFrameIds, setOwnedFrameIds] = useState<Set<string>>(new Set());
@@ -462,7 +464,7 @@ export function ProfilePage() {
               <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'avatarLabel')}</label>
               <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
                 <Upload size={14} /> {uploadingKind === 'avatar' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadAvatarBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('avatar', f); }} />
+                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) setCropState({ file: f, kind: 'avatar' }); }} />
               </label>
             </div>
             <input className="hub-input" placeholder={hubT(lang, 'avatarSearchPh')} value={heroAvatarQuery} onChange={(e) => setHeroAvatarQuery(e.target.value)} style={{ marginBottom: 8 }} />
@@ -486,7 +488,7 @@ export function ProfilePage() {
               <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bannerLabel')}</label>
               <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
                 <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('banner', f); }} />
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; if (f.type === 'image/gif') { void handleFileUpload('banner', f); } else { setCropState({ file: f, kind: 'banner' }); } }} />
               </label>
             </div>
             <p style={{ margin: '0 0 10px', fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>{hubT(lang, 'bannerUploadHint')}</p>
@@ -641,6 +643,16 @@ export function ProfilePage() {
             </button>
           </div>
         </div>
+        <ImageCropModal
+          file={cropState?.file ?? null}
+          shape={cropState?.kind === 'avatar' ? 'circle' : 'banner'}
+          onCancel={() => setCropState(null)}
+          onApply={(cropped) => {
+            const kind = cropState?.kind;
+            setCropState(null);
+            if (kind) void handleFileUpload(kind, cropped);
+          }}
+        />
       </div>
     );
   }
@@ -650,7 +662,7 @@ export function ProfilePage() {
       {/* Header card with full-area banner behind avatar, name, bio, XP & handles */}
       <div className="hub-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
         <div style={{ background: bannerBg, position: 'relative' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.12) 0%, rgba(14,16,22,0.52) 55%, rgba(20,22,28,0.92) 100%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.02) 0%, rgba(14,16,22,0.22) 58%, rgba(18,20,26,0.88) 100%)', pointerEvents: 'none' }} />
           {isOwnProfile && (
             <button
               type="button"
@@ -682,7 +694,7 @@ export function ProfilePage() {
             style={{
               position: 'relative',
               zIndex: 2,
-              padding: '108px 24px 22px',
+              padding: '150px 24px 22px',
               display: 'flex',
               flexWrap: 'wrap',
               gap: 18,
