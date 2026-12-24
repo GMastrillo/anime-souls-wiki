@@ -46,18 +46,26 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="hub-shell">
       <aside className={`hub-sidebar${sidebarOpen ? ' is-open' : ''}`} aria-label="Navegação principal">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 6px 8px' }}>
-          <Link to="/" onClick={closeSidebar} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#fff' }}>
-            <span style={{ width: 34, height: 34, borderRadius: 8, background: 'linear-gradient(135deg,#2563eb,#38bdf8)', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: 14 }}>AS</span>
-            <div>
-              <strong style={{ display: 'block', fontSize: 14, letterSpacing: '0.03em' }}>ANIME SOULS</strong>
-              <small style={{ color: '#94a3b8', fontSize: 11 }}>WIKI &amp; HUB · 179 HERÓIS</small>
-            </div>
+        <div className="pw-brand-bar">
+          <Link to="/" onClick={closeSidebar} className="pw-brand-btn" style={{ textDecoration: 'none' }}>
+            <span className="pw-brand-mark">AS</span>
+            <span className="pw-brand-text">
+              <strong className="brand-title">ANIME SOULS</strong>
+              <small className="pw-brand-tag">WIKI &amp; DB</small>
+            </span>
           </Link>
           <button type="button" className="hub-btn hub-mobile-toggle" style={{ padding: 6 }} onClick={closeSidebar} aria-label="Fechar menu">
             <X size={16} />
           </button>
         </div>
+
+        <Link to="/personagens" onClick={closeSidebar} className="pw-game-switcher" style={{ textDecoration: 'none' }}>
+          <img src="/assets/banners/hero_group.jpg" alt="" aria-hidden="true" />
+          <div className="pw-game-switcher-overlay">
+            <strong>Anime Souls</strong>
+            <span className="brand-sub">Community Wiki · 179 Heroes</span>
+          </div>
+        </Link>
 
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <div className="hub-nav-group">Hub de Comunidade</div>
@@ -150,10 +158,16 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, position: 'relative' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative' }}>
+            <a className="pw-top-btn pw-btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer" title="Discord Oficial">
+              <span>Discord</span>
+            </a>
+            <a className="pw-top-btn pw-btn-play" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">
+              <span>Play</span>
+            </a>
             {!user ? (
               <button type="button" className="hub-btn hub-btn-primary" onClick={openAuthModal}>
-                <LogIn size={16} /> Entrar
+                <LogIn size={15} /> Entrar
               </button>
             ) : (
               <div>

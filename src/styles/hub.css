@@ -1,10 +1,10 @@
-/* Hub de Comunidade — Extensões sobre o tema escuro Prydwen (assets/styles.css) */
+/* Hub de Comunidade — Identidade Visual Prydwen (Charcoal #23242a / #1c1d21 / #2c2d33 + Cyan #009eec) */
 .hub-shell {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
-  background: var(--bg, #0d1017);
-  color: var(--text, #eef2f8);
+  background: var(--bg-void, #23242a);
+  color: var(--text-ivory, #ffffff);
 }
 
 .hub-sidebar {
@@ -12,12 +12,11 @@
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  background: var(--surface, #131823);
-  border-right: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  padding: 14px 12px 24px;
+  background: var(--bg-sidebar, #1c1d21);
+  border-right: 1px solid var(--border-hair, #33343a);
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   z-index: 40;
 }
 
@@ -25,6 +24,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--bg-void, #23242a);
 }
 
 .hub-topbar {
@@ -35,17 +35,47 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 20px;
-  background: rgba(15, 19, 29, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  height: 58px;
+  padding: 0 20px;
+  background: var(--bg-sidebar, #1c1d21);
+  border-bottom: 1px solid var(--border-hair, #33343a);
 }
 
 .hub-content {
-  padding: 22px 24px 48px;
-  max-width: 1320px;
+  padding: 24px 28px 56px;
+  max-width: 1280px;
   width: 100%;
   margin: 0 auto;
+}
+
+.hub-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--accent, #009eec);
+}
+
+.hub-sec-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-sec-title::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--accent, #009eec);
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .hub-nav-group {
@@ -53,76 +83,79 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted, #8e9bb3);
-  padding: 10px 10px 4px;
+  color: var(--text-dim, rgba(255, 255, 255, 0.55));
+  padding: 14px 16px 6px;
 }
 
 .hub-nav-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  color: var(--text, #dbe4f3);
+  padding: 9px 16px;
+  border-radius: 0;
+  color: var(--text-muted, rgba(255, 255, 255, 0.78));
   text-decoration: none;
   font-size: 13.5px;
   font-weight: 600;
-  transition: background 0.15s ease, color 0.15s ease;
+  border-left: 3px solid transparent;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .hub-nav-link:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
 }
 
 .hub-nav-link.active {
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
-  border-left: 3px solid #38bdf8;
+  background: rgba(0, 158, 236, 0.12);
+  color: #ffffff;
+  border-left-color: var(--accent, #009eec);
 }
 
 .hub-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #1c2436;
-  color: #eef2f8;
-  font-weight: 600;
-  font-size: 13.5px;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border-hair, #33343a);
+  background: var(--bg-surface, #2c2d33);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .hub-btn:hover:not(:disabled) {
-  background: #243047;
-  border-color: rgba(255, 255, 255, 0.24);
+  background: var(--bg-elevated, #36373d);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .hub-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .hub-btn-primary {
-  background: #2563eb;
-  border-color: #3b82f6;
-  color: #fff;
+  background: var(--accent, #009eec);
+  border-color: var(--accent, #009eec);
+  color: #ffffff;
 }
 
 .hub-btn-primary:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #0088cc;
+  border-color: #0088cc;
 }
 
 .hub-btn-discord {
   background: #5865f2;
-  border-color: #7289da;
+  border-color: #5865f2;
   color: #fff;
   width: 100%;
-  padding: 12px 16px;
+  padding: 11px 16px;
 }
 
 .hub-btn-discord:hover:not(:disabled) {
@@ -134,7 +167,7 @@
   border-color: #e2e8f0;
   color: #111827;
   width: 100%;
-  padding: 12px 16px;
+  padding: 11px 16px;
 }
 
 .hub-btn-google:hover:not(:disabled) {
@@ -142,39 +175,39 @@
 }
 
 .hub-btn-danger {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(237, 52, 62, 0.16);
+  border-color: rgba(237, 52, 62, 0.45);
   color: #fca5a5;
 }
 
 .hub-card {
-  background: var(--surface, #141a26);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  background: var(--bg-surface, #2c2d33);
+  border: 1px solid var(--border-hair, #33343a);
+  border-radius: 2px;
   padding: 18px;
 }
 
 .hub-input, .hub-select, .hub-textarea {
   width: 100%;
-  background: #0d121d;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+  background: var(--bg-well, #1c1d21);
+  border: 1px solid var(--border-hair, #33343a);
+  border-radius: 2px;
   padding: 9px 12px;
-  color: #eef2f8;
-  font-size: 14px;
+  color: #ffffff;
+  font-size: 13.5px;
   font-family: inherit;
 }
 
 .hub-input:focus, .hub-select:focus, .hub-textarea:focus {
   outline: none;
-  border-color: #38bdf8;
+  border-color: var(--accent, #009eec);
 }
 
 .hub-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 8, 15, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 16, 20, 0.82);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -183,13 +216,14 @@
 }
 
 .hub-modal {
-  background: #141a26;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  background: var(--bg-sidebar, #1c1d21);
+  border: 1px solid var(--border-hair, #33343a);
+  border-top: 3px solid var(--accent, #009eec);
+  border-radius: 2px;
   width: 100%;
   max-width: 440px;
   padding: 24px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 .hub-avatar {
@@ -197,15 +231,15 @@
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
-  background: #1f2937;
+  background: #1c1d21;
 }
 
 .hub-banner-notice {
-  background: rgba(245, 196, 81, 0.12);
-  border: 1px solid rgba(245, 196, 81, 0.35);
-  color: #fde68a;
+  background: rgba(0, 158, 236, 0.12);
+  border: 1px solid rgba(0, 158, 236, 0.4);
+  color: #e0f2fe;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   font-size: 13px;
   margin-bottom: 16px;
 }
@@ -213,11 +247,11 @@
 .hub-tier-row {
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border: 1px solid var(--border-hair, #33343a);
+  border-radius: 2px;
   overflow: hidden;
   margin-bottom: 10px;
-  background: #101521;
+  background: var(--bg-sidebar, #1c1d21);
 }
 
 .hub-tier-label {
@@ -226,7 +260,7 @@
   justify-content: center;
   font-size: 28px;
   font-weight: 900;
-  color: #0b0e14;
+  color: #111318;
 }
 
 .hub-tier-dropzone {
@@ -236,21 +270,21 @@
   padding: 10px;
   min-height: 78px;
   align-content: flex-start;
-  transition: background 0.15s ease;
+  transition: background 0.14s ease;
 }
 
 .hub-tier-dropzone.is-over {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(0, 158, 236, 0.14);
 }
 
 .hub-hero-chip {
   position: relative;
-  width: 62px;
-  height: 68px;
-  border-radius: 8px;
+  width: 64px;
+  height: 70px;
+  border-radius: 2px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #182032;
+  border: 1px solid var(--border-hair, #33343a);
+  background: #23242a;
   cursor: grab;
   user-select: none;
   flex-shrink: 0;
@@ -281,40 +315,42 @@
 
 .hub-grid-heroes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
   gap: 12px;
 }
 
 .hub-hero-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 2px;
   overflow: hidden;
-  background: #141a26;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-sidebar, #1c1d21);
+  border: 1px solid var(--border-hair, #33343a);
   text-decoration: none;
   color: inherit;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
 .hub-hero-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.5);
+  transform: translateY(-2px);
+  border-color: var(--accent, #009eec);
 }
 
 .hub-hero-card img {
   width: 100%;
   aspect-ratio: 1 / 1.05;
   object-fit: cover;
+  display: block;
 }
 
 .hub-chat-box {
   display: flex;
   flex-direction: column;
   height: 540px;
-  background: #101521;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
+  background: var(--bg-sidebar, #1c1d21);
+  border: 1px solid var(--border-hair, #33343a);
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -329,10 +365,10 @@
 
 .hub-legacy-frame {
   width: 100%;
-  height: calc(100vh - 57px);
+  height: calc(100vh - 58px);
   border: 0;
   display: block;
-  background: #0d1017;
+  background: var(--bg-void, #23242a);
 }
 
 .hub-feed-layout {
@@ -347,10 +383,6 @@
 }
 
 @media (max-width: 900px) {
-  .hub-feed-layout,
-  .hub-members-layout {
-    grid-template-columns: 1fr !important;
-  }
   .hub-shell {
     grid-template-columns: 1fr;
   }
@@ -371,5 +403,9 @@
   }
   .hub-tier-row {
     grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .hub-feed-layout,
+  .hub-members-layout {
+    grid-template-columns: 1fr !important;
   }
 }

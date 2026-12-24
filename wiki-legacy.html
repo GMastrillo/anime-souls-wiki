@@ -15,9 +15,14 @@
   <script src="assets/motion.js?v=20261221" defer></script>
   <script src="assets/app.js?v=20261221" defer></script>
   <style>
-    html.is-embed .sidebar, html.is-embed .topbar, html.is-embed .site-footer { display: none !important; }
-    html.is-embed .app-shell { grid-template-columns: 1fr !important; }
-    html.is-embed .main-col { margin-left: 0 !important; padding-top: 0 !important; }
+    html.is-embed .sidebar,
+    html.is-embed .pw-topbar,
+    html.is-embed .sidebar-backdrop,
+    html.is-embed .pw-footer,
+    html.is-embed footer { display: none !important; }
+    html.is-embed .app-shell { display: block !important; grid-template-columns: 1fr !important; }
+    html.is-embed .pw-right-main { margin-left: 0 !important; padding-top: 0 !important; width: 100% !important; min-height: 100vh !important; }
+    html.is-embed .workspace { padding-top: 16px !important; }
   </style>
   <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
 </head>
