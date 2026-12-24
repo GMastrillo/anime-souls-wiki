@@ -4,6 +4,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const STATIC_DIRS = ['art', 'portraits', 'pets', 'assets', 'data', 'guias', 'updates'];
+const STATIC_SUBDIRS = ['molduras/arquivos'];
 const STATIC_FILES = ['wiki-legacy.html'];
 
 function copyDirRecursive(src: string, dest: string): void {
@@ -28,6 +29,9 @@ function preserveLegacyStaticPlugin(): Plugin {
       const outDir = path.join(rootDir, 'dist');
       for (const dir of STATIC_DIRS) {
         copyDirRecursive(path.join(rootDir, dir), path.join(outDir, dir));
+      }
+      for (const sub of STATIC_SUBDIRS) {
+        copyDirRecursive(path.join(rootDir, sub), path.join(outDir, sub));
       }
       for (const file of STATIC_FILES) {
         const src = path.join(rootDir, file);

@@ -4,6 +4,7 @@ import {
   Award,
   Check,
   Copy,
+  Flag,
   Gamepad2,
   Image as ImageIcon,
   MessageSquare,
@@ -14,6 +15,12 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { ProfileDashboardWidgets } from '../components/ProfileDashboardWidgets';
+import { ReportModal } from '../components/ReportModal';
+import {
+  detectImageFile,
+  readImageDimensions,
+  validateUploadedImage
+} from '../lib/imageUpload';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
@@ -34,7 +41,7 @@ type ProfileTab = 'overview' | 'tiers' | 'posts' | 'customize';
 export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const navigate = useNavigate();
-  const { user, profile: myProfile, refreshProfile } = useAuth();
+  const { user, profile: myProfile, refreshProfile, openAuthModal } = useAuth();
   const { lang } = useLang();
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -54,6 +61,7 @@ export function ProfilePage() {
   const [titleId, setTitleId] = useState('novato');
   const [heroAvatarQuery, setHeroAvatarQuery] = useState('');
   const [uploadingKind, setUploadingKind] = useState<'avatar' | 'banner' | null>(null);
+  const [reportBannerOpen, setReportBannerOpen] = useState(false);
   const [feedback, setFeedback] = useState<{ msg: string; error?: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -130,14 +138,38 @@ export function ProfilePage() {
       setFeedback({ msg: hubT(lang, 'uploadLocked'), error: true });
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      setFeedback({ msg: hubT(lang, 'uploadErrSize'), error: true });
+
+    const info = await detectImageFile(file);
+    if (!info) {
+      setFeedback({ msg: hubT(lang, 'uploadErrType'), error: true });
       return;
     }
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? 'png';
-    const path = `${profile.id}/${kind}-${Date.now()}.${ext}`;
+
+    const dims = await readImageDimensions(file);
+    if (!dims) {
+      setFeedback({ msg: hubT(lang, 'uploadErrType'), error: true });
+      return;
+    }
+
+    const check = validateUploadedImage(kind, info, file.size, dims);
+    if (check === 'type') {
+      setFeedback({ msg: hubT(lang, 'uploadErrType'), error: true });
+      return;
+    }
+    if (check === 'size') {
+      setFeedback({ msg: hubT(lang, kind === 'banner' ? 'uploadErrBannerSize' : 'uploadErrSize'), error: true });
+      return;
+    }
+    if (check === 'dimensions') {
+      setFeedback({ msg: hubT(lang, 'uploadErrDims'), error: true });
+      return;
+    }
+
+    const path = `${profile.id}/${kind}-${Date.now()}.${info.ext}`;
     setUploadingKind(kind);
-    const { error } = await supabase.storage.from('profile-media').upload(path, file, { upsert: true });
+    const { error } = await supabase.storage
+      .from('profile-media')
+      .upload(path, file, { upsert: true, contentType: info.mime });
     setUploadingKind(null);
     if (error) {
       setFeedback({ msg: error.message, error: true });
@@ -230,7 +262,7 @@ export function ProfilePage() {
   const equippedTitle = getTitleOption(activeTitleId);
 
   const bannerBg = activeCustomBanner
-    ? `url(${activeCustomBanner}) center/cover no-repeat`
+    ? `url("${activeCustomBanner}") center/cover no-repeat`
     : bannerPreset.previewStyle;
 
   const badges: string[] = [];
@@ -246,16 +278,32 @@ export function ProfilePage() {
     <div className="hub-content">
       {/* Header card with properly layered banner + avatar */}
       <div className="hub-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
-        <div style={{ height: 175, background: bannerBg, position: 'relative', zIndex: 0 }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(28,29,33,0.78) 100%)' }} />
+        <div style={{ height: 190, background: bannerBg, position: 'relative', zIndex: 0, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,16,0.04) 0%, rgba(10,12,16,0.12) 42%, rgba(28,29,33,0.92) 100%)' }} />
           {isOwnProfile && (
             <button
               type="button"
               className="hub-btn"
-              style={{ position: 'absolute', top: 14, right: 14, zIndex: 3 }}
+              style={{ position: 'absolute', top: 14, right: 14, zIndex: 3, background: 'rgba(18,19,22,0.72)', backdropFilter: 'blur(8px)' }}
               onClick={() => setTab(tab === 'customize' ? 'overview' : 'customize')}
             >
               <Sparkles size={15} /> {tab === 'customize' ? hubT(lang, 'closeEditor') : hubT(lang, 'customizeProfile')}
+            </button>
+          )}
+          {!isOwnProfile && activeCustomBanner && (
+            <button
+              type="button"
+              className="hub-btn"
+              style={{ position: 'absolute', top: 14, right: 14, zIndex: 3, padding: '5px 9px', fontSize: 11.5, background: 'rgba(18,19,22,0.68)', backdropFilter: 'blur(8px)' }}
+              onClick={() => {
+                if (!user) {
+                  openAuthModal();
+                  return;
+                }
+                setReportBannerOpen(true);
+              }}
+            >
+              <Flag size={12} /> {hubT(lang, 'reportBannerBtn')}
             </button>
           )}
         </div>
@@ -494,7 +542,7 @@ export function ProfilePage() {
               <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'avatarLabel')}</label>
               <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
                 <Upload size={14} /> {uploadingKind === 'avatar' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadAvatarBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => void handleFileUpload('avatar', e.target.files?.[0])} />
+                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('avatar', f); }} />
               </label>
             </div>
             <input className="hub-input" placeholder={hubT(lang, 'avatarSearchPh')} value={heroAvatarQuery} onChange={(e) => setHeroAvatarQuery(e.target.value)} style={{ marginBottom: 8 }} />
@@ -518,9 +566,10 @@ export function ProfilePage() {
               <label style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)' }}>{hubT(lang, 'bannerLabel')}</label>
               <label className="hub-btn" style={{ opacity: canUploadMedia ? 1 : 0.45, cursor: canUploadMedia ? 'pointer' : 'not-allowed', padding: '6px 10px', fontSize: 12.5 }}>
                 <ImageIcon size={14} /> {uploadingKind === 'banner' ? hubT(lang, 'postImageUploading') : canUploadMedia ? hubT(lang, 'uploadBannerBtn') : hubT(lang, 'uploadLocked')}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => void handleFileUpload('banner', e.target.files?.[0])} />
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={!canUploadMedia || uploadingKind !== null} style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void handleFileUpload('banner', f); }} />
               </label>
             </div>
+            <p style={{ margin: '0 0 10px', fontSize: 11.5, color: 'rgba(255,255,255,0.5)' }}>{hubT(lang, 'bannerUploadHint')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
               {PROFILE_BANNERS.map((b) => {
                 const locked = profile.xp < b.minXp && profile.role === 'user';
@@ -634,6 +683,13 @@ export function ProfilePage() {
           )}
         </section>
       )}
+
+      <ReportModal
+        open={reportBannerOpen}
+        targetId={profile.id}
+        targetType="profile_banner"
+        onClose={() => setReportBannerOpen(false)}
+      />
     </div>
   );
 }

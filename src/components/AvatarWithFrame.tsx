@@ -52,6 +52,8 @@ export function AvatarWithFrame({
         src={src}
         alt={alt}
         className="hub-avatar-img"
+        loading="lazy"
+        decoding="async"
         style={{ border: staticBorder }}
       />
       {isImageOverlay && previewValue && (
@@ -59,6 +61,9 @@ export function AvatarWithFrame({
           src={previewValue}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
           className="hub-avatar-overlay"
         />
       )}

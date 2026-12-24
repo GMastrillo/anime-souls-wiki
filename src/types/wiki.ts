@@ -12,7 +12,7 @@ export type ChatRoom = 'geral' | 'montar-time' | 'duvidas';
 
 export type VoteTargetType = 'tier_list' | 'post' | 'comment';
 
-export type ReportTargetType = 'tier_list' | 'post' | 'chat_message';
+export type ReportTargetType = 'tier_list' | 'post' | 'chat_message' | 'profile_banner';
 
 export interface HeroSkill {
   name: string;

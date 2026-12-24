@@ -14,60 +14,68 @@ const RARITY_COLOR: Record<ShopRarity, string> = {
   monarch: '#fde047'
 };
 
+const PAGE_SIZE = 48;
+
 const LABELS = {
   en: {
     title: 'WIKI SOUL SHOP',
-    sub: 'Spend Soul Coins earned from posts, tier lists, likes & check-ins on exclusive animated Wiki cosmetics.',
+    sub: 'Spend Soul Coins earned from posts, tier lists, likes & check-ins on 330 exclusive animated avatar frames, titles & nick colors.',
     balance: 'Your balance',
     searchPh: 'Search shop...',
     codePh: 'Promo code...',
     redeem: 'Redeem',
     all: 'All',
     frame: 'Frames',
-    banner: 'Banners',
     titleTab: 'Titles',
     nick_color: 'Nick Colors',
     buy: 'Buy',
     equip: 'Equip',
     equipped: 'Equipped',
     loginToBuy: 'Sign in to buy',
-    empty: 'No items match your filter.'
+    empty: 'No items match your filter.',
+    loadMore: 'Load more',
+    showingLabel: 'Showing',
+    ofLabel: 'of'
   },
   pt: {
     title: 'LOJINHA DA WIKI (SOUL SHOP)',
-    sub: 'Gaste Soul Coins em molduras animadas circulares, banners do jogo, títulos e cores de nick.',
+    sub: 'Gaste Soul Coins ganhos em posts, tier lists, likes e check-ins em 330 molduras animadas de avatar, títulos e cores de nick exclusivas.',
     balance: 'Seu saldo',
     searchPh: 'Buscar na loja...',
     codePh: 'Cupom / código...',
     redeem: 'Resgatar',
     all: 'Todos',
     frame: 'Molduras',
-    banner: 'Banners',
     titleTab: 'Títulos',
     nick_color: 'Cor do Nick',
     buy: 'Comprar',
     equip: 'Equipar',
     equipped: 'Equipado',
     loginToBuy: 'Entre para comprar',
-    empty: 'Nenhum item encontrado.'
+    empty: 'Nenhum item encontrado.',
+    loadMore: 'Carregar mais',
+    showingLabel: 'Exibindo',
+    ofLabel: 'de'
   },
   es: {
     title: 'TIENDA DE LA WIKI (SOUL SHOP)',
-    sub: 'Gasta Soul Coins en marcos animados circulares, banners del juego, títulos y colores de nick.',
+    sub: 'Gasta Soul Coins ganados con posts, tier lists, likes y check-ins en 330 marcos animados de avatar, títulos y colores de nick exclusivos.',
     balance: 'Tu saldo',
     searchPh: 'Buscar en la tienda...',
     codePh: 'Código / cupón...',
     redeem: 'Canjear',
     all: 'Todos',
     frame: 'Marcos',
-    banner: 'Banners',
     titleTab: 'Títulos',
     nick_color: 'Color del Nick',
     buy: 'Comprar',
     equip: 'Equipar',
     equipped: 'Equipado',
     loginToBuy: 'Entra para comprar',
-    empty: 'No se encontraron artículos.'
+    empty: 'No se encontraron artículos.',
+    loadMore: 'Cargar más',
+    showingLabel: 'Mostrando',
+    ofLabel: 'de'
   }
 };
 
@@ -80,6 +88,7 @@ export function ShopPage() {
   const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<'all' | ShopCategory>('all');
   const [query, setQuery] = useState('');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [promoCode, setPromoCode] = useState('');
   const [redeeming, setRedeeming] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -184,9 +193,13 @@ export function ShopPage() {
   const q = query.trim().toLowerCase();
   const visible = items.filter((i) => {
     if (tab !== 'all' && i.category !== tab) return false;
-    if (q && !itemName(i).toLowerCase().includes(q) && !i.rarity.toLowerCase().includes(q)) return false;
+    if (q) {
+      const hay = [i.name_en, i.name_pt, i.name_es, i.rarity, i.category.replace('_', ' '), i.id].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
+  const shown = visible.slice(0, visibleLimit);
 
   return (
     <div className="hub-content">
@@ -234,7 +247,7 @@ export function ShopPage() {
             style={{ paddingLeft: 32 }}
             placeholder={t.searchPh}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setVisibleLimit(PAGE_SIZE); }}
           />
         </div>
         <form onSubmit={(e) => void handleRedeem(e)} style={{ display: 'flex', gap: 6 }}>
@@ -259,14 +272,13 @@ export function ShopPage() {
           { id: 'all', label: t.all },
           { id: 'frame', label: t.frame },
           { id: 'nick_color', label: t.nick_color },
-          { id: 'title', label: t.titleTab },
-          { id: 'banner', label: t.banner }
+          { id: 'title', label: t.titleTab }
         ] as { id: 'all' | ShopCategory; label: string }[]).map((c) => (
           <button
             key={c.id}
             type="button"
             className={`hub-btn${tab === c.id ? ' hub-btn-primary' : ''}`}
-            onClick={() => setTab(c.id)}
+            onClick={() => { setTab(c.id); setVisibleLimit(PAGE_SIZE); }}
           >
             {c.label}
           </button>
@@ -278,8 +290,12 @@ export function ShopPage() {
           {t.empty}
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))', gap: 14 }}>
-          {visible.map((item) => {
+        <>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginBottom: 10 }}>
+            {t.showingLabel} {shown.length} {t.ofLabel} {visible.length}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))', gap: 14 }}>
+            {shown.map((item) => {
             const owned = ownedIds.has(item.id);
             const equipped = isEquipped(item);
             const rColor = RARITY_COLOR[item.rarity];
@@ -328,9 +344,6 @@ export function ShopPage() {
                       {itemName(item)}
                     </span>
                   )}
-                  {item.category === 'banner' && (
-                    <img src={item.preview_value} alt={itemName(item)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  )}
                 </div>
 
                 <div style={{ fontWeight: 700, fontSize: 15 }}>{itemName(item)}</div>
@@ -363,7 +376,19 @@ export function ShopPage() {
               </div>
             );
           })}
-        </div>
+          </div>
+          {visible.length > shown.length && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+              <button
+                type="button"
+                className="hub-btn hub-btn-primary"
+                onClick={() => setVisibleLimit((n) => n + PAGE_SIZE)}
+              >
+                {t.loadMore} ({visible.length - shown.length})
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

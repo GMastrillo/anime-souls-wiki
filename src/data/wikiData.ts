@@ -193,18 +193,7 @@ export const PROFILE_FRAMES: CosmeticOption[] = [
   { id: 'gold', labelKey: 'frameGold', previewStyle: '3px solid #f5c451', minXp: 20 },
   { id: 'secret', labelKey: 'frameSecret', previewStyle: '3px solid #ff4d6d', minXp: 80 },
   { id: 'eclipse', labelKey: 'frameEclipse', previewStyle: '3px solid #c77dff', minXp: 160 },
-  { id: 'monarch', labelKey: 'frameMonarch', previewStyle: '3px solid #009eec', minXp: 640 },
-  // Soul Shop frames
-  { id: 'frame_cyan', labelKey: 'frameCyan', previewStyle: '3px solid #009eec', minXp: 0 },
-  { id: 'frame_crimson', labelKey: 'frameCrimson', previewStyle: '3px solid #ef4444', minXp: 0 },
-  { id: 'frame_aurora', labelKey: 'frameAurora', previewStyle: '3px solid #38bdf8', minXp: 0 },
-  { id: 'frame_solar', labelKey: 'frameSolar', previewStyle: '3px solid #f5c451', minXp: 0 },
-  { id: 'frame_monarch', labelKey: 'frameMonarchShop', previewStyle: '3px solid #c084fc', minXp: 0 },
-  { id: 'frame_frost', labelKey: 'frameFrost', previewStyle: '3px solid #38bdf8', minXp: 0 },
-  { id: 'frame_sakura', labelKey: 'frameSakura', previewStyle: '3px solid #fb7185', minXp: 0 },
-  { id: 'frame_lightning', labelKey: 'frameLightning', previewStyle: '3px solid #fde047', minXp: 0 },
-  { id: 'frame_inferno', labelKey: 'frameInferno', previewStyle: '3px solid #f97316', minXp: 0 },
-  { id: 'frame_cosmos', labelKey: 'frameCosmos', previewStyle: '3px solid #c084fc', minXp: 0 }
+  { id: 'monarch', labelKey: 'frameMonarch', previewStyle: '3px solid #009eec', minXp: 640 }
 ];
 
 export const PROFILE_TITLES: TitleOption[] = [

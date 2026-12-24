@@ -161,6 +161,36 @@ export function AdminPage() {
     void refreshLogs();
   }
 
+  async function removeBannerFile(url: string | null) {
+    if (!supabase || !url) return;
+    const marker = '/storage/v1/object/public/profile-media/';
+    const idx = url.indexOf(marker);
+    if (idx === -1) return;
+    const path = decodeURIComponent(url.slice(idx + marker.length).split(/[?#]/)[0]);
+    if (!path) return;
+    await supabase.storage.from('profile-media').remove([path]);
+  }
+
+  async function clearCustomBanner(targetId: string, currentUrl: string | null, username?: string): Promise<boolean> {
+    if (!supabase || !isStaff) return false;
+    const { data: oldUrl, error } = await supabase.rpc('admin_clear_custom_banner', { target_user_id: targetId });
+    if (error) {
+      setStatusMsg(error.message);
+      return false;
+    }
+    await removeBannerFile((oldUrl as string | null) ?? currentUrl);
+    setProfiles((prev) => prev.map((p) => (p.id === targetId ? { ...p, custom_banner_url: null } : p)));
+    setStatusMsg(username ? `Removed custom banner from ${username}.` : 'Custom banner removed.');
+    void refreshLogs();
+    return true;
+  }
+
+  async function handleClearCustomBanner(target: Profile) {
+    if (!isStaff) return;
+    if (!window.confirm(`Remove custom banner from ${target.username}?`)) return;
+    await clearCustomBanner(target.id, target.custom_banner_url, target.username);
+  }
+
   async function handleCreateAnnouncement(e: React.FormEvent) {
     e.preventDefault();
     if (!supabase || !user || annMessage.trim().length < 3) return;
@@ -223,6 +253,12 @@ export function AdminPage() {
 
   async function handleDeleteReportedTarget(rep: ReportRow) {
     if (!supabase || !window.confirm(hubT(lang, 'confirmDelete'))) return;
+    if (rep.target_type === 'profile_banner') {
+      const target = profiles.find((p) => p.id === rep.target_id);
+      const ok = await clearCustomBanner(rep.target_id, target?.custom_banner_url ?? null, target?.username);
+      if (ok) await handleReportStatus(rep.id, 'reviewed');
+      return;
+    }
     const table = rep.target_type === 'tier_list' ? 'tier_lists' : rep.target_type === 'post' ? 'community_posts' : 'chat_messages';
     const { error } = await supabase.from(table).delete().eq('id', rep.target_id);
     if (!error) {
@@ -354,6 +390,15 @@ export function AdminPage() {
                       <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
                         {hubT(lang, 'levelShort')} {rank.level} · {p.xp} XP · {p.reputation} {hubT(lang, 'likesLabel')}
                       </div>
+                      {p.custom_banner_url && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 7, flexWrap: 'wrap' }}>
+                          <span style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase' }}>Custom banner</span>
+                          <img src={p.custom_banner_url} alt="" style={{ width: 86, height: 26, objectFit: 'cover', borderRadius: 2, border: '1px solid #33343a' }} />
+                          <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '3px 7px', fontSize: 11 }} onClick={() => void handleClearCustomBanner(p)}>
+                            <Trash2 size={11} /> Remove banner
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -501,14 +546,19 @@ export function AdminPage() {
             <p style={{ margin: 0, color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'noReports')}</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {reports.map((r) => (
+              {reports.map((r) => {
+                const reportedProfile = r.target_type === 'profile_banner' ? profiles.find((p) => p.id === r.target_id) : null;
+                return (
                 <div key={r.id} style={{ padding: 12, borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                   <div>
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 2, background: r.status === 'open' ? 'rgba(248,113,113,0.2)' : 'rgba(52,211,153,0.18)', color: r.status === 'open' ? '#fca5a5' : '#6ee7b7' }}>
                         {r.status.toUpperCase()}
                       </span>
                       <strong>{r.target_type}</strong>
+                      {reportedProfile && (
+                        <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>@{reportedProfile.username}</span>
+                      )}
                     </div>
                     <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'rgba(255,255,255,0.85)' }}>{r.reason}</p>
                   </div>
@@ -528,7 +578,8 @@ export function AdminPage() {
                     )}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
