@@ -80,7 +80,7 @@ const LABELS = {
 };
 
 export function ShopPage() {
-  const { user, profile, refreshProfile, openAuthModal } = useAuth();
+  const { user, profile, isStaff, refreshProfile, openAuthModal } = useAuth();
   const { lang } = useLang();
   const t = LABELS[lang];
 
@@ -296,7 +296,7 @@ export function ShopPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))', gap: 14 }}>
             {shown.map((item) => {
-            const owned = ownedIds.has(item.id);
+            const owned = isStaff || ownedIds.has(item.id);
             const equipped = isEquipped(item);
             const rColor = RARITY_COLOR[item.rarity];
             const canAfford = coins >= item.price;

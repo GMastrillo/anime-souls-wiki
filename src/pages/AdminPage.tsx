@@ -119,17 +119,28 @@ export function AdminPage() {
     void refreshLogs();
   }
 
-  async function handleSetXpDelta(target: Profile, delta: number) {
-    if (!supabase || !isStaff) return;
-    const nextXp = Math.max(0, target.xp + delta);
-    const { error } = await supabase.rpc('admin_set_xp', { target_user_id: target.id, new_xp: nextXp });
+  async function handleAddCoins(target: Profile, delta: number) {
+    if (!supabase || !isAdmin) return;
+    const { data, error } = await supabase.rpc('admin_add_coins', { target_user_id: target.id, amount: delta });
     if (error) {
       setStatusMsg(error.message);
       return;
     }
-    setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, xp: nextXp } : p)));
-    setStatusMsg(`${target.username}: ${nextXp} XP`);
+    const nextCoins = Number(data ?? Math.max(0, (target.coins ?? 0) + delta));
+    setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, coins: nextCoins } : p)));
+    setStatusMsg(`${target.username}: ${delta > 0 ? '+' : ''}${delta} Coins (saldo: ${nextCoins})`);
     void refreshLogs();
+  }
+
+  async function handleCustomCoins(target: Profile) {
+    const raw = window.prompt(`Amount of Soul Coins for ${target.username} (use negative to remove):`, '100');
+    if (raw === null) return;
+    const amount = Number.parseInt(raw.trim(), 10);
+    if (!Number.isFinite(amount) || amount === 0) {
+      setStatusMsg('Invalid coin amount.');
+      return;
+    }
+    await handleAddCoins(target, amount);
   }
 
   async function handleTitleChange(target: Profile, nextTitle: string) {
@@ -388,7 +399,7 @@ export function AdminPage() {
                         )}
                       </div>
                       <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
-                        {hubT(lang, 'levelShort')} {rank.level} · {p.xp} XP · {p.reputation} {hubT(lang, 'likesLabel')}
+                        {hubT(lang, 'levelShort')} {rank.level} · {p.xp} XP · <strong style={{ color: '#f5c451' }}>{p.coins ?? 0} Coins</strong> · {p.reputation} {hubT(lang, 'likesLabel')}
                       </div>
                       {p.custom_banner_url && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 7, flexWrap: 'wrap' }}>
@@ -403,10 +414,17 @@ export function AdminPage() {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void handleSetXpDelta(p, -50)}>-50 XP</button>
-                    <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void handleSetXpDelta(p, 50)}>
-                      <Sparkles size={12} /> +50 XP
-                    </button>
+                    {isAdmin && (
+                      <>
+                        <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12 }} onClick={() => void handleAddCoins(p, -100)}>-100</button>
+                        <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12, color: '#f5c451' }} onClick={() => void handleAddCoins(p, 100)}>
+                          <Sparkles size={12} /> +100 Coins
+                        </button>
+                        <button type="button" className="hub-btn" style={{ padding: '5px 8px', fontSize: 12, color: '#f5c451' }} onClick={() => void handleCustomCoins(p)}>
+                          + Coins
+                        </button>
+                      </>
+                    )}
 
                     <select
                       className="hub-select"
