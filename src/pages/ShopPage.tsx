@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { AvatarWithFrame } from '../components/AvatarWithFrame';
+import { getNickStyleKind, getNickSwatchBackground, StyledName } from '../components/StyledName';
 import type { ShopCategory, ShopItemRow, ShopRarity } from '../types/wiki';
 
 const RARITY_COLOR: Record<ShopRarity, string> = {
@@ -334,9 +335,15 @@ export function ShopPage() {
                     />
                   )}
                   {item.category === 'nick_color' && (
-                    <strong style={{ fontSize: 18, color: item.preview_value }}>
-                      {profile?.username ?? 'GMastrillo'}
-                    </strong>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                      <strong style={{ fontSize: 19 }}>
+                        <StyledName name={profile?.username ?? 'GMastrillo'} nickColor={item.preview_value} />
+                      </strong>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase' }}>
+                        <span style={{ width: 28, height: 10, borderRadius: 99, background: getNickSwatchBackground(item.preview_value), display: 'inline-block', border: '1px solid rgba(255,255,255,0.2)' }} />
+                        {getNickStyleKind(item.preview_value)}
+                      </span>
+                    </div>
                   )}
                   {item.category === 'title' && (
                     <span style={{ padding: '4px 10px', fontSize: 13, fontWeight: 800, color: item.preview_value, background: 'rgba(255,255,255,0.06)', border: `1px solid ${item.preview_value}55`, borderRadius: 2 }}>

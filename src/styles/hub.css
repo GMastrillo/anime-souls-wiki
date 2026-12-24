@@ -654,6 +654,36 @@
   }
 }
 
+/* === Styled Names (Gradient & Holographic Shimmer) === */
+.hub-name-grad {
+  display: inline-block;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.hub-name-holo {
+  display: inline-block;
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  animation: hubHoloShift 2.8s linear infinite;
+}
+
+@keyframes hubHoloShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 260% 50%;
+  }
+}
+
 /* === Profile customize: scrollable frame picker === */
 .hub-frame-scroll {
   max-height: clamp(240px, 45vh, 380px);

@@ -7,6 +7,7 @@ import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
 import { computeRank, getTitleOption, LEVEL_MILESTONES } from '../data/wikiData';
 import { AvatarWithFrame } from '../components/AvatarWithFrame';
+import { StyledName } from '../components/StyledName';
 import type { XpLeaderboardRow } from '../types/wiki';
 
 type PeriodKey = '7' | '30' | 'all';
@@ -166,8 +167,8 @@ export function RankingPage() {
               </span>
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: 19, color: myProfile?.nick_color ?? '#fff' }}>
-                {myProfile?.username ?? hubT(lang, 'playerFallback')}
+              <div style={{ fontWeight: 800, fontSize: 19 }}>
+                <StyledName name={myProfile?.username ?? hubT(lang, 'playerFallback')} nickColor={myProfile?.nick_color} />
               </div>
               <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.68)', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span>{myXp} {hubT(lang, 'totalXpLabel')}</span>
@@ -271,7 +272,9 @@ export function RankingPage() {
                       frameId={r.frame_id}
                     />
                   </div>
-                  <div style={{ fontWeight: 800, fontSize: 13.5, color: r.nick_color ?? '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.username}</div>
+                  <div style={{ fontWeight: 800, fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <StyledName name={r.username} nickColor={r.nick_color} />
+                  </div>
                   <div style={{ color: '#f5c451', fontWeight: 800, fontSize: 12.5, marginTop: 2 }}>+{r.period_xp} XP</div>
                 </Link>
               );
@@ -328,7 +331,7 @@ export function RankingPage() {
                     <AvatarWithFrame src={r.avatar_url ?? '/portraits/001.jpg'} alt={r.username} size={38} frameId={r.frame_id} />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span style={{ color: r.nick_color ?? '#fff' }}>{r.username}</span>
+                        <StyledName name={r.username} nickColor={r.nick_color} />
                         {r.role !== 'user' && <Shield size={13} color="#009eec" />}
                         <span style={{ fontSize: 11, fontWeight: 700, color: title.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 2 }}>
                           {hubT(lang, title.labelKey)}

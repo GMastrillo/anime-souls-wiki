@@ -26,6 +26,7 @@ import {
   POST_TYPE_STYLES
 } from '../data/wikiData';
 import { AvatarWithFrame } from '../components/AvatarWithFrame';
+import { StyledName } from '../components/StyledName';
 import { RealtimeChat } from '../components/RealtimeChat';
 import { ReportModal } from '../components/ReportModal';
 import type { CommunityPostRow, Hero, PostCommentRow, PostMode, PostType } from '../types/wiki';
@@ -500,8 +501,8 @@ export function CommunityPage() {
                           />
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, color: p.profiles?.nick_color ?? '#fff', textDecoration: 'none', fontSize: 14 }}>
-                                {p.profiles?.username ?? hubT(lang, 'playerFallback')}
+                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, textDecoration: 'none', fontSize: 14 }}>
+                                <StyledName name={p.profiles?.username ?? hubT(lang, 'playerFallback')} nickColor={p.profiles?.nick_color} />
                               </Link>
                               <span style={{ fontSize: 11, fontWeight: 700, color: authorTitle.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 2 }}>
                                 {hubT(lang, authorTitle.labelKey)}
@@ -611,8 +612,8 @@ export function CommunityPage() {
                                 <div key={c.id} style={{ background: '#1c1d21', border: '1px solid #33343a', padding: 10, borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                                   <div style={{ flex: 1 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: c.profiles?.nick_color ?? '#fff', textDecoration: 'none' }}>
-                                        {c.profiles?.username ?? hubT(lang, 'playerFallback')}
+                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, textDecoration: 'none' }}>
+                                        <StyledName name={c.profiles?.username ?? hubT(lang, 'playerFallback')} nickColor={c.profiles?.nick_color} />
                                       </Link>
                                       <span style={{ fontSize: 10.5, color: cTitle.color }}>{hubT(lang, cTitle.labelKey)}</span>
                                     </div>

@@ -74,6 +74,7 @@ export interface Profile {
   streak_days?: number;
   last_checkin_at?: string | null;
   nick_color?: string | null;
+  nick_style?: 'solid' | 'gradient' | 'holographic' | null;
   banned_until?: string | null;
   ban_reason?: string;
   created_at: string;
@@ -170,6 +171,7 @@ export interface XpLeaderboardRow {
   frame_id: string;
   title_id: string;
   nick_color?: string | null;
+  nick_style?: 'solid' | 'gradient' | 'holographic' | null;
   coins?: number;
   streak_days?: number;
   total_xp: number;

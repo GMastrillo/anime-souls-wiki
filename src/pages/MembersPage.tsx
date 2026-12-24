@@ -5,7 +5,9 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
-import { computeRank, getTitleOption, PROFILE_BANNERS, PROFILE_FRAMES } from '../data/wikiData';
+import { computeRank, getTitleOption, PROFILE_BANNERS } from '../data/wikiData';
+import { AvatarWithFrame } from '../components/AvatarWithFrame';
+import { StyledName } from '../components/StyledName';
 import type { Profile } from '../types/wiki';
 
 export function MembersPage() {
@@ -71,22 +73,14 @@ export function MembersPage() {
             {myProfile ? (
               <>
                 <div style={{ position: 'relative', display: 'inline-block', marginBottom: 10 }}>
-                  <img
-                    src={myProfile.avatar_url ?? '/portraits/001.jpg'}
-                    alt={myProfile.username}
-                    style={{
-                      width: 78,
-                      height: 78,
-                      borderRadius: '50%',
-                      objectFit: 'cover',
-                      border: (PROFILE_FRAMES.find((f) => f.id === myProfile.frame_id) ?? PROFILE_FRAMES[0]).previewStyle
-                    }}
-                  />
-                  <span style={{ position: 'absolute', bottom: 0, right: -2, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#111318', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
+                  <AvatarWithFrame src={myProfile.avatar_url ?? '/portraits/001.jpg'} alt={myProfile.username} size={78} frameId={myProfile.frame_id} />
+                  <span style={{ position: 'absolute', bottom: 0, right: -2, zIndex: 4, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#111318', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                     {myRank.level}
                   </span>
                 </div>
-                <div style={{ fontWeight: 800, fontSize: 16 }}>{myProfile.username}</div>
+                <div style={{ fontWeight: 800, fontSize: 16 }}>
+                  <StyledName name={myProfile.username} nickColor={myProfile.nick_color} />
+                </div>
                 <div style={{ fontSize: 12, color: getTitleOption(myProfile.title_id).color, marginTop: 2 }}>
                   {hubT(lang, getTitleOption(myProfile.title_id).labelKey)} · {myProfile.xp} XP
                 </div>
@@ -147,7 +141,6 @@ export function MembersPage() {
                 const rank = computeRank(m.xp);
                 const title = getTitleOption(m.title_id);
                 const banner = PROFILE_BANNERS.find((b) => b.id === m.banner_id) ?? PROFILE_BANNERS[0];
-                const frame = PROFILE_FRAMES.find((f) => f.id === m.frame_id) ?? PROFILE_FRAMES[0];
                 const bannerBg = m.custom_banner_url
                   ? `url(${m.custom_banner_url}) center/cover no-repeat`
                   : banner.previewStyle;
@@ -157,18 +150,14 @@ export function MembersPage() {
                     <div style={{ height: 64, background: bannerBg, position: 'relative', zIndex: 0 }} />
                     <div style={{ position: 'relative', zIndex: 2, padding: '0 14px 16px', marginTop: -32, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
                       <div style={{ position: 'relative' }}>
-                        <img
-                          src={m.avatar_url ?? '/portraits/001.jpg'}
-                          alt={m.username}
-                          style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, background: '#1c1d21', display: 'block' }}
-                        />
-                        <span style={{ position: 'absolute', bottom: -2, right: -2, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
+                        <AvatarWithFrame src={m.avatar_url ?? '/portraits/001.jpg'} alt={m.username} size={64} frameId={m.frame_id} />
+                        <span style={{ position: 'absolute', bottom: -2, right: -2, zIndex: 4, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                           {rank.level}
                         </span>
                       </div>
 
                       <div style={{ marginTop: 8, fontWeight: 800, fontSize: 15, display: 'flex', alignItems: 'center', gap: 4 }}>
-                        {m.username}
+                        <StyledName name={m.username} nickColor={m.nick_color} />
                         {m.role !== 'user' && <Shield size={13} color="#009eec" />}
                       </div>
 

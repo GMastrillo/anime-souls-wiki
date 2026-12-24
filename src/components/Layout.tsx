@@ -31,6 +31,7 @@ import { useLang, type WikiLang } from '../context/LangContext';
 import { HEROES } from '../data/wikiData';
 import { AuthModal } from './AuthModal';
 import { AvatarWithFrame } from './AvatarWithFrame';
+import { StyledName } from './StyledName';
 
 const NAV_LABELS: Record<WikiLang, Record<string, string>> = {
   en: {
@@ -455,7 +456,11 @@ export function Layout({ children }: { children: ReactNode }) {
                     size={26}
                     frameId={profile?.frame_id}
                   />
-                  <span className="hub-profile-name" style={{ color: profile?.nick_color ?? undefined }}>{profile?.username ?? 'Player'}</span>
+                  <StyledName
+                    name={profile?.username ?? 'Player'}
+                    nickColor={profile?.nick_color}
+                    className="hub-profile-name"
+                  />
                   {isStaff && <Shield size={14} color="#009eec" />}
                 </button>
                 {menuOpen && (

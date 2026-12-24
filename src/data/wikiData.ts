@@ -205,12 +205,24 @@ export const PROFILE_TITLES: TitleOption[] = [
   { id: 'monarch_wiki', labelKey: 'titleMonarchWiki', color: '#ff4d8d', minXp: 640 },
   { id: 'goat', labelKey: 'titleGoat', color: '#fde047', minXp: 1280 },
   { id: 'staff', labelKey: 'titleStaff', color: '#009eec', minXp: 0, staffOnly: true },
-  // Soul Shop titles
-  { id: 'title_strategist', labelKey: 'titleEstrategista', color: '#38bdf8', minXp: 0 },
-  { id: 'title_tower_climber', labelKey: 'titleTowerMaster', color: '#fb923c', minXp: 0 },
-  { id: 'title_theorycrafter', labelKey: 'titleVeterano', color: '#c084fc', minXp: 0 },
-  { id: 'title_boss_slayer', labelKey: 'titleBossHunter', color: '#f5c451', minXp: 0 },
-  { id: 'title_wiki_monarch', labelKey: 'titleMonarchWiki', color: '#fde047', minXp: 0 }
+  // Soul Shop titles (distinct labels)
+  { id: 'title_strategist', labelKey: 'titleMasterStrat', color: '#38bdf8', minXp: 0 },
+  { id: 'title_tower_climber', labelKey: 'titleSpireRunner', color: '#fb923c', minXp: 0 },
+  { id: 'title_theorycrafter', labelKey: 'titleTheory', color: '#c084fc', minXp: 0 },
+  { id: 'title_boss_slayer', labelKey: 'titleNightmareSlayer', color: '#f5c451', minXp: 0 },
+  { id: 'title_wiki_monarch', labelKey: 'titleWikiMonarchShop', color: '#fde047', minXp: 0 },
+  { id: 'title_collector', labelKey: 'titleCollector', color: '#60a5fa', minXp: 0 },
+  { id: 'title_explorer', labelKey: 'titleExplorer', color: '#34d399', minXp: 0 },
+  { id: 'title_summoner', labelKey: 'titleSummoner', color: '#f472b6', minXp: 0 },
+  { id: 'title_abyss_walker', labelKey: 'titleAbyssWalker', color: '#818cf8', minXp: 0 },
+  { id: 'title_night_owl', labelKey: 'titleNightOwl', color: '#94a3b8', minXp: 0 },
+  { id: 'title_carry', labelKey: 'titleMainCarry', color: '#fb7185', minXp: 0 },
+  { id: 'title_whale', labelKey: 'titleMythicHunter', color: '#c084fc', minXp: 0 },
+  { id: 'title_speedrunner', labelKey: 'titleHourglass', color: '#38bdf8', minXp: 0 },
+  { id: 'title_masked', labelKey: 'titleMaskedSov', color: '#f97316', minXp: 0 },
+  { id: 'title_aurora_saint', labelKey: 'titleAuroraSaint', color: '#2dd4bf', minXp: 0 },
+  { id: 'title_immortal', labelKey: 'titleImmortal', color: '#f5c451', minXp: 0 },
+  { id: 'title_godslayer', labelKey: 'titleGodslayer', color: '#fde047', minXp: 0 }
 ];
 
 export function getTitleOption(titleId: string | undefined): TitleOption {

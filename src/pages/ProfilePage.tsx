@@ -18,6 +18,8 @@ import {
 import { supabase } from '../lib/supabase';
 import { AvatarWithFrame } from '../components/AvatarWithFrame';
 import { ProfileDashboardWidgets } from '../components/ProfileDashboardWidgets';
+import { StyledName } from '../components/StyledName';
+import { NickStylePicker } from '../components/NickStylePicker';
 import { ReportModal } from '../components/ReportModal';
 import {
   detectImageFile,
@@ -560,6 +562,15 @@ export function ProfilePage() {
             <p style={{ margin: '6px 0 0', fontSize: 11.5, color: 'rgba(255,255,255,0.45)' }}>{hubT(lang, 'framesScrollHint')}</p>
           </div>
 
+          <NickStylePicker
+            username={profile.username}
+            currentColor={profile.nick_color}
+            onChanged={async () => {
+              const { data } = await supabase!.from('profiles').select('*').eq('id', profile.id).maybeSingle();
+              if (data) setProfile(data as Profile);
+            }}
+          />
+
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="hub-btn" onClick={() => setTab('overview')}>
               <ArrowLeft size={15} /> {hubT(lang, 'closeEditor')}
@@ -655,7 +666,9 @@ export function ProfilePage() {
 
             <div style={{ paddingTop: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: 25, color: profile.nick_color ?? '#fff' }}>{profile.username}</h1>
+                <h1 style={{ margin: 0, fontSize: 25 }}>
+                  <StyledName name={profile.username} nickColor={profile.nick_color} />
+                </h1>
                 <span style={{ background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11.5, padding: '2px 9px', borderRadius: 2 }}>
                   {hubT(lang, 'levelShort')} {rank.level} · {hubT(lang, rank.titleKey)}
                 </span>

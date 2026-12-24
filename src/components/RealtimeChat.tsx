@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Flag, Hash, Send, Shield, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AvatarWithFrame } from './AvatarWithFrame';
+import { StyledName } from './StyledName';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
@@ -198,9 +199,13 @@ export function RealtimeChat() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <Link
                       to={`/perfil/${encodeURIComponent(m.profiles?.username ?? '')}`}
-                      style={{ fontWeight: 700, fontSize: 13.5, color: m.profiles?.nick_color ?? (role !== 'user' ? '#009eec' : '#eef2f8'), textDecoration: 'none' }}
+                      style={{ fontWeight: 700, fontSize: 13.5, textDecoration: 'none' }}
                     >
-                      {m.profiles?.username ?? 'Jogador'}
+                      <StyledName
+                        name={m.profiles?.username ?? 'Jogador'}
+                        nickColor={m.profiles?.nick_color}
+                        fallbackColor={role !== 'user' ? '#009eec' : '#eef2f8'}
+                      />
                     </Link>
                     {role !== 'user' && (
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 10.5, fontWeight: 800, color: '#009eec' }}>
