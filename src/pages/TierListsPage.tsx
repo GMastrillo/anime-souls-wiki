@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
 import {
-  CATEGORY_LABELS,
+  CATEGORY_LABEL_KEYS,
   HEROES_BY_ID,
   TIER_COLORS,
   TIER_KEYS,
@@ -141,36 +141,26 @@ export function TierListsPage() {
       {activeTab === 'gallery' ? (
         <>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
-            <select
-              className="hub-select"
-              style={{ maxWidth: 210 }}
-              value={category}
-              onChange={(e) => setCategory(e.target.value as TierCategory | 'all')}
-            >
-              <option value="all">Todas as categorias</option>
-              <option value="pve">PvE / História</option>
-              <option value="raid">Raid / Boss</option>
-              <option value="pvp">PvP / Arena</option>
-              <option value="beginner">Iniciantes</option>
+            <select className="hub-select" style={{ maxWidth: 210 }} value={category} onChange={(e) => setCategory(e.target.value as TierCategory | 'all')}>
+              <option value="all">{hubT(lang, 'allCategories')}</option>
+              <option value="pve">{hubT(lang, 'catPve')}</option>
+              <option value="raid">{hubT(lang, 'catRaid')}</option>
+              <option value="pvp">{hubT(lang, 'catPvp')}</option>
+              <option value="beginner">{hubT(lang, 'catBeginner')}</option>
             </select>
 
-            <select
-              className="hub-select"
-              style={{ maxWidth: 190 }}
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'votes' | 'recent')}
-            >
-              <option value="votes">Mais votadas</option>
-              <option value="recent">Mais recentes</option>
+            <select className="hub-select" style={{ maxWidth: 190 }} value={sortBy} onChange={(e) => setSortBy(e.target.value as 'votes' | 'recent')}>
+              <option value="votes">{hubT(lang, 'sortVotes')}</option>
+              <option value="recent">{hubT(lang, 'sortRecent')}</option>
             </select>
           </div>
 
           {loading ? (
-            <p style={{ color: '#94a3b8' }}>Carregando Tier Lists...</p>
+            <p style={{ color: '#94a3b8' }}>{hubT(lang, 'loading')}</p>
           ) : filteredItems.length === 0 ? (
             <div className="hub-card" style={{ textAlign: 'center', padding: 36 }}>
-              <p style={{ margin: '0 0 12px', color: '#94a3b8' }}>Nenhuma Tier List publicada nesta categoria ainda.</p>
-              <Link to="/tier-lists/criar" className="hub-btn hub-btn-primary">Seja o primeiro a publicar</Link>
+              <p style={{ margin: '0 0 12px', color: '#94a3b8' }}>{hubT(lang, 'noTiers')}</p>
+              <Link to="/tier-lists/criar" className="hub-btn hub-btn-primary">{hubT(lang, 'beFirstTier')}</Link>
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: 14 }}>
@@ -182,7 +172,7 @@ export function TierListsPage() {
                       <div>
                         <h3 style={{ margin: 0, fontSize: 16 }}>{tl.title}</h3>
                         <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 3 }}>
-                          {CATEGORY_LABELS[tl.category]} · {tl.patch}
+                          {hubT(lang, CATEGORY_LABEL_KEYS[tl.category])} · {tl.patch}
                         </div>
                       </div>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'rgba(245,196,81,0.14)', color: '#f5c451', padding: '4px 9px', borderRadius: 999, fontWeight: 700, fontSize: 12.5 }}>
@@ -194,12 +184,12 @@ export function TierListsPage() {
                       {topHeroes.length > 0 ? topHeroes.map((h) => (
                         <img key={h.id} src={h.portrait} alt={h.name} title={h.name} style={{ width: 42, height: 42, borderRadius: 7, objectFit: 'cover', border: '1px solid rgba(255,93,115,0.5)' }} />
                       )) : (
-                        <span style={{ fontSize: 12, color: '#64748b' }}>Sem heróis no Tier S</span>
+                        <span style={{ fontSize: 12, color: '#64748b' }}>{hubT(lang, 'noTierS')}</span>
                       )}
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: '#94a3b8', marginTop: 'auto', paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                      <span>Por <strong style={{ color: '#e2e8f0' }}>{tl.profiles?.username ?? 'Jogador'}</strong></span>
+                      <span>{hubT(lang, 'byWord')} <strong style={{ color: '#e2e8f0' }}>{tl.profiles?.username ?? hubT(lang, 'playerFallback')}</strong></span>
                       <span>{new Date(tl.created_at).toLocaleDateString('pt-BR')}</span>
                     </div>
                   </Link>
@@ -219,18 +209,18 @@ export function TierListsPage() {
                   className={`hub-btn${avgCategory === cat ? ' hub-btn-primary' : ''}`}
                   onClick={() => setAvgCategory(cat)}
                 >
-                  {CATEGORY_LABELS[cat]}
+                  {hubT(lang, CATEGORY_LABEL_KEYS[cat])}
                 </button>
               ))}
             </div>
             <span style={{ fontSize: 13, color: '#94a3b8' }}>
-              Baseado em <strong>{communityAverage.listCount}</strong> Tier Lists publicadas (S=5, A=4, B=3, C=2, D=1)
+              {hubT(lang, 'avgBasedOn')} <strong>{communityAverage.listCount}</strong> {hubT(lang, 'avgListsSuffix')}
             </span>
           </div>
 
           {communityAverage.listCount === 0 ? (
             <div className="hub-card" style={{ textAlign: 'center', padding: 32 }}>
-              <p style={{ margin: 0, color: '#94a3b8' }}>Ainda não há Tier Lists publicadas em {CATEGORY_LABELS[avgCategory]} para calcular a média.</p>
+              <p style={{ margin: 0, color: '#94a3b8' }}>{hubT(lang, 'noAvgData')}</p>
             </div>
           ) : (
             TIER_KEYS.map((tk) => (

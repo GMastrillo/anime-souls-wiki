@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Check, Copy, Download, Flag, ThumbsUp, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
-import { CATEGORY_LABELS, HEROES_BY_ID, TIER_COLORS, TIER_KEYS } from '../data/wikiData';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
+import { CATEGORY_LABEL_KEYS, HEROES_BY_ID, TIER_COLORS, TIER_KEYS } from '../data/wikiData';
 import { ReportModal } from '../components/ReportModal';
 import type { TierListRow } from '../types/wiki';
 
@@ -20,6 +22,7 @@ async function loadImage(src: string): Promise<HTMLImageElement | null> {
 export function TierListDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { user, isStaff, openAuthModal } = useAuth();
+  const { lang } = useLang();
   const navigate = useNavigate();
 
   const [tierList, setTierList] = useState<TierListRow | null>(null);
@@ -141,7 +144,7 @@ export function TierListDetailPage() {
     ctx.fillStyle = '#94a3b8';
     ctx.font = '15px system-ui, sans-serif';
     ctx.fillText(
-      `${CATEGORY_LABELS[tierList.category]} · ${tierList.patch} · Por ${tierList.profiles?.username ?? 'Jogador'} · anime-souls-wiki`,
+      `${hubT(lang, CATEGORY_LABEL_KEYS[tierList.category])} · ${tierList.patch} · ${hubT(lang, 'byWord')} ${tierList.profiles?.username ?? hubT(lang, 'playerFallback')} · anime-souls-wiki`,
       24,
       68
     );
@@ -213,9 +216,9 @@ export function TierListDetailPage() {
         <div>
           <h1 style={{ margin: 0, fontSize: 26 }}>{tierList.title}</h1>
           <p style={{ margin: '6px 0 0', color: '#94a3b8', fontSize: 13.5 }}>
-            {CATEGORY_LABELS[tierList.category]} · {tierList.patch} · Criada por{' '}
+            {hubT(lang, CATEGORY_LABEL_KEYS[tierList.category])} · {tierList.patch} · {hubT(lang, 'byWord')}{' '}
             <Link to={`/perfil/${encodeURIComponent(tierList.profiles?.username ?? '')}`} style={{ color: '#009eec', textDecoration: 'none', fontWeight: 700 }}>
-              {tierList.profiles?.username ?? 'Jogador'}
+              {tierList.profiles?.username ?? hubT(lang, 'playerFallback')}
             </Link>
           </p>
         </div>
@@ -226,20 +229,20 @@ export function TierListDetailPage() {
             className={`hub-btn${hasVoted ? ' hub-btn-primary' : ''}`}
             onClick={() => void toggleVote()}
           >
-            <ThumbsUp size={15} /> {hasVoted ? 'Votado' : 'Upvote'} ({tierList.upvotes_count})
+            <ThumbsUp size={15} /> {hasVoted ? hubT(lang, 'voted') : hubT(lang, 'upvote')} ({tierList.upvotes_count})
           </button>
           <button type="button" className="hub-btn" onClick={() => void handleCopyLink()}>
-            {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? 'Link copiado!' : 'Copiar Link'}
+            {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? hubT(lang, 'copied') : hubT(lang, 'copyLink')}
           </button>
           <button type="button" className="hub-btn" disabled={exporting} onClick={() => void handleExportPng()}>
-            <Download size={15} /> {exporting ? 'Exportando...' : 'Baixar PNG'}
+            <Download size={15} /> {exporting ? hubT(lang, 'exporting') : hubT(lang, 'exportPng')}
           </button>
           <button type="button" className="hub-btn" onClick={() => setReportOpen(true)}>
-            <Flag size={15} /> Denunciar
+            <Flag size={15} /> {hubT(lang, 'reportBtn')}
           </button>
           {canDelete && (
             <button type="button" className="hub-btn hub-btn-danger" onClick={() => void handleDelete()}>
-              <Trash2 size={15} /> Apagar
+              <Trash2 size={15} /> {hubT(lang, 'delete')}
             </button>
           )}
         </div>

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   Flame,
   Flag,
+  Image as ImageIcon,
   MessageCircle,
   MessageSquare,
   Pin,
@@ -17,10 +18,17 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { hubT } from '../lib/hubI18n';
-import { getTitleOption, HEROES, HEROES_BY_ID, POST_TYPE_LABELS } from '../data/wikiData';
+import {
+  getTitleOption,
+  HEROES,
+  HEROES_BY_ID,
+  POST_MODE_KEYS,
+  POST_TYPE_STYLES,
+  PROFILE_FRAMES
+} from '../data/wikiData';
 import { RealtimeChat } from '../components/RealtimeChat';
 import { ReportModal } from '../components/ReportModal';
-import type { CommunityPostRow, Hero, PostCommentRow, PostType } from '../types/wiki';
+import type { CommunityPostRow, Hero, PostCommentRow, PostMode, PostType } from '../types/wiki';
 
 type FeedFilter = 'all' | 'hot' | PostType;
 
@@ -41,11 +49,14 @@ export function CommunityPage() {
 
   const [composerOpen, setComposerOpen] = useState(Boolean(initialHero));
   const [postType, setPostType] = useState<PostType>('team');
+  const [postMode, setPostMode] = useState<PostMode>('general');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [formation, setFormation] = useState('');
   const [selectedHeroIds, setSelectedHeroIds] = useState<string[]>(initialHero ? [initialHero] : []);
   const [heroPickerQuery, setHeroPickerQuery] = useState('');
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [uploadingImg, setUploadingImg] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [reportTargetId, setReportTargetId] = useState<string | null>(null);
@@ -54,6 +65,8 @@ export function CommunityPage() {
   const [commentsByPost, setCommentsByPost] = useState<Record<string, PostCommentRow[]>>({});
   const [commentDraft, setCommentDraft] = useState('');
   const [sendingComment, setSendingComment] = useState(false);
+
+  const locale = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en-US';
 
   useEffect(() => {
     let active = true;
@@ -119,14 +132,47 @@ export function CommunityPage() {
 
   const pickerMatches = useMemo(() => {
     const q = heroPickerQuery.trim().toLowerCase();
-    if (!q) return HEROES.slice(0, 12);
-    return HEROES.filter((h) => h.name.toLowerCase().includes(q)).slice(0, 12);
+    if (!q) return HEROES.slice(0, 14);
+    return HEROES.filter((h) => h.name.toLowerCase().includes(q)).slice(0, 14);
   }, [heroPickerQuery]);
 
   function toggleHeroSelection(hid: string) {
-    setSelectedHeroIds((prev) =>
-      prev.includes(hid) ? prev.filter((x) => x !== hid) : [...prev, hid].slice(0, 10)
-    );
+    setSelectedHeroIds((prev) => {
+      if (prev.includes(hid)) return prev.filter((x) => x !== hid);
+      const limit = postType === 'team' ? 5 : 10;
+      if (prev.length >= limit) return prev;
+      return [...prev, hid];
+    });
+  }
+
+  async function handleImageUpload(file: File | undefined) {
+    if (!file || !supabase) return;
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    setFormError(null);
+    if (file.size > 4 * 1024 * 1024) {
+      setFormError(hubT(lang, 'errImgSize'));
+      return;
+    }
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? 'png';
+    const path = `${user.id}/post-${Date.now()}.${ext}`;
+    setUploadingImg(true);
+    let { error } = await supabase.storage.from('community-media').upload(path, file, { upsert: true });
+    let bucketUsed = 'community-media';
+    if (error && error.message.toLowerCase().includes('bucket')) {
+      const retry = await supabase.storage.from('profile-media').upload(path, file, { upsert: true });
+      error = retry.error;
+      bucketUsed = 'profile-media';
+    }
+    setUploadingImg(false);
+    if (error) {
+      setFormError(error.message);
+      return;
+    }
+    const { data } = supabase.storage.from(bucketUsed).getPublicUrl(path);
+    setImageUrl(data.publicUrl);
   }
 
   async function handlePublish(e: React.FormEvent) {
@@ -138,20 +184,25 @@ export function CommunityPage() {
     }
     if (!supabase) return;
     if (title.trim().length < 3) {
-      setFormError('Título precisa ter pelo menos 3 caracteres.');
+      setFormError(hubT(lang, 'errTitleLen'));
       return;
     }
     if (content.trim().length < 10) {
-      setFormError('Escreva pelo menos 10 caracteres.');
+      setFormError(hubT(lang, 'errContentLen'));
       return;
     }
     if (postType === 'team' && selectedHeroIds.length === 0) {
-      setFormError('Selecione pelo menos 1 herói para o Time.');
+      setFormError(hubT(lang, 'errTeamHero'));
       return;
     }
 
+    const meta: Record<string, string> = {};
+    if (formation.trim()) meta.formation = formation.trim();
+    if (postMode !== 'general') meta.mode = postMode;
+    if (imageUrl) meta.image_url = imageUrl;
+
     setSubmitting(true);
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('community_posts')
       .insert({
         user_id: user.id,
@@ -159,21 +210,41 @@ export function CommunityPage() {
         title: title.trim(),
         content: content.trim(),
         character_ids: selectedHeroIds,
-        metadata: formation.trim() ? { formation: formation.trim() } : {}
+        metadata: meta,
+        image_url: imageUrl
       })
       .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
       .single();
 
+    if (error && error.message.includes('image_url')) {
+      const retry = await supabase
+        .from('community_posts')
+        .insert({
+          user_id: user.id,
+          type: postType,
+          title: title.trim(),
+          content: content.trim(),
+          character_ids: selectedHeroIds,
+          metadata: meta
+        })
+        .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
+
     setSubmitting(false);
     if (error || !data) {
-      setFormError(error?.message ?? 'Erro ao publicar.');
+      setFormError(error?.message ?? 'Error publishing post.');
       return;
     }
     setPosts((prev) => [data as CommunityPostRow, ...prev]);
     setTitle('');
     setContent('');
     setFormation('');
+    setPostMode('general');
     setSelectedHeroIds([]);
+    setImageUrl(null);
     setComposerOpen(false);
   }
 
@@ -209,8 +280,7 @@ export function CommunityPage() {
   }
 
   async function handleDeletePost(postId: string) {
-    if (!supabase) return;
-    if (!window.confirm('Apagar esta publicação?')) return;
+    if (!supabase || !window.confirm(hubT(lang, 'confirmDelete'))) return;
     const { error } = await supabase.from('community_posts').delete().eq('id', postId);
     if (!error) setPosts((prev) => prev.filter((p) => p.id !== postId));
   }
@@ -292,7 +362,6 @@ export function CommunityPage() {
 
   return (
     <div className="hub-content">
-      {/* Header padrão Prydwen do Feed Geral */}
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
           <h1 className="hub-sec-title">{hubT(lang, 'feedTitle')}</h1>
@@ -315,12 +384,11 @@ export function CommunityPage() {
         <RealtimeChat />
       ) : (
         <div className="hub-feed-layout">
-          {/* Coluna Principal do Feed */}
           <div>
-            {/* Barra rápida "Criar uma publicação +" */}
+            {/* Trigger bar for Create Post Modal */}
             <button
               type="button"
-              onClick={() => setComposerOpen((v) => !v)}
+              onClick={() => setComposerOpen(true)}
               className="hub-card"
               style={{
                 width: '100%',
@@ -331,7 +399,7 @@ export function CommunityPage() {
                 gap: 12,
                 cursor: 'pointer',
                 textAlign: 'left',
-                color: '#94a3b8'
+                color: 'rgba(255,255,255,0.68)'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -341,78 +409,12 @@ export function CommunityPage() {
               <span className="hub-btn hub-btn-primary" style={{ padding: '6px 10px' }}><Plus size={15} /></span>
             </button>
 
-            {composerOpen && (
-              <form onSubmit={(e) => void handlePublish(e)} className="hub-card" style={{ marginBottom: 16, display: 'grid', gap: 12 }}>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  {(['team', 'tip', 'question', 'showcase'] as PostType[]).map((pt) => (
-                    <button
-                      key={pt}
-                      type="button"
-                      className={`hub-btn${postType === pt ? ' hub-btn-primary' : ''}`}
-                      style={{ padding: '6px 11px', fontSize: 12.5 }}
-                      onClick={() => setPostType(pt)}
-                    >
-                      {POST_TYPE_LABELS[pt].label}
-                    </button>
-                  ))}
-                </div>
-
-                <input className="hub-input" maxLength={120} placeholder="Título da publicação..." value={title} onChange={(e) => setTitle(e.target.value)} />
-
-                {postType === 'team' && (
-                  <input className="hub-input" maxLength={120} placeholder="Formação / Runas (opcional, ex: 2-3 · Fúria/Vigor)" value={formation} onChange={(e) => setFormation(e.target.value)} />
-                )}
-
-                <div>
-                  <label style={{ display: 'block', fontSize: 12.5, color: '#94a3b8', marginBottom: 6 }}>
-                    Personagens citados ({selectedHeroIds.length}/10) — vincula automaticamente à página do herói:
-                  </label>
-                  {selectedHeroIds.length > 0 && (
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-                      {selectedHeroIds.map((hid) => {
-                        const h = HEROES_BY_ID.get(hid);
-                        if (!h) return null;
-                        return (
-                          <button key={hid} type="button" className="hub-btn" style={{ padding: '4px 8px', fontSize: 12 }} onClick={() => toggleHeroSelection(hid)}>
-                            <img src={h.portrait} alt={h.name} style={{ width: 20, height: 20, borderRadius: 4, objectFit: 'cover' }} />
-                            {h.name} <X size={12} />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                  <input className="hub-input" placeholder="Buscar herói para marcar..." value={heroPickerQuery} onChange={(e) => setHeroPickerQuery(e.target.value)} />
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
-                    {pickerMatches.map((h) => {
-                      const active = selectedHeroIds.includes(String(h.id));
-                      return (
-                        <button key={h.id} type="button" className={`hub-btn${active ? ' hub-btn-primary' : ''}`} style={{ padding: '4px 8px', fontSize: 12 }} onClick={() => toggleHeroSelection(String(h.id))}>
-                          <img src={h.portrait} alt={h.name} style={{ width: 20, height: 20, borderRadius: 4, objectFit: 'cover' }} />
-                          {h.name}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <textarea className="hub-textarea" rows={4} maxLength={3000} placeholder="Escreva sua dica, composição ou dúvida..." value={content} onChange={(e) => setContent(e.target.value)} />
-                {formError && <p style={{ margin: 0, color: '#fca5a5', fontSize: 13 }}>{formError}</p>}
-
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                  <button type="button" className="hub-btn" onClick={() => setComposerOpen(false)}>Cancelar</button>
-                  <button type="submit" className="hub-btn hub-btn-primary" disabled={submitting}>
-                    {submitting ? 'Publicando...' : 'Publicar (+15 XP)'}
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* Chips de Categoria + Filtro por Herói */}
+            {/* Filter Bar */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {([
                   { id: 'all', label: hubT(lang, 'filterAll') },
-                  { id: 'hot', label: hubT(lang, 'filterHot') },
+                  { id: 'hot', label: `🔥 ${hubT(lang, 'filterHot')}` },
                   { id: 'team', label: hubT(lang, 'filterTeam') },
                   { id: 'tip', label: hubT(lang, 'filterTip') },
                   { id: 'question', label: hubT(lang, 'filterQuestion') },
@@ -437,59 +439,68 @@ export function CommunityPage() {
             </div>
 
             {loading ? (
-              <p style={{ color: '#94a3b8' }}>Carregando feed...</p>
+              <p style={{ color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'loading')}</p>
             ) : displayedPosts.length === 0 ? (
               <div className="hub-card" style={{ textAlign: 'center', padding: 36 }}>
-                <p style={{ margin: 0, color: '#94a3b8' }}>Nenhuma publicação ainda. Seja o primeiro a movimentar o Feed!</p>
+                <p style={{ margin: 0, color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'noPosts')}</p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {displayedPosts.map((p) => {
-                  const badge = POST_TYPE_LABELS[p.type] ?? POST_TYPE_LABELS.tip;
+                  const style = POST_TYPE_STYLES[p.type] ?? POST_TYPE_STYLES.tip;
                   const authorTitle = getTitleOption(p.profiles?.title_id);
+                  const authorFrame = PROFILE_FRAMES.find((f) => f.id === (p.profiles?.frame_id ?? 'none')) ?? PROFILE_FRAMES[0];
                   const postHeroes = p.character_ids.map((cid) => HEROES_BY_ID.get(cid)).filter((h): h is Hero => Boolean(h));
                   const voted = votedPostIds.has(p.id);
                   const canDelete = Boolean(user && (user.id === p.user_id || isStaff));
                   const commentsOpen = openCommentsPostId === p.id;
                   const comments = commentsByPost[p.id] ?? [];
+                  const postImg = p.image_url || p.metadata?.image_url || null;
+                  const modeKey = p.metadata?.mode as PostMode | undefined;
 
                   return (
-                    <article key={p.id} className="hub-card" style={{ borderColor: p.is_pinned ? 'rgba(245,196,81,0.4)' : undefined }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                    <article key={p.id} className="hub-card" style={{ borderColor: p.is_pinned ? 'rgba(245,196,81,0.45)' : undefined }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                          <img src={p.profiles?.avatar_url ?? '/portraits/001.jpg'} alt="" className="hub-avatar" />
+                          <img
+                            src={p.profiles?.avatar_url ?? '/portraits/001.jpg'}
+                            alt=""
+                            className="hub-avatar"
+                            style={{ width: 38, height: 38, border: authorFrame.previewStyle }}
+                          />
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, color: '#eef2f8', textDecoration: 'none', fontSize: 14 }}>
-                                {p.profiles?.username ?? 'Jogador'}
+                              <Link to={`/perfil/${encodeURIComponent(p.profiles?.username ?? '')}`} style={{ fontWeight: 700, color: '#fff', textDecoration: 'none', fontSize: 14 }}>
+                                {p.profiles?.username ?? hubT(lang, 'playerFallback')}
                               </Link>
-                              <span style={{ fontSize: 11, fontWeight: 700, color: authorTitle.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 999 }}>
-                                {authorTitle.label}
+                              <span style={{ fontSize: 11, fontWeight: 700, color: authorTitle.color, background: 'rgba(255,255,255,0.06)', padding: '1px 7px', borderRadius: 2 }}>
+                                {hubT(lang, authorTitle.labelKey)}
                               </span>
                               {p.profiles?.role && p.profiles.role !== 'user' && <Shield size={13} color="#009eec" />}
                             </div>
-                            <div style={{ fontSize: 11.5, color: '#64748b' }}>
-                              {new Date(p.created_at).toLocaleDateString('pt-BR')}
+                            <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.52)' }}>
+                              {new Date(p.created_at).toLocaleDateString(locale)}
+                              {modeKey && POST_MODE_KEYS[modeKey] ? ` · ${hubT(lang, POST_MODE_KEYS[modeKey])}` : ''}
                               {p.metadata?.formation ? ` · ${p.metadata.formation}` : ''}
                             </div>
                           </div>
                         </div>
 
                         <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
-                          {p.is_pinned && <span title="Fixado" style={{ color: '#f5c451' }}><Pin size={14} /></span>}
-                          <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: badge.bg, color: badge.color }}>
-                            {badge.label}
+                          {p.is_pinned && <span title={hubT(lang, 'pinBtn')} style={{ color: '#f5c451' }}><Pin size={14} /></span>}
+                          <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 2, background: style.bg, color: style.color }}>
+                            {hubT(lang, style.labelKey)}
                           </span>
                           {isStaff && (
-                            <button type="button" className="hub-btn" style={{ padding: 5 }} title="Fixar/Desfixar" onClick={() => void togglePin(p)}>
+                            <button type="button" className="hub-btn" style={{ padding: 5 }} title={hubT(lang, 'pinBtn')} onClick={() => void togglePin(p)}>
                               <Pin size={13} />
                             </button>
                           )}
-                          <button type="button" className="hub-btn" style={{ padding: 5 }} title="Denunciar" onClick={() => setReportTargetId(p.id)}>
+                          <button type="button" className="hub-btn" style={{ padding: 5 }} title={hubT(lang, 'reportBtn')} onClick={() => setReportTargetId(p.id)}>
                             <Flag size={13} />
                           </button>
                           {canDelete && (
-                            <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 5 }} title="Apagar" onClick={() => void handleDeletePost(p.id)}>
+                            <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 5 }} title={hubT(lang, 'delete')} onClick={() => void handleDeletePost(p.id)}>
                               <Trash2 size={13} />
                             </button>
                           )}
@@ -497,24 +508,40 @@ export function CommunityPage() {
                       </div>
 
                       <h3 style={{ margin: '12px 0 6px', fontSize: 18 }}>{p.title}</h3>
-                      <p style={{ margin: '0 0 12px', color: '#dbe4f3', fontSize: 14, lineHeight: 1.55, whiteSpace: 'pre-line' }}>
+                      <p style={{ margin: '0 0 12px', color: 'rgba(255,255,255,0.86)', fontSize: 14, lineHeight: 1.55, whiteSpace: 'pre-line' }}>
                         {p.content}
                       </p>
+
+                      {postImg && (
+                        <div style={{ marginBottom: 12 }}>
+                          <img
+                            src={postImg}
+                            alt={p.title}
+                            style={{ maxWidth: '100%', maxHeight: 420, borderRadius: 2, border: '1px solid #33343a', display: 'block' }}
+                          />
+                        </div>
+                      )}
 
                       {postHeroes.length > 0 && (
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
                           {postHeroes.map((h) => (
-                            <Link key={h.id} to={`/personagens/${h.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#1c1d21', padding: '4px 8px', borderRadius: 7, textDecoration: 'none', color: '#e2e8f0', fontSize: 12.5, border: '1px solid rgba(255,255,255,0.08)' }}>
-                              <img src={h.portrait} alt={h.name} style={{ width: 22, height: 22, borderRadius: 4, objectFit: 'cover' }} />
-                              {h.name}
+                            <Link
+                              key={h.id}
+                              to={`/personagens/${h.slug}`}
+                              className="hub-hero-chip"
+                              style={{ width: 66, height: 74, textDecoration: 'none' }}
+                              title={h.name}
+                            >
+                              <img src={h.portrait} alt={h.name} loading="lazy" />
+                              <span>{h.name}</span>
                             </Link>
                           ))}
                         </div>
                       )}
 
-                      <div style={{ display: 'flex', gap: 8, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                      <div style={{ display: 'flex', gap: 8, paddingTop: 10, borderTop: '1px solid #33343a' }}>
                         <button type="button" className={`hub-btn${voted ? ' hub-btn-primary' : ''}`} style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => void togglePostVote(p)}>
-                          <ThumbsUp size={14} /> {hubT(lang, 'likeBtn')} ({p.upvotes_count})
+                          <ThumbsUp size={14} /> {voted ? hubT(lang, 'likedBtn') : hubT(lang, 'likeBtn')} ({p.upvotes_count})
                         </button>
                         <button type="button" className="hub-btn" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => void toggleComments(p.id)}>
                           <MessageCircle size={14} /> {hubT(lang, 'commentsBtn')} ({p.comments_count ?? 0})
@@ -522,24 +549,24 @@ export function CommunityPage() {
                       </div>
 
                       {commentsOpen && (
-                        <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #33343a', display: 'flex', flexDirection: 'column', gap: 10 }}>
                           {comments.length === 0 ? (
-                            <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>Nenhum comentário ainda. Ajude este membro (+5 XP)!</p>
+                            <p style={{ margin: 0, fontSize: 12.5, color: 'rgba(255,255,255,0.55)' }}>{hubT(lang, 'noComments')}</p>
                           ) : (
                             comments.map((c) => {
                               const cVoted = votedCommentIds.has(c.id);
                               const canDelC = Boolean(user && (user.id === c.user_id || isStaff));
                               const cTitle = getTitleOption(c.profiles?.title_id);
                               return (
-                                <div key={c.id} style={{ background: '#1c1d21', padding: 10, borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                                <div key={c.id} style={{ background: '#1c1d21', border: '1px solid #33343a', padding: 10, borderRadius: 2, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                                   <div style={{ flex: 1 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: '#eef2f8', textDecoration: 'none' }}>
-                                        {c.profiles?.username ?? 'Jogador'}
+                                      <Link to={`/perfil/${encodeURIComponent(c.profiles?.username ?? '')}`} style={{ fontWeight: 700, fontSize: 13, color: '#fff', textDecoration: 'none' }}>
+                                        {c.profiles?.username ?? hubT(lang, 'playerFallback')}
                                       </Link>
-                                      <span style={{ fontSize: 10.5, color: cTitle.color }}>{cTitle.label}</span>
+                                      <span style={{ fontSize: 10.5, color: cTitle.color }}>{hubT(lang, cTitle.labelKey)}</span>
                                     </div>
-                                    <p style={{ margin: 0, fontSize: 13.5, color: '#cbd5e1', whiteSpace: 'pre-line' }}>{c.content}</p>
+                                    <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(255,255,255,0.82)', whiteSpace: 'pre-line' }}>{c.content}</p>
                                   </div>
                                   <div style={{ display: 'flex', gap: 4, alignItems: 'flex-start' }}>
                                     <button type="button" className={`hub-btn${cVoted ? ' hub-btn-primary' : ''}`} style={{ padding: '4px 8px', fontSize: 11.5 }} onClick={() => void toggleCommentVote(p.id, c)}>
@@ -560,7 +587,7 @@ export function CommunityPage() {
                             <input
                               className="hub-input"
                               maxLength={1200}
-                              placeholder={user ? 'Escreva uma resposta para ajudar (+5 XP)...' : 'Entre para comentar'}
+                              placeholder={user ? hubT(lang, 'commentPh') : hubT(lang, 'commentLoginPh')}
                               value={commentDraft}
                               onChange={(e) => setCommentDraft(e.target.value)}
                             />
@@ -577,20 +604,19 @@ export function CommunityPage() {
             )}
           </div>
 
-          {/* Sidebar Direita: Fixados + Hot Topics */}
           <aside style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="hub-card">
-              <h3 style={{ margin: '0 0 10px', fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <h3 style={{ margin: '0 0 10px', fontSize: 14.5, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Pin size={15} color="#f5c451" /> {hubT(lang, 'pinnedTitle')}
               </h3>
               {pinnedPosts.length === 0 ? (
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>{hubT(lang, 'noPinned')}</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: 'rgba(255,255,255,0.55)' }}>{hubT(lang, 'noPinned')}</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {pinnedPosts.map((pp) => (
-                    <button key={pp.id} type="button" onClick={() => void toggleComments(pp.id)} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 2, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
+                    <button key={pp.id} type="button" onClick={() => void toggleComments(pp.id)} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, padding: 10, color: '#fff', cursor: 'pointer' }}>
                       <div style={{ fontWeight: 700, fontSize: 13 }}>{pp.title}</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>{pp.profiles?.username ?? 'Staff'}</div>
+                      <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>{pp.profiles?.username ?? 'Staff'}</div>
                     </button>
                   ))}
                 </div>
@@ -598,18 +624,18 @@ export function CommunityPage() {
             </div>
 
             <div className="hub-card">
-              <h3 style={{ margin: '0 0 10px', fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <h3 style={{ margin: '0 0 10px', fontSize: 14.5, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Flame size={15} color="#fb7185" /> {hubT(lang, 'hotTopicsTitle')}
               </h3>
               {hotTopics.length === 0 ? (
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>{hubT(lang, 'noHot')}</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: 'rgba(255,255,255,0.55)' }}>{hubT(lang, 'noHot')}</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {hotTopics.map((ht, i) => (
-                    <button key={ht.id} type="button" onClick={() => setFeedFilter('hot')} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 2, padding: 10, color: '#eef2f8', cursor: 'pointer' }}>
+                    <button key={ht.id} type="button" onClick={() => setFeedFilter('hot')} style={{ textAlign: 'left', background: '#1c1d21', border: '1px solid #33343a', borderRadius: 2, padding: 10, color: '#fff', cursor: 'pointer' }}>
                       <div style={{ fontWeight: 700, fontSize: 13 }}>#{i + 1} {ht.title}</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
-                        👍 {ht.upvotes_count} · 💬 {ht.comments_count ?? 0} · {ht.profiles?.username ?? 'Jogador'}
+                      <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>
+                        👍 {ht.upvotes_count} · 💬 {ht.comments_count ?? 0} · {ht.profiles?.username ?? hubT(lang, 'playerFallback')}
                       </div>
                     </button>
                   ))}
@@ -618,12 +644,136 @@ export function CommunityPage() {
             </div>
           </aside>
 
-          <ReportModal
-            open={reportTargetId !== null}
-            targetId={reportTargetId ?? ''}
-            targetType="post"
-            onClose={() => setReportTargetId(null)}
-          />
+          {/* Modal Composer 2.0 */}
+          {composerOpen && (
+            <div className="hub-modal-backdrop" role="dialog" aria-modal="true" onClick={() => setComposerOpen(false)}>
+              <div className="hub-modal" style={{ maxWidth: 680, maxHeight: '92vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                  <h2 style={{ margin: 0, fontSize: 19 }}>{hubT(lang, 'createPostTitle')}</h2>
+                  <button type="button" className="hub-btn" style={{ padding: 6 }} onClick={() => setComposerOpen(false)}>
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <form onSubmit={(e) => void handlePublish(e)} style={{ display: 'grid', gap: 12 }}>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {(['team', 'tip', 'question', 'showcase'] as PostType[]).map((pt) => (
+                      <button
+                        key={pt}
+                        type="button"
+                        className={`hub-btn${postType === pt ? ' hub-btn-primary' : ''}`}
+                        style={{ padding: '6px 12px', fontSize: 12.5 }}
+                        onClick={() => setPostType(pt)}
+                      >
+                        {hubT(lang, POST_TYPE_STYLES[pt].labelKey)}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 190px', gap: 10 }}>
+                    <input className="hub-input" maxLength={120} placeholder={hubT(lang, 'postTitlePh')} value={title} onChange={(e) => setTitle(e.target.value)} />
+                    <select className="hub-select" value={postMode} onChange={(e) => setPostMode(e.target.value as PostMode)}>
+                      {(Object.keys(POST_MODE_KEYS) as PostMode[]).map((mk) => (
+                        <option key={mk} value={mk}>{hubT(lang, POST_MODE_KEYS[mk])}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {postType === 'team' && (
+                    <>
+                      <input className="hub-input" maxLength={120} placeholder={hubT(lang, 'postFormationPh')} value={formation} onChange={(e) => setFormation(e.target.value)} />
+                      {/* 5-Slot Visual Team Preview */}
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 8 }}>
+                        {[0, 1, 2, 3, 4].map((slotIdx) => {
+                          const hid = selectedHeroIds[slotIdx];
+                          const hero = hid ? HEROES_BY_ID.get(hid) : undefined;
+                          return (
+                            <button
+                              key={slotIdx}
+                              type="button"
+                              onClick={() => hid && toggleHeroSelection(hid)}
+                              style={{
+                                height: 84,
+                                background: '#23242a',
+                                border: hero ? '1px solid #009eec' : '1px dashed #475569',
+                                borderRadius: 2,
+                                padding: 0,
+                                overflow: 'hidden',
+                                position: 'relative',
+                                color: 'rgba(255,255,255,0.4)',
+                                cursor: hero ? 'pointer' : 'default'
+                              }}
+                            >
+                              {hero ? (
+                                <>
+                                  <img src={hero.portrait} alt={hero.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                  <span style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(0,0,0,0.82)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '2px' }}>
+                                    {hero.name}
+                                  </span>
+                                </>
+                              ) : (
+                                <span style={{ fontSize: 11, fontWeight: 700 }}>Slot {slotIdx + 1}</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.68)', marginBottom: 6 }}>
+                      {hubT(lang, 'postHeroesLabel')} ({selectedHeroIds.length}/{postType === 'team' ? 5 : 10})
+                    </label>
+                    <input className="hub-input" placeholder={hubT(lang, 'postHeroesSearchPh')} value={heroPickerQuery} onChange={(e) => setHeroPickerQuery(e.target.value)} />
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                      {pickerMatches.map((h) => {
+                        const active = selectedHeroIds.includes(String(h.id));
+                        return (
+                          <button key={h.id} type="button" className={`hub-btn${active ? ' hub-btn-primary' : ''}`} style={{ padding: '4px 8px', fontSize: 12 }} onClick={() => toggleHeroSelection(String(h.id))}>
+                            <img src={h.portrait} alt={h.name} style={{ width: 20, height: 20, objectFit: 'cover' }} />
+                            {h.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <textarea className="hub-textarea" rows={4} maxLength={3000} placeholder={hubT(lang, 'postContentPh')} value={content} onChange={(e) => setContent(e.target.value)} />
+
+                  {/* Post Image Upload */}
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.68)' }}>{hubT(lang, 'postImageLabel')}</label>
+                      <label className="hub-btn" style={{ padding: '5px 10px', fontSize: 12, cursor: 'pointer' }}>
+                        <ImageIcon size={14} /> {uploadingImg ? hubT(lang, 'postImageUploading') : hubT(lang, 'postImageBtn')}
+                        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" style={{ display: 'none' }} disabled={uploadingImg} onChange={(e) => void handleImageUpload(e.target.files?.[0])} />
+                      </label>
+                    </div>
+                    {imageUrl && (
+                      <div style={{ marginTop: 8, position: 'relative', display: 'inline-block' }}>
+                        <img src={imageUrl} alt="Preview" style={{ maxHeight: 160, borderRadius: 2, border: '1px solid #33343a' }} />
+                        <button type="button" className="hub-btn hub-btn-danger" style={{ position: 'absolute', top: 6, right: 6, padding: 4 }} onClick={() => setImageUrl(null)} title={hubT(lang, 'postImageRemove')}>
+                          <X size={13} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {formError && <p style={{ margin: 0, color: '#fca5a5', fontSize: 13 }}>{formError}</p>}
+
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                    <button type="button" className="hub-btn" onClick={() => setComposerOpen(false)}>{hubT(lang, 'cancel')}</button>
+                    <button type="submit" className="hub-btn hub-btn-primary" disabled={submitting || uploadingImg}>
+                      {submitting ? hubT(lang, 'publishing') : hubT(lang, 'publishBtn')}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          <ReportModal open={reportTargetId !== null} targetId={reportTargetId ?? ''} targetType="post" onClose={() => setReportTargetId(null)} />
         </div>
       )}
     </div>

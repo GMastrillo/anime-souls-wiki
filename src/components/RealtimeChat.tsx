@@ -8,10 +8,10 @@ import { hubT } from '../lib/hubI18n';
 import { ReportModal } from './ReportModal';
 import type { ChatMessageRow, ChatRoom } from '../types/wiki';
 
-const ROOMS: { id: ChatRoom; label: string; desc: string }[] = [
-  { id: 'geral', label: 'geral', desc: 'Conversa aberta sobre Anime Souls' },
-  { id: 'montar-time', label: 'montar-time', desc: 'Peça ajuda para fechar times (Torre, Boss, Cap. 61-65)' },
-  { id: 'duvidas', label: 'duvidas', desc: 'Dúvidas rápidas de mecânicas, runas e eventos' }
+const ROOMS: { id: ChatRoom; label: string; descKey: string }[] = [
+  { id: 'geral', label: 'general', descKey: 'roomGeralDesc' },
+  { id: 'montar-time', label: 'team-help', descKey: 'roomTeamDesc' },
+  { id: 'duvidas', label: 'questions', descKey: 'roomHelpDesc' }
 ];
 
 const URL_REGEX = /(https?:\/\/|www\.|discord\.gg\/|bit\.ly\/|t\.me\/)/i;
@@ -166,7 +166,7 @@ export function RealtimeChat() {
         <div style={{ padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <div>
             <strong>#{currentRoom.label}</strong>
-            <span style={{ marginLeft: 8, fontSize: 12.5, color: '#94a3b8' }}>{currentRoom.desc}</span>
+            <span style={{ marginLeft: 8, fontSize: 12.5, color: 'rgba(255,255,255,0.62)' }}>{hubT(lang, currentRoom.descKey)}</span>
           </div>
           <span style={{ fontSize: 11.5, color: '#64748b' }}>{hubT(lang, 'chatSlowInfo')}</span>
         </div>
@@ -178,8 +178,8 @@ export function RealtimeChat() {
             </div>
           )}
           {supabase && messages.length === 0 && (
-            <p style={{ color: '#64748b', textAlign: 'center', marginTop: 40 }}>
-              Nenhuma mensagem ainda em #{currentRoom.label}. Mande o primeiro oi!
+            <p style={{ color: 'rgba(255,255,255,0.52)', textAlign: 'center', marginTop: 40 }}>
+              {hubT(lang, 'chatEmpty')}
             </p>
           )}
           {messages.map((m) => {

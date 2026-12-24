@@ -69,16 +69,13 @@ export function AdminPage() {
   async function handleRoleChange(target: Profile, nextRole: UserRole) {
     if (!supabase || !isAdmin) return;
     setStatusMsg(null);
-    const { error } = await supabase.rpc('admin_set_user_role', {
-      target_user_id: target.id,
-      new_role: nextRole
-    });
+    const { error } = await supabase.rpc('admin_set_user_role', { target_user_id: target.id, new_role: nextRole });
     if (error) {
-      setStatusMsg(`Erro ao alterar cargo: ${error.message}`);
+      setStatusMsg(error.message);
       return;
     }
     setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, role: nextRole } : p)));
-    setStatusMsg(`Cargo de ${target.username} atualizado para ${nextRole.toUpperCase()}.`);
+    setStatusMsg(`${target.username} → ${nextRole.toUpperCase()}`);
   }
 
   async function handleAddXp(target: Profile, delta: number) {
@@ -87,33 +84,24 @@ export function AdminPage() {
     const { error } = await supabase.from('profiles').update({ xp: nextXp }).eq('id', target.id);
     if (!error) {
       setProfiles((prev) => prev.map((p) => (p.id === target.id ? { ...p, xp: nextXp } : p)));
-      setStatusMsg(`XP de ${target.username} atualizado para ${nextXp}.`);
+      setStatusMsg(`${target.username}: ${nextXp} XP`);
     }
   }
 
   async function handleReportStatus(reportId: string, status: 'reviewed' | 'dismissed') {
     if (!supabase) return;
     const { error } = await supabase.from('reports').update({ status }).eq('id', reportId);
-    if (!error) {
-      setReports((prev) => prev.map((r) => (r.id === reportId ? { ...r, status } : r)));
-    }
+    if (!error) setReports((prev) => prev.map((r) => (r.id === reportId ? { ...r, status } : r)));
   }
 
   async function handleDeleteReportedTarget(rep: ReportRow) {
-    if (!supabase) return;
-    if (!window.confirm(`Apagar o conteúdo denunciado (${rep.target_type})?`)) return;
-    const table =
-      rep.target_type === 'tier_list'
-        ? 'tier_lists'
-        : rep.target_type === 'post'
-          ? 'community_posts'
-          : 'chat_messages';
+    if (!supabase || !window.confirm(hubT(lang, 'confirmDelete'))) return;
+    const table = rep.target_type === 'tier_list' ? 'tier_lists' : rep.target_type === 'post' ? 'community_posts' : 'chat_messages';
     const { error } = await supabase.from(table).delete().eq('id', rep.target_id);
     if (!error) {
       await handleReportStatus(rep.id, 'reviewed');
       if (rep.target_type === 'post') setPosts((prev) => prev.filter((p) => p.id !== rep.target_id));
       if (rep.target_type === 'tier_list') setTierLists((prev) => prev.filter((t) => t.id !== rep.target_id));
-      setStatusMsg('Conteúdo apagado e denúncia marcada como revisada.');
     }
   }
 
@@ -125,18 +113,18 @@ export function AdminPage() {
   }
 
   async function deletePost(id: string) {
-    if (!supabase || !window.confirm('Apagar publicação?')) return;
+    if (!supabase || !window.confirm(hubT(lang, 'confirmDelete'))) return;
     const { error } = await supabase.from('community_posts').delete().eq('id', id);
     if (!error) setPosts((prev) => prev.filter((x) => x.id !== id));
   }
 
   async function deleteTierList(id: string) {
-    if (!supabase || !window.confirm('Apagar Tier List?')) return;
+    if (!supabase || !window.confirm(hubT(lang, 'confirmDelete'))) return;
     const { error } = await supabase.from('tier_lists').delete().eq('id', id);
     if (!error) setTierLists((prev) => prev.filter((x) => x.id !== id));
   }
 
-  if (authLoading) return <div className="hub-content"><p>Verificando permissões...</p></div>;
+  if (authLoading) return <div className="hub-content"><p>{hubT(lang, 'loading')}</p></div>;
 
   if (!user || !isStaff) {
     return (
@@ -144,9 +132,7 @@ export function AdminPage() {
         <div className="hub-card" style={{ textAlign: 'center', padding: 40 }}>
           <ShieldAlert size={36} color="#f87171" style={{ marginBottom: 10 }} />
           <h2 style={{ margin: '0 0 6px' }}>{hubT(lang, 'restrictedTitle')}</h2>
-          <p style={{ margin: '0 0 16px', color: '#94a3b8' }}>
-            {hubT(lang, 'restrictedSub')}
-          </p>
+          <p style={{ margin: '0 0 16px', color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'restrictedSub')}</p>
           <Link to="/" className="hub-btn hub-btn-primary">{hubT(lang, 'backHome')}</Link>
         </div>
       </div>
@@ -158,104 +144,77 @@ export function AdminPage() {
       <div className="hub-sec-head" style={{ flexWrap: 'wrap' }}>
         <div>
           <h1 className="hub-sec-title">{hubT(lang, 'adminTitle')}</h1>
-          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>
-            {hubT(lang, 'adminSub')}
-          </p>
+          <p style={{ margin: '6px 0 0', color: 'rgba(255,255,255,0.68)', fontSize: 13.5 }}>{hubT(lang, 'adminSub')}</p>
         </div>
         <span style={{ background: 'rgba(0,158,236,0.16)', color: '#009eec', padding: '5px 12px', borderRadius: 2, fontWeight: 800, fontSize: 12.5, border: '1px solid rgba(0,158,236,0.35)' }}>
-          Cargo atual: {isAdmin ? 'ADMIN (Total)' : 'MOD'}
+          {hubT(lang, 'adminRoleBadge')} {isAdmin ? 'ADMIN' : 'MOD'}
         </span>
       </div>
 
-      {/* Cards de Resumo */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 18 }}>
         <div className="hub-card">
-          <div style={{ fontSize: 12, color: '#94a3b8' }}>Membros</div>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminMembersStat')}</div>
           <strong style={{ fontSize: 24 }}>{profiles.length}</strong>
         </div>
         <div className="hub-card">
-          <div style={{ fontSize: 12, color: '#94a3b8' }}>Admins / Mods</div>
-          <strong style={{ fontSize: 24, color: '#009eec' }}>
-            {profiles.filter((p) => p.role !== 'user').length}
-          </strong>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminStaffStat')}</div>
+          <strong style={{ fontSize: 24, color: '#009eec' }}>{profiles.filter((p) => p.role !== 'user').length}</strong>
         </div>
         <div className="hub-card">
-          <div style={{ fontSize: 12, color: '#94a3b8' }}>Denúncias Abertas</div>
-          <strong style={{ fontSize: 24, color: openReportsCount > 0 ? '#f87171' : '#34d399' }}>
-            {openReportsCount}
-          </strong>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminReportsStat')}</div>
+          <strong style={{ fontSize: 24, color: openReportsCount > 0 ? '#f87171' : '#34d399' }}>{openReportsCount}</strong>
         </div>
         <div className="hub-card">
-          <div style={{ fontSize: 12, color: '#94a3b8' }}>Posts / Tier Lists</div>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{hubT(lang, 'adminContentStat')}</div>
           <strong style={{ fontSize: 24 }}>{posts.length} / {tierLists.length}</strong>
         </div>
       </div>
 
-      {statusMsg && (
-        <div className="hub-banner-notice" style={{ borderColor: '#009eec', color: '#bae6fd', background: 'rgba(0,158,236,0.12)' }}>
-          {statusMsg}
-        </div>
-      )}
+      {statusMsg && <div className="hub-banner-notice">{statusMsg}</div>}
 
-      {/* Abas */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
         <button type="button" className={`hub-btn${tab === 'users' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('users')}>
-          <Users size={15} /> Usuários &amp; Cargos ({profiles.length})
+          <Users size={15} /> {hubT(lang, 'adminTabUsers')} ({profiles.length})
         </button>
         <button type="button" className={`hub-btn${tab === 'reports' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('reports')}>
-          <Flag size={15} /> Denúncias ({openReportsCount} abertas)
+          <Flag size={15} /> {hubT(lang, 'adminTabReports')} ({openReportsCount})
         </button>
         <button type="button" className={`hub-btn${tab === 'content' ? ' hub-btn-primary' : ''}`} onClick={() => setTab('content')}>
-          <Award size={15} /> Moderar Conteúdo
+          <Award size={15} /> {hubT(lang, 'adminTabContent')}
         </button>
       </div>
 
       {loading ? (
-        <p style={{ color: '#94a3b8' }}>Carregando dados...</p>
+        <p style={{ color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'loading')}</p>
       ) : tab === 'users' ? (
         <div className="hub-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
-            <strong style={{ fontSize: 15 }}>Adicionar / Remover Admins e Moderadores</strong>
-            <input
-              className="hub-input"
-              style={{ maxWidth: 260 }}
-              placeholder="Buscar por username ou cargo..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <strong style={{ fontSize: 15 }}>{hubT(lang, 'adminUsersTitle')}</strong>
+            <input className="hub-input" style={{ maxWidth: 260 }} placeholder={hubT(lang, 'adminSearchPh')} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {filteredProfiles.map((p) => {
               const rank = computeRank(p.xp);
               return (
-                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '10px 12px', borderRadius: 2, background: '#1c1d21' }}>
+                <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, padding: '10px 12px', borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <img src={p.avatar_url ?? '/portraits/001.jpg'} alt={p.username} className="hub-avatar" />
                     <div>
-                      <Link to={`/perfil/${encodeURIComponent(p.username)}`} style={{ fontWeight: 700, color: '#eef2f8', textDecoration: 'none' }}>
-                        {p.username}
-                      </Link>
-                      <div style={{ fontSize: 12, color: '#94a3b8' }}>
-                        Nível {rank.level} · {p.xp} XP · {p.reputation} likes
+                      <Link to={`/perfil/${encodeURIComponent(p.username)}`} style={{ fontWeight: 700, color: '#fff', textDecoration: 'none' }}>{p.username}</Link>
+                      <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
+                        {hubT(lang, 'levelShort')} {rank.level} · {p.xp} XP · {p.reputation} {hubT(lang, 'likesLabel')}
                       </div>
                     </div>
                   </div>
-
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <button type="button" className="hub-btn" style={{ padding: '5px 9px', fontSize: 12 }} onClick={() => void handleAddXp(p, 50)}>
                       <Sparkles size={12} /> +50 XP
                     </button>
-                    <select
-                      className="hub-select"
-                      style={{ width: 130, padding: '6px 10px', fontSize: 13 }}
-                      disabled={!isAdmin || p.id === user.id}
-                      value={p.role}
-                      onChange={(e) => void handleRoleChange(p, e.target.value as UserRole)}
-                    >
-                      <option value="user">Membro</option>
-                      <option value="mod">Moderador</option>
-                      <option value="admin">Admin</option>
+                    <select className="hub-select" style={{ width: 135, padding: '6px 10px', fontSize: 13 }} disabled={!isAdmin || p.id === user.id} value={p.role} onChange={(e) => void handleRoleChange(p, e.target.value as UserRole)}>
+                      <option value="user">{hubT(lang, 'roleUser')}</option>
+                      <option value="mod">{hubT(lang, 'roleMod')}</option>
+                      <option value="admin">{hubT(lang, 'roleAdmin')}</option>
                     </select>
                   </div>
                 </div>
@@ -266,32 +225,31 @@ export function AdminPage() {
       ) : tab === 'reports' ? (
         <div className="hub-card">
           {reports.length === 0 ? (
-            <p style={{ margin: 0, color: '#94a3b8' }}>Nenhuma denúncia registrada.</p>
+            <p style={{ margin: 0, color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'noReports')}</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {reports.map((r) => (
-                <div key={r.id} style={{ padding: 12, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                <div key={r.id} style={{ padding: 12, borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                   <div>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                      <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: r.status === 'open' ? 'rgba(248,113,113,0.2)' : 'rgba(52,211,153,0.18)', color: r.status === 'open' ? '#fca5a5' : '#6ee7b7' }}>
+                      <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 2, background: r.status === 'open' ? 'rgba(248,113,113,0.2)' : 'rgba(52,211,153,0.18)', color: r.status === 'open' ? '#fca5a5' : '#6ee7b7' }}>
                         {r.status.toUpperCase()}
                       </span>
                       <strong>{r.target_type}</strong>
-                      <code style={{ fontSize: 11, color: '#94a3b8' }}>{r.target_id.slice(0, 8)}</code>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: 13.5, color: '#dbe4f3' }}>{r.reason}</p>
+                    <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'rgba(255,255,255,0.85)' }}>{r.reason}</p>
                   </div>
                   <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                     <button type="button" className="hub-btn hub-btn-danger" style={{ padding: '6px 10px', fontSize: 12 }} onClick={() => void handleDeleteReportedTarget(r)}>
-                      <Trash2 size={13} /> Apagar alvo
+                      <Trash2 size={13} /> {hubT(lang, 'deleteTarget')}
                     </button>
                     {r.status === 'open' && (
                       <>
                         <button type="button" className="hub-btn" style={{ padding: '6px 10px', fontSize: 12 }} onClick={() => void handleReportStatus(r.id, 'reviewed')}>
-                          <CheckCircle2 size={13} /> Revisada
+                          <CheckCircle2 size={13} /> {hubT(lang, 'markReviewed')}
                         </button>
                         <button type="button" className="hub-btn" style={{ padding: '6px 10px', fontSize: 12 }} onClick={() => void handleReportStatus(r.id, 'dismissed')}>
-                          <XCircle size={13} /> Dispensar
+                          <XCircle size={13} /> {hubT(lang, 'markDismissed')}
                         </button>
                       </>
                     )}
@@ -304,19 +262,19 @@ export function AdminPage() {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
           <section className="hub-card">
-            <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Publicações Recentes ({posts.length})</h3>
+            <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>{hubT(lang, 'recentPosts')} ({posts.length})</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {posts.map((p) => (
-                <div key={p.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div key={p.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.title}</div>
-                    <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Por {p.profiles?.username ?? 'Jogador'} · 👍 {p.upvotes_count}</div>
+                    <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.6)' }}>{p.profiles?.username ?? hubT(lang, 'playerFallback')} · 👍 {p.upvotes_count}</div>
                   </div>
                   <div style={{ display: 'flex', gap: 4 }}>
-                    <button type="button" className={`hub-btn${p.is_pinned ? ' hub-btn-primary' : ''}`} style={{ padding: 6 }} title="Fixar" onClick={() => void togglePinPost(p)}>
+                    <button type="button" className={`hub-btn${p.is_pinned ? ' hub-btn-primary' : ''}`} style={{ padding: 6 }} title={hubT(lang, 'pinBtn')} onClick={() => void togglePinPost(p)}>
                       <Pin size={13} />
                     </button>
-                    <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 6 }} title="Apagar" onClick={() => void deletePost(p.id)}>
+                    <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 6 }} title={hubT(lang, 'delete')} onClick={() => void deletePost(p.id)}>
                       <Trash2 size={13} />
                     </button>
                   </div>
@@ -326,15 +284,15 @@ export function AdminPage() {
           </section>
 
           <section className="hub-card">
-            <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Tier Lists Recentes ({tierLists.length})</h3>
+            <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>{hubT(lang, 'recentTiers')} ({tierLists.length})</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {tierLists.map((tl) => (
-                <div key={tl.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                  <Link to={`/tier-lists/${tl.id}`} style={{ minWidth: 0, textDecoration: 'none', color: '#eef2f8' }}>
+                <div key={tl.id} style={{ padding: 10, borderRadius: 2, background: '#1c1d21', border: '1px solid #33343a', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <Link to={`/tier-lists/${tl.id}`} style={{ minWidth: 0, textDecoration: 'none', color: '#fff' }}>
                     <div style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tl.title}</div>
-                    <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Por {tl.profiles?.username ?? 'Jogador'} · 👍 {tl.upvotes_count}</div>
+                    <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.6)' }}>{tl.profiles?.username ?? hubT(lang, 'playerFallback')} · 👍 {tl.upvotes_count}</div>
                   </Link>
-                  <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 6 }} title="Apagar" onClick={() => void deleteTierList(tl.id)}>
+                  <button type="button" className="hub-btn hub-btn-danger" style={{ padding: 6 }} title={hubT(lang, 'delete')} onClick={() => void deleteTierList(tl.id)}>
                     <Trash2 size={13} />
                   </button>
                 </div>

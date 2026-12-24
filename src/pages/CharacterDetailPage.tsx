@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageSquare, Plus, ThumbsUp, Users } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useLang } from '../context/LangContext';
+import { hubT } from '../lib/hubI18n';
 import { findHeroByParam, HEROES_BY_ID } from '../data/wikiData';
 import type { CommunityPostRow, Hero } from '../types/wiki';
 
 export function CharacterDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { lang } = useLang();
   const hero = slug ? findHeroByParam(slug) : undefined;
 
   const [posts, setPosts] = useState<CommunityPostRow[]>([]);
@@ -49,7 +52,7 @@ export function CharacterDetailPage() {
   return (
     <div className="hub-content">
       <Link to="/personagens" className="hub-btn" style={{ marginBottom: 16 }}>
-        <ArrowLeft size={15} /> Voltar aos Personagens
+        <ArrowLeft size={15} /> {hubT(lang, 'backToChars')}
       </Link>
 
       <div className="hub-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, marginBottom: 20 }}>
@@ -127,18 +130,18 @@ export function CharacterDetailPage() {
       <section className="hub-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
           <h2 style={{ margin: 0, fontSize: 19, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <MessageSquare size={18} color="#009eec" /> Dicas e Times da Comunidade (Top 5)
+            <MessageSquare size={18} color="#009eec" /> {hubT(lang, 'communityTipsTitle')}
           </h2>
           <Link to={`/comunidade?hero=${hero.id}`} className="hub-btn hub-btn-primary">
-            <Plus size={15} /> Publicar Dica ou Time com {hero.name}
+            <Plus size={15} /> {hubT(lang, 'publishWithHero')} {hero.name}
           </Link>
         </div>
 
         {loadingPosts ? (
-          <p style={{ color: '#94a3b8' }}>Buscando dicas da comunidade...</p>
+          <p style={{ color: '#94a3b8' }}>{hubT(lang, 'loading')}</p>
         ) : posts.length === 0 ? (
           <p style={{ color: '#94a3b8', margin: 0 }}>
-            Ainda não há dicas ou times citando <strong>{hero.name}</strong>. Seja o primeiro a compartilhar no mural!
+            {hubT(lang, 'noHeroTips')}
           </p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

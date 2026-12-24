@@ -6,6 +6,8 @@ export type TierCategory = 'pve' | 'raid' | 'pvp' | 'beginner';
 
 export type PostType = 'tip' | 'team' | 'question' | 'showcase';
 
+export type PostMode = 'general' | 'world_boss' | 'guild_boss' | 'tower' | 'story' | 'pvp' | 'infinite';
+
 export type ChatRoom = 'geral' | 'montar-time' | 'duvidas';
 
 export type VoteTargetType = 'tier_list' | 'post' | 'comment';
@@ -66,6 +68,8 @@ export interface Profile {
   frame_id: string;
   title_id: string;
   bio: string;
+  roblox_username?: string;
+  discord_handle?: string;
   created_at: string;
 }
 
@@ -91,6 +95,7 @@ export interface CommunityPostRow {
   content: string;
   character_ids: string[];
   metadata: Record<string, string>;
+  image_url?: string | null;
   upvotes_count: number;
   comments_count: number;
   is_pinned: boolean;
@@ -142,13 +147,13 @@ export interface ReportRow {
 export interface LevelMilestone {
   level: number;
   minXp: number;
-  title: string;
+  titleKey: string;
   color: string;
 }
 
 export interface RankInfo {
   level: number;
-  title: string;
+  titleKey: string;
   nextXp: number;
   xpToNext: number;
   progressPct: number;
@@ -157,14 +162,14 @@ export interface RankInfo {
 
 export interface CosmeticOption {
   id: string;
-  label: string;
+  labelKey: string;
   previewStyle: string;
   minXp: number;
 }
 
 export interface TitleOption {
   id: string;
-  label: string;
+  labelKey: string;
   color: string;
   minXp: number;
   staffOnly?: boolean;

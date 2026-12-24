@@ -4,6 +4,7 @@ import type {
   HeroSkill,
   HeroStats,
   LevelMilestone,
+  PostMode,
   PostType,
   RankInfo,
   TierCategory,
@@ -66,8 +67,8 @@ function normalizePath(p: string | undefined, fallback: string): string {
   return p.startsWith('/') || p.startsWith('http') ? p : `/${p}`;
 }
 
-export const CURRENT_PATCH = '179 Heróis (Natal)';
-export const UPLOAD_MIN_XP = 40; // Nível 3
+export const CURRENT_PATCH = '179 Heroes (Xmas)';
+export const UPLOAD_MIN_XP = 40; // Level 4
 
 const tiersByHero = window.WIKI_META_151?.tiersByHero ?? {};
 
@@ -133,57 +134,70 @@ export const TIER_COLORS: Record<TierKey, string> = {
   D: '#7f8ea3'
 };
 
-export const CATEGORY_LABELS: Record<TierCategory, string> = {
-  pve: 'PvE / História',
-  raid: 'Raid / Boss',
-  pvp: 'PvP / Arena',
-  beginner: 'Iniciantes'
+export const CATEGORY_LABEL_KEYS: Record<TierCategory, string> = {
+  pve: 'catPve',
+  raid: 'catRaid',
+  pvp: 'catPvp',
+  beginner: 'catBeginner'
 };
 
-export const POST_TYPE_LABELS: Record<PostType, { label: string; color: string; bg: string }> = {
-  team: { label: 'TIME', color: '#009eec', bg: 'rgba(0,158,236,0.18)' },
-  tip: { label: 'DICA', color: '#fde68a', bg: 'rgba(245,196,81,0.18)' },
-  question: { label: 'DÚVIDA', color: '#fca5a5', bg: 'rgba(248,113,113,0.18)' },
-  showcase: { label: 'SHOWCASE', color: '#d8b4fe', bg: 'rgba(192,132,252,0.18)' }
+export const POST_MODE_KEYS: Record<PostMode, string> = {
+  general: 'modeGeneral',
+  world_boss: 'modeWorldBoss',
+  guild_boss: 'modeGuildBoss',
+  tower: 'modeTower',
+  story: 'modeStory',
+  pvp: 'modePvp',
+  infinite: 'modeInfinite'
+};
+
+export const POST_TYPE_STYLES: Record<PostType, { labelKey: string; color: string; bg: string }> = {
+  team: { labelKey: 'typeTeam', color: '#009eec', bg: 'rgba(0,158,236,0.18)' },
+  tip: { labelKey: 'typeTip', color: '#fde68a', bg: 'rgba(245,196,81,0.18)' },
+  question: { labelKey: 'typeQuestion', color: '#fca5a5', bg: 'rgba(248,113,113,0.18)' },
+  showcase: { labelKey: 'typeShowcase', color: '#d8b4fe', bg: 'rgba(192,132,252,0.18)' }
 };
 
 export const LEVEL_MILESTONES: LevelMilestone[] = [
-  { level: 1, minXp: 0, title: 'Novato', color: '#8fa3bf' },
-  { level: 2, minXp: 10, title: 'Explorador', color: '#60a5fa' },
-  { level: 3, minXp: 20, title: 'Aventureiro', color: '#009eec' },
-  { level: 4, minXp: 40, title: 'Estrategista', color: '#34d399' },
-  { level: 5, minXp: 80, title: 'Veterano', color: '#a855f7' },
-  { level: 6, minXp: 160, title: 'Mestre da Torre', color: '#f59e0b' },
-  { level: 7, minXp: 320, title: 'Guardião Secreto', color: '#fb7185' },
-  { level: 8, minXp: 640, title: 'Grão-Mestre', color: '#f5c451' },
-  { level: 9, minXp: 1280, title: 'Monarch da Wiki', color: '#ff4d8d' }
+  { level: 1, minXp: 0, titleKey: 'lvl1', color: '#8fa3bf' },
+  { level: 2, minXp: 10, titleKey: 'lvl2', color: '#60a5fa' },
+  { level: 3, minXp: 20, titleKey: 'lvl3', color: '#009eec' },
+  { level: 4, minXp: 40, titleKey: 'lvl4', color: '#34d399' },
+  { level: 5, minXp: 80, titleKey: 'lvl5', color: '#a855f7' },
+  { level: 6, minXp: 160, titleKey: 'lvl6', color: '#f59e0b' },
+  { level: 7, minXp: 320, titleKey: 'lvl7', color: '#fb7185' },
+  { level: 8, minXp: 640, titleKey: 'lvl8', color: '#f5c451' },
+  { level: 9, minXp: 1280, titleKey: 'lvl9', color: '#ff4d8d' }
 ];
 
 export const PROFILE_BANNERS: CosmeticOption[] = [
-  { id: 'default', label: 'Noite Estelar', previewStyle: 'linear-gradient(135deg, #1b2238 0%, #2c1e4a 100%)', minXp: 0 },
-  { id: 'eclipse', label: 'Eclipse Dourado', previewStyle: 'linear-gradient(135deg, #2d1846 0%, #c88a2e 100%)', minXp: 20 },
-  { id: 'magma', label: 'Forja de Magma', previewStyle: 'linear-gradient(135deg, #3b0d11 0%, #e85d04 100%)', minXp: 80 },
-  { id: 'storm', label: 'Tempestade Prismática', previewStyle: 'linear-gradient(135deg, #0b2545 0%, #38e2ff 100%)', minXp: 160 },
-  { id: 'monarch', label: 'Corte Mascarada', previewStyle: 'linear-gradient(135deg, #1d1135 0%, #ff4d8d 55%, #f5c451 100%)', minXp: 640 }
+  { id: 'default', labelKey: 'bannerDefault', previewStyle: 'linear-gradient(135deg, rgba(28,29,33,0.55) 0%, rgba(0,158,236,0.28) 100%), url(/assets/banners/hero_town.jpg) center/cover no-repeat', minXp: 0 },
+  { id: 'camp', labelKey: 'bannerCamp', previewStyle: 'linear-gradient(135deg, rgba(28,29,33,0.45) 0%, rgba(245,158,11,0.25) 100%), url(/assets/banners/hero_camp.jpg) center/cover no-repeat', minXp: 0 },
+  { id: 'plaza', labelKey: 'bannerPlaza', previewStyle: 'linear-gradient(135deg, rgba(28,29,33,0.45) 0%, rgba(168,85,247,0.25) 100%), url(/assets/banners/hero_plaza.jpg) center/cover no-repeat', minXp: 20 },
+  { id: 'summon', labelKey: 'bannerSummon', previewStyle: 'linear-gradient(135deg, rgba(28,29,33,0.4) 0%, rgba(236,72,153,0.25) 100%), url(/assets/banners/hero_summon.jpg) center/cover no-repeat', minXp: 80 },
+  { id: 'group', labelKey: 'bannerGroup', previewStyle: 'linear-gradient(135deg, rgba(28,29,33,0.4) 0%, rgba(0,158,236,0.3) 100%), url(/assets/banners/hero_group.jpg) center/cover no-repeat', minXp: 160 },
+  { id: 'eclipse', labelKey: 'bannerEclipse', previewStyle: 'linear-gradient(135deg, #2d1846 0%, #c88a2e 100%)', minXp: 20 },
+  { id: 'magma', labelKey: 'bannerMagma', previewStyle: 'linear-gradient(135deg, #3b0d11 0%, #e85d04 100%)', minXp: 80 },
+  { id: 'monarch', labelKey: 'bannerMonarch', previewStyle: 'linear-gradient(135deg, #1d1135 0%, #ff4d8d 55%, #f5c451 100%)', minXp: 640 }
 ];
 
 export const PROFILE_FRAMES: CosmeticOption[] = [
-  { id: 'none', label: 'Sem Moldura', previewStyle: '2px solid rgba(255,255,255,0.18)', minXp: 0 },
-  { id: 'gold', label: 'Moldura Dourada', previewStyle: '3px solid #f5c451', minXp: 20 },
-  { id: 'secret', label: 'Moldura Secreta', previewStyle: '3px solid #ff4d6d', minXp: 80 },
-  { id: 'eclipse', label: 'Moldura Eclipse', previewStyle: '3px solid #c77dff', minXp: 160 },
-  { id: 'monarch', label: 'Moldura Monarch', previewStyle: '3px solid #38e2ff', minXp: 640 }
+  { id: 'none', labelKey: 'frameNone', previewStyle: '2px solid rgba(255,255,255,0.22)', minXp: 0 },
+  { id: 'gold', labelKey: 'frameGold', previewStyle: '3px solid #f5c451', minXp: 20 },
+  { id: 'secret', labelKey: 'frameSecret', previewStyle: '3px solid #ff4d6d', minXp: 80 },
+  { id: 'eclipse', labelKey: 'frameEclipse', previewStyle: '3px solid #c77dff', minXp: 160 },
+  { id: 'monarch', labelKey: 'frameMonarch', previewStyle: '3px solid #009eec', minXp: 640 }
 ];
 
 export const PROFILE_TITLES: TitleOption[] = [
-  { id: 'novato', label: 'Novato', color: '#94a3b8', minXp: 0 },
-  { id: 'estrategista', label: 'Estrategista', color: '#009eec', minXp: 20 },
-  { id: 'veterano', label: 'Veterano', color: '#c084fc', minXp: 80 },
-  { id: 'cacador_boss', label: 'Caçador de Boss', color: '#fb923c', minXp: 160 },
-  { id: 'mestre_torre', label: 'Mestre da Torre', color: '#f5c451', minXp: 320 },
-  { id: 'monarch_wiki', label: 'Monarch da Wiki', color: '#ff4d8d', minXp: 640 },
-  { id: 'goat', label: 'Wiki GOAT', color: '#fde047', minXp: 1280 },
-  { id: 'staff', label: 'Staff Oficial', color: '#38e2ff', minXp: 0, staffOnly: true }
+  { id: 'novato', labelKey: 'titleNovato', color: '#94a3b8', minXp: 0 },
+  { id: 'estrategista', labelKey: 'titleEstrategista', color: '#009eec', minXp: 20 },
+  { id: 'veterano', labelKey: 'titleVeterano', color: '#c084fc', minXp: 80 },
+  { id: 'cacador_boss', labelKey: 'titleBossHunter', color: '#fb923c', minXp: 160 },
+  { id: 'mestre_torre', labelKey: 'titleTowerMaster', color: '#f5c451', minXp: 320 },
+  { id: 'monarch_wiki', labelKey: 'titleMonarchWiki', color: '#ff4d8d', minXp: 640 },
+  { id: 'goat', labelKey: 'titleGoat', color: '#fde047', minXp: 1280 },
+  { id: 'staff', labelKey: 'titleStaff', color: '#009eec', minXp: 0, staffOnly: true }
 ];
 
 export function getTitleOption(titleId: string | undefined): TitleOption {
@@ -204,7 +218,7 @@ export function computeRank(xp: number): RankInfo {
   if (!next) {
     return {
       level: cur.level,
-      title: cur.title,
+      titleKey: cur.titleKey,
       nextXp: cur.minXp,
       xpToNext: 0,
       progressPct: 100,
@@ -215,7 +229,7 @@ export function computeRank(xp: number): RankInfo {
   const progressPct = Math.min(100, Math.round(((safeXp - cur.minXp) / span) * 100));
   return {
     level: cur.level,
-    title: cur.title,
+    titleKey: cur.titleKey,
     nextXp: next.minXp,
     xpToNext: Math.max(0, next.minXp - safeXp),
     progressPct,

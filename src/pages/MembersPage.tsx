@@ -44,9 +44,10 @@ export function MembersPage() {
       (m) =>
         m.username.toLowerCase().includes(q) ||
         (m.bio ?? '').toLowerCase().includes(q) ||
-        getTitleOption(m.title_id).label.toLowerCase().includes(q)
+        (m.roblox_username ?? '').toLowerCase().includes(q) ||
+        hubT(lang, getTitleOption(m.title_id).labelKey).toLowerCase().includes(q)
     );
-  }, [members, search]);
+  }, [members, search, lang]);
 
   const myRank = computeRank(myProfile?.xp ?? 0);
 
@@ -65,7 +66,6 @@ export function MembersPage() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(240px, 280px) minmax(0, 1fr)', gap: 18, alignItems: 'start' }} className="hub-members-layout">
-        {/* Coluna Esquerda: Seu Perfil + Filtros */}
         <aside style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="hub-card" style={{ textAlign: 'center', padding: 20 }}>
             {myProfile ? (
@@ -82,13 +82,13 @@ export function MembersPage() {
                       border: (PROFILE_FRAMES.find((f) => f.id === myProfile.frame_id) ?? PROFILE_FRAMES[0]).previewStyle
                     }}
                   />
-                  <span style={{ position: 'absolute', bottom: 0, right: -2, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#090c12', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
+                  <span style={{ position: 'absolute', bottom: 0, right: -2, width: 26, height: 26, borderRadius: '50%', background: myRank.color, color: '#111318', fontWeight: 900, fontSize: 12, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                     {myRank.level}
                   </span>
                 </div>
                 <div style={{ fontWeight: 800, fontSize: 16 }}>{myProfile.username}</div>
                 <div style={{ fontSize: 12, color: getTitleOption(myProfile.title_id).color, marginTop: 2 }}>
-                  {getTitleOption(myProfile.title_id).label} · {myProfile.xp} XP
+                  {hubT(lang, getTitleOption(myProfile.title_id).labelKey)} · {myProfile.xp} XP
                 </div>
                 <Link to={`/perfil/${encodeURIComponent(myProfile.username)}`} className="hub-btn hub-btn-primary" style={{ width: '100%', marginTop: 14 }}>
                   {hubT(lang, 'viewProfile')}
@@ -97,9 +97,9 @@ export function MembersPage() {
             ) : (
               <>
                 <Users size={36} color="#009eec" style={{ marginBottom: 8 }} />
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>Entre para aparecer aqui</div>
-                <p style={{ margin: '0 0 12px', fontSize: 12.5, color: '#94a3b8' }}>
-                  Ganhe XP ajudando membros, personalize banner, foto e desbloqueie títulos.
+                <div style={{ fontWeight: 700, marginBottom: 6 }}>{hubT(lang, 'signInPromptTitle')}</div>
+                <p style={{ margin: '0 0 12px', fontSize: 12.5, color: 'rgba(255,255,255,0.65)' }}>
+                  {hubT(lang, 'signInPromptSub')}
                 </p>
                 <button type="button" className="hub-btn hub-btn-primary" style={{ width: '100%' }} onClick={openAuthModal}>
                   {hubT(lang, 'signInNow')}
@@ -117,43 +117,32 @@ export function MembersPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className={`hub-btn${sortBy === 'xp' ? ' hub-btn-primary' : ''}`}
-                style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }}
-                onClick={() => setSortBy('xp')}
-              >
+              <button type="button" className={`hub-btn${sortBy === 'xp' ? ' hub-btn-primary' : ''}`} style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }} onClick={() => setSortBy('xp')}>
                 <Sparkles size={13} /> {hubT(lang, 'sortXp')}
               </button>
-              <button
-                type="button"
-                className={`hub-btn${sortBy === 'recent' ? ' hub-btn-primary' : ''}`}
-                style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }}
-                onClick={() => setSortBy('recent')}
-              >
+              <button type="button" className={`hub-btn${sortBy === 'recent' ? ' hub-btn-primary' : ''}`} style={{ flex: 1, padding: '7px 10px', fontSize: 12.5 }} onClick={() => setSortBy('recent')}>
                 <Clock size={13} /> {hubT(lang, 'sortNewest')}
               </button>
             </div>
           </div>
         </aside>
 
-        {/* Coluna Direita: Grade de Membros */}
         <section>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <h2 style={{ margin: 0, fontSize: 18 }}>{hubT(lang, 'allMembers')}</h2>
-            <span style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 9px', borderRadius: 999, fontSize: 12.5, color: '#cbd5e1', fontWeight: 700 }}>
+            <span style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 9px', borderRadius: 2, fontSize: 12.5, color: '#cbd5e1', fontWeight: 700 }}>
               {filtered.length}
             </span>
           </div>
 
           {loading ? (
-            <p style={{ color: '#94a3b8' }}>Carregando membros...</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'loading')}</p>
           ) : filtered.length === 0 ? (
             <div className="hub-card" style={{ textAlign: 'center', padding: 36 }}>
-              <p style={{ margin: 0, color: '#94a3b8' }}>Nenhum membro encontrado ainda. Faça login para ser o primeiro!</p>
+              <p style={{ margin: 0, color: 'rgba(255,255,255,0.65)' }}>{hubT(lang, 'noMembers')}</p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(215px, 1fr))', gap: 14 }}>
               {filtered.map((m) => {
                 const rank = computeRank(m.xp);
                 const title = getTitleOption(m.title_id);
@@ -165,15 +154,15 @@ export function MembersPage() {
 
                 return (
                   <div key={m.id} className="hub-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ height: 58, background: bannerBg }} />
-                    <div style={{ padding: '0 14px 16px', marginTop: -30, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                    <div style={{ height: 64, background: bannerBg, position: 'relative', zIndex: 0 }} />
+                    <div style={{ position: 'relative', zIndex: 2, padding: '0 14px 16px', marginTop: -32, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
                       <div style={{ position: 'relative' }}>
                         <img
                           src={m.avatar_url ?? '/portraits/001.jpg'}
                           alt={m.username}
-                          style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, background: '#1c1d21' }}
+                          style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: frame.previewStyle, background: '#1c1d21', display: 'block' }}
                         />
-                        <span style={{ position: 'absolute', bottom: -2, right: -2, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#090c12', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
+                        <span style={{ position: 'absolute', bottom: -2, right: -2, width: 22, height: 22, borderRadius: '50%', background: rank.color, color: '#111318', fontWeight: 900, fontSize: 11, display: 'grid', placeItems: 'center', border: '2px solid #2c2d33' }}>
                           {rank.level}
                         </span>
                       </div>
@@ -184,17 +173,17 @@ export function MembersPage() {
                       </div>
 
                       <span style={{ marginTop: 3, fontSize: 11.5, fontWeight: 700, color: title.color }}>
-                        {title.label}
+                        {hubT(lang, title.labelKey)}
                       </span>
 
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 4 }}>
-                        {m.xp} XP · {m.reputation} likes
+                      <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.62)', marginTop: 4, marginBottom: 10 }}>
+                        {m.xp} XP · {m.reputation} {hubT(lang, 'likesLabel')}
                       </div>
 
                       <Link
                         to={`/perfil/${encodeURIComponent(m.username)}`}
                         className="hub-btn"
-                        style={{ width: '100%', marginTop: 'auto', paddingTop: 8, paddingBottom: 8, fontSize: 12.5 }}
+                        style={{ width: '100%', marginTop: 'auto', paddingTop: 7, paddingBottom: 7, fontSize: 12.5 }}
                       >
                         <UserCheck size={14} /> {hubT(lang, 'viewProfile')}
                       </Link>
