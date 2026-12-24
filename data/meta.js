@@ -1216,11 +1216,12 @@ window.WIKI_META_151 = {
     tower: ["Aeonar", "Solvane", "Eirwyn", "Shigaru", "Karneth", "Velune", "Varek", "Tessai", "Zaindros", "Lirith & Naema", "Jehanne", "Hoshimi", "Hinae"]
   },
   beginnerGuide: {
-    cap: "Stage 1-1 to 20-50",
-    unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes.",
+    cap: "Stage 1-1 to 65-50 (179 Heroes)",
+    unlockNote: "Maharoth unlocks at Tower Floor 100. Elemental Tower requires 2 strong Light heroes. Abyss 400 breaks Stage 20-50.",
     upPriority: [
-      { stage: "Early (1-1 to 15-50)", focus: ["Akari", "Varek", "Shoro", "Tate", "Elisande", "Igrath"], note: "Max ONE carry first (Varek/Shoro/Akari), backed by Igrath or Velune + Elisande/Irisel in 1-2-2." },
-      { stage: "Mid (16-1 to 20-50+)", focus: ["Varek", "Shoro", "Irisel", "Helior", "Velune", "Maharoth"], note: "Push Tower 100 for Maharoth, then Tower 1000 (Divine Blessings) to easily clear Abyss 400 and unlock past 20-50." }
+      { stage: "Early (1-1 to 15-50)", focus: ["Varek", "Akari", "Shoro", "Igrath", "Velune", "Elisande"], note: "Max ONE carry first (Varek/Shoro/Akari), backed by Igrath or Velune + Elisande/Irisel in 1-2-2." },
+      { stage: "Mid (16-1 to 40-50)", focus: ["Varek", "Shoro", "Irisel", "Sister Amabel", "Helior", "Maharoth"], note: "Push Tower 100 for Maharoth, then Tower 1000 (Divine Blessings) to clear Abyss 400. Farm Aurora Fragments (200/day in Ch 31+) & Nightmare Co-op." },
+      { stage: "Endgame (41-1 to 65-50)", focus: ["Solvane", "Aeonar", "Velkiros", "Mister Hallow", "Karneth", "Sir Galvane"], note: "Build 3–4 full teams for Masked Court (Ch 61–65) and timed DPS races in Hourglass Spire (Tower 3001–4000). Reset pink stars anytime for 100% Star Essence back!" }
     ],
     starterTemplates: [
       { name: "F2P Early Story (No Divines Needed)", heroes: ["Igrath", "Tate", "Akari", "Elisande", "Rosalind"], bond: "Easy Mythic/Legendary 1-2-2" },
@@ -1228,7 +1229,10 @@ window.WIKI_META_151 = {
       { name: "Shoro Carry 1-2-2 (2nd Team / Alt)", heroes: ["Jehanne", "Haswald", "Shoro", "Megira", "Helior"], bond: "Strong Assassin + Curse squad" },
       { name: "Tower 100 Unlock (Maharoth Core)", heroes: ["Maharoth", "Varek", "Akari", "Helior", "Irisel"], bond: "+20 Crit DMG (Maharoth at Tower 100)" },
       { name: "Mage & Shield Control Core", heroes: ["Velune", "Elowen", "Seraphel", "Elvira", "Hinae"], bond: "Freeze + Shield + Cleanse sustain" },
-      { name: "Boss Burst Core (Exposed + 2x CD)", heroes: ["Maharoth", "Varek", "Emperor Zheng", "Ecrina", "Irisel"], bond: "+30% Exposed & 2x skill recharge" }
+      { name: "Boss Burst Core (Exposed + 2x CD)", heroes: ["Maharoth", "Varek", "Emperor Zheng", "Ecrina", "Irisel"], bond: "+30% Exposed & 2x skill recharge" },
+      { name: "Christmas Monarch Meta (Endgame)", heroes: ["Sir Galvane", "Solvane", "Aeonar", "Velkiros", "Sister Amabel"], bond: "Secret Tank + Monarch DPS + Secret Healer" },
+      { name: "Secret Bosses & Sustain Squad", heroes: ["Maharoth", "Madaro", "Shigaru", "Mister Hallow", "Sister Amabel"], bond: "Bosses Madaro & Shigaru + Amabel heals" },
+      { name: "Magma / Multi-Element Synergy", heroes: ["Kolgrim", "Karneth", "Kairo & Lumi", "Helior", "Irisel"], bond: "God + Magma synergy (+11% HP / +10% ATK)" }
     ]
   }
 };

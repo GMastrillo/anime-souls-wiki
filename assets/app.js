@@ -2588,16 +2588,17 @@
         'Front (1 Tank): sempre use 1 Tank na frente (Igrath / Velune / Maharoth / Jehanne) para ativar a Aura de Tank (-20% de dano recebido no time) e segurar o foco.',
         'Mid (2 Slots): 1 Carry principal upado ao máximo (Varek ou Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina ou Megira).',
         'Back (2 Slots): 1 Healer principal forte (Irisel, Hinae ou Elisande) + 1 Support de energia/escudo (Helior, Lucan ou Elvira).',
-        'Ordem de UP de Estrelas Rosa / Equipamentos: Carry principal → 2º Carry → Tank → Healer/Support.'
+        'Ordem de UP de Estrelas Rosa / Equipamentos: Carry principal → 2º Carry → Tank → Healer/Support (reset agora devolve 100% da Star Essence!).',
+        'Sinergia Elemental: times do mesmo elemento ganham até +11% HP e +10% ATK; 5 elementos diferentes também dão bônus forte (ativo em Story, Tower, Boss Raid, Guild Raid e World Boss).'
       ],
-      subTitle: 'Guia Completo de Substituições (Quem Trocar por Quem)',
-      subNote: 'Nem todo mundo tira os mesmos heróis nos summons. Use qualquer opção da mesma função abaixo sem medo:',
+      subTitle: 'Guia Completo de Substituições (179 Heróis — Quem Trocar por Quem)',
+      subNote: 'Nem todo mundo tira os mesmos heróis nos summons. Use qualquer opção da mesma função abaixo sem medo (incluindo os 28 novos do Natal!):',
       subGroups: [
-        { role: 'Front Tank (1 por time)', note: 'Comece com Tate/Igrath/Velune e troque para Maharoth (Torre 100), Jehanne ou Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
-        { role: 'Main Carry (Upe 1 ao máximo)', note: 'Varek é prioridade nº 1 (ou compre no Market). Alternativas fortes: Shoro, Kageo, Yujin, Akari, Daimonar, Asena ou Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
-        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplificam o dano ou controlam a luta: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC) ou Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
-        { role: 'Main Healer (1 por time)', note: 'Irisel ou Hinae são as melhores. Se ainda não tiver, use Elisande no começo ou Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
-        { role: 'Support / Energia / Escudo', note: 'Helior e Lucan aceleram ultimates. Elvira, Rosalind e Gryffen entram fácil no lugar.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
+        { role: 'Front Tank (1 por time)', note: 'Comece com Tate/Igrath/Velune e evolua para Maharoth (Torre 100), Jehanne, Kolgrim ou Sir Galvane (novo Secret!).', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim', 'Sir Galvane'] },
+        { role: 'Main Carry (Upe 1 ao máximo)', note: 'Varek é prioridade nº 1 (ou compre no Market). Novos tops: Solvane, Aeonar, Velkiros, Karneth, Mister Hallow, Madaro, Shigaru. Ótimas alts: Shoro, Kageo, Yujin, Akari, Asena, Haswald.', heroes: ['Varek', 'Solvane', 'Aeonar', 'Velkiros', 'Karneth', 'Mister Hallow', 'Madaro', 'Shigaru', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplificam o dano ou controlam: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC), Seraphel (God), Shizuori, Malphias, Nova Rae, Thundrax, Azgareth.', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan', 'Shizuori', 'Malphias', 'Nova Rae', 'Thundrax', 'Azgareth'] },
+        { role: 'Main Healer (1 por time)', note: 'Sister Amabel (1ª Secret healer!) junta-se a Irisel e Hinae no topo. Alternativas iniciais: Elisande ou Aquelle (Revive + Cleanse).', heroes: ['Sister Amabel', 'Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energia / Escudo', note: 'Helior e Lucan aceleram ultimates. Elvira, Rosalind, Gryffen, Aurelia Quill e Eirwyn entram fácil no lugar.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill', 'Eirwyn'] }
       ]
     } : isEs ? {
       toc1: '1. Carry y Núcleo',
@@ -2648,16 +2649,17 @@
         'Front (1 Tanque): siempre lleva 1 Tanque adelante (Igrath / Velune / Maharoth / Jehanne) para activar el Aura de Tanque (-20% daño recibido).',
         'Mid (2 Slots): 1 Carry principal al máximo (Varek o Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina o Megira).',
         'Back (2 Slots): 1 Healer fuerte (Irisel, Hinae o Elisande) + 1 Support de energía/escudo (Helior, Lucan o Elvira).',
-        'Prioridad de Estrellas Rosas / Equipo: Carry principal → 2º Carry → Tanque → Healer/Support.'
+        'Prioridad de Estrellas Rosas / Equipo: Carry principal → 2º Carry → Tanque → Healer/Support (el reset ahora devuelve 100% de Star Essence!).',
+        'Sinergia Elemental: equipos del mismo elemento ganan hasta +11% HP y +10% ATK; 5 elementos distintos también dan bono (activo en Story, Tower, Boss Raid, Guild Raid y World Boss).'
       ],
-      subTitle: 'Guía Completa de Sustituciones (Quién Reemplaza a Quién)',
-      subNote: 'No todos sacan los mismos héroes. Puedes intercambiar cualquier opción dentro del mismo rol:',
+      subTitle: 'Guía Completa de Sustituciones (179 Héroes — Quién Reemplaza a Quién)',
+      subNote: 'No todos sacan los mismos héroes. Puedes intercambiar cualquier opción dentro del mismo rol (incluidos los 28 nuevos de Navidad!):',
       subGroups: [
-        { role: 'Tanque Frontal (1 por equipo)', note: 'Empieza con Tate/Igrath/Velune y evoluciona a Maharoth (Torre 100), Jehanne o Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
-        { role: 'Carry Principal (Sube 1 al máx.)', note: 'Varek es prioridad #1 (o cómpralo en Market). Buenas alternativas: Shoro, Kageo, Yujin, Akari, Daimonar, Asena o Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
-        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplifican daño o controlan: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC) o Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
-        { role: 'Healer Principal (1 por equipo)', note: 'Irisel o Hinae son top. Si aún no las tienes, usa a Elisande al inicio o a Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
-        { role: 'Support / Energía / Escudo', note: 'Helior y Lucan aceleran ultimates. Elvira, Rosalind y Gryffen son excelentes reemplazos.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
+        { role: 'Tanque Frontal (1 por equipo)', note: 'Empieza con Tate/Igrath/Velune y evoluciona a Maharoth (Torre 100), Jehanne, Kolgrim o Sir Galvane (nuevo Secret!).', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim', 'Sir Galvane'] },
+        { role: 'Carry Principal (Sube 1 al máx.)', note: 'Varek es prioridad #1 (o en Market). Nuevos top: Solvane, Aeonar, Velkiros, Karneth, Mister Hallow, Madaro, Shigaru. Buenas alts: Shoro, Kageo, Yujin, Akari, Asena, Haswald.', heroes: ['Varek', 'Solvane', 'Aeonar', 'Velkiros', 'Karneth', 'Mister Hallow', 'Madaro', 'Shigaru', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuff', note: 'Amplifican daño o controlan: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC), Seraphel (God), Shizuori, Malphias, Nova Rae, Thundrax, Azgareth.', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan', 'Shizuori', 'Malphias', 'Nova Rae', 'Thundrax', 'Azgareth'] },
+        { role: 'Healer Principal (1 por equipo)', note: 'Sister Amabel (1ª Secret healer!) se suma a Irisel y Hinae en el top. Alternativas: Elisande o Aquelle (Revive + Cleanse).', heroes: ['Sister Amabel', 'Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energía / Escudo', note: 'Helior y Lucan aceleran ultimates. Elvira, Rosalind, Gryffen, Aurelia Quill y Eirwyn son excelentes reemplazos.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill', 'Eirwyn'] }
       ]
     } : {
       toc1: '1. Carry & Core',
@@ -2708,16 +2710,17 @@
         'Front (1 Tank): always run 1 Tank up front (Igrath / Velune / Maharoth / Jehanne) to keep the -20% Tank Aura active.',
         'Mid (2 Slots): 1 hyper-invested Carry (Varek or Shoro) + 1 Sub-DPS/Buffer (Hoshimi, Haswald, Emperor Zheng, Ecrina, or Megira).',
         'Back (2 Slots): 1 strong Healer (Irisel, Hinae, or Elisande) + 1 Energy/Shield Support (Helior, Lucan, or Elvira).',
-        'Pink Star / Gear Priority: Main Carry → 2nd Carry → Tank → Healer/Support.'
+        'Pink Star / Gear Priority: Main Carry → 2nd Carry → Tank → Healer/Support (Pink Star Reset now refunds 100% of Star Essence!).',
+        'Elemental Synergy: matching elements grant up to +11% HP / +10% ATK; 5 different elements also grant a strong bonus (active in Story, Tower, Boss Raid, Guild Raid & World Boss).'
       ],
-      subTitle: 'Complete Substitution Matrix (Who Replaces Whom)',
-      subNote: 'Everyone pulls different heroes. Swap any unit within the same role below:',
+      subTitle: 'Complete Substitution Matrix (179 Heroes — Who Replaces Whom)',
+      subNote: 'Everyone pulls different heroes. Swap any unit within the same role below (updated with all 28 Christmas heroes!):',
       subGroups: [
-        { role: 'Front Tank (1 per team)', note: 'Start with Tate/Igrath/Velune and upgrade to Maharoth (Tower 100), Jehanne, or Kolgrim.', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim'] },
-        { role: 'Main Carry (Max 1 first)', note: 'Varek is #1 priority (or buy in Market). Strong alternatives: Shoro, Kageo, Yujin, Akari, Daimonar, Asena, or Haswald.', heroes: ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
-        { role: 'Sub-DPS / Buffer / Debuffer', note: 'Amplify damage or control: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC), or Moshan (anti-revive).', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan'] },
-        { role: 'Main Healer (1 per team)', note: 'Irisel or Hinae are best. Early alternatives: Elisande or Aquelle (Revive + Cleanse).', heroes: ['Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
-        { role: 'Support / Energy / Shield', note: 'Helior and Lucan feed ultimates. Elvira, Rosalind, and Gryffen are great drop-in swaps.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill'] }
+        { role: 'Front Tank (1 per team)', note: 'Start with Tate/Igrath/Velune and upgrade to Maharoth (Tower 100), Jehanne, Kolgrim, or Sir Galvane (new Secret!).', heroes: ['Tate', 'Igrath', 'Velune', 'Maharoth', 'Jehanne', 'Aurelian', 'Kolgrim', 'Sir Galvane'] },
+        { role: 'Main Carry (Max 1 first)', note: 'Varek is #1 priority (or buy in Market). New top carries: Solvane, Aeonar, Velkiros, Karneth, Mister Hallow, Madaro, Shigaru. Great alts: Shoro, Kageo, Yujin, Akari, Asena, Haswald.', heroes: ['Varek', 'Solvane', 'Aeonar', 'Velkiros', 'Karneth', 'Mister Hallow', 'Madaro', 'Shigaru', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Daimonar', 'Asena', 'Haswald'] },
+        { role: 'Sub-DPS / Buffer / Debuffer', note: 'Amplify damage or control: Zheng (+30% Exposed), Ecrina (2x CD), Megira (Curses), Elowen (CC), Seraphel (God), Shizuori, Malphias, Nova Rae, Thundrax, Azgareth.', heroes: ['Emperor Zheng', 'Ecrina', 'Hoshimi', 'Megira', 'Elowen', 'Seraphel', 'Moshan', 'Shizuori', 'Malphias', 'Nova Rae', 'Thundrax', 'Azgareth'] },
+        { role: 'Main Healer (1 per team)', note: 'Sister Amabel (first Secret healer!) joins Irisel and Hinae at the top. Early alternatives: Elisande or Aquelle (Revive + Cleanse).', heroes: ['Sister Amabel', 'Irisel', 'Hinae', 'Elisande', 'Aquelle'] },
+        { role: 'Support / Energy / Shield', note: 'Helior and Lucan feed ultimates. Elvira, Rosalind, Gryffen, Aurelia Quill, and Eirwyn are great drop-in swaps.', heroes: ['Helior', 'Lucan', 'Elvira', 'Rosalind', 'Gryffen', 'Aurelia Quill', 'Eirwyn'] }
       ]
     };
 
@@ -2751,9 +2754,9 @@
           '<p class="lore-copy">' + esc(gTxt.s1Lead) + '</p>' +
           '<div class="pw-guide-callout">' + esc(gTxt.s1Callout) + '</div>' +
           '<div class="field-label" style="margin:12px 0 8px">' + esc(gTxt.s1SubCarries) + '</div>' +
-          '<div class="tier-chips-grid">' + ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Haswald', 'Asena'].map(heroChipByName).join('') + '</div>' +
+          '<div class="tier-chips-grid">' + ['Varek', 'Shoro', 'Kageo', 'Yujin', 'Akari', 'Haswald', 'Asena', 'Solvane', 'Aeonar', 'Velkiros'].map(heroChipByName).join('') + '</div>' +
           '<div class="field-label" style="margin:14px 0 8px">' + esc(gTxt.s1SubCore) + '</div>' +
-          '<div class="tier-chips-grid">' + ['Igrath', 'Velune', 'Maharoth', 'Helior', 'Irisel'].map(heroChipByName).join('') + '</div>' +
+          '<div class="tier-chips-grid">' + ['Igrath', 'Velune', 'Maharoth', 'Sir Galvane', 'Helior', 'Irisel', 'Sister Amabel'].map(heroChipByName).join('') + '</div>' +
           '<p class="muted-line" style="margin:10px 0 0">' + esc(gTxt.s1CoreNote) + '</p>' +
           '<figure class="pw-guide-figure" style="margin-top:14px">' +
             '<img src="assets/guides/market_pick_varek.jpg" alt="Market Pick A Hero Varek" loading="lazy">' +
