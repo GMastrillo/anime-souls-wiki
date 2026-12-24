@@ -2736,22 +2736,22 @@
 
     var quickSteps = isPt ? [
       { n: 'PASSO 1', title: 'Pegue 1 Carry forte', text: 'Foque 100% do seu XP, estrelas e itens em UM único herói de dano. Prioridade: Varek (compre no Market → Pick A Hero por 1.500 gemas). Sem ele? Use Shoro, Kageo, Akari ou Yujin.' },
-      { n: 'PASSO 2', title: 'Monte seu time 1-2-2 (NÃO misture errado!)', text: 'Slot 1 (Frente): Tank (Ward/DEF) · Slot 2 (Meio): Sub-DPS (Fury ou Vigor) · Slot 3 (Meio): SEU CARRY (Fury/ATK) · Slot 4 (Trás): Healer (Vigor/HP) · Slot 5 (Trás): Support (Vigor/HP).' },
+      { n: 'PASSO 2', title: 'Monte seu time 1-2-2', text: 'Slot 1 (Frente): 1 Tank · Slot 2 (Meio): 1 Sub-DPS · Slot 3 (Meio): SEU CARRY · Slot 4 (Trás): 1 Healer · Slot 5 (Trás): 1 Support. (Esqueça Runas por enquanto — elas só entram no Mid-Game!)' },
       { n: 'PASSO 3', title: 'Faça esse loop simples', text: 'Jogue História → Travou? → Vá para a Torre → Suba o máximo e melhore o Carry → Volte para a História. Meta rápida: Andar 100 da Torre (libera Maharoth Tank grátis!).' },
       { n: 'PASSO 4', title: 'Destrave o Capítulo 20-50', text: 'Em 20-50 você precisa passar do Abyss 400. Chegue no Andar 1000 da Torre para liberar Bênçãos (pegue "First Light" primeiro!) e passe do Abyss 400 fácil.' },
-      { n: 'PASSO 5', title: 'Fique forte todo dia (5 min)', text: 'Farme Co-op Nightmare (peça Lv 1 → upe até Lv 10 e coloque runas). Deixe a Infinite Dungeon rodando. Pegue Aurora Fragments no Cap. 31+ (200/dia). E nunca divida Soulbind Fragments entre vários heróis!' }
+      { n: 'PASSO 5', title: 'Mid-Game: Armadura & Runas', text: 'Runas só servem quando você mata o Boss do Co-op Nightmare e pega armadura com slot (vem Lv 1 → upe até Lv 10 e coloque as runas: DEF no Tank, ATK no Carry, HP no Healer/Support). Deixe a Infinite Dungeon rodando e pegue Aurora Fragments no Cap. 31+ (200/dia).' }
     ] : isEs ? [
       { n: 'PASO 1', title: 'Consigue 1 Carry fuerte', text: 'Pon TODO tu XP, estrellas y equipo en UN solo héroe de daño. Prioridad: Varek (Market → Pick A Hero por 1.500 gemas). ¿No lo tienes? Usa Shoro, Kageo, Akari o Yujin.' },
-      { n: 'PASO 2', title: 'Arma este equipo 1-2-2', text: 'Slot 1 (Frente): Tanque (Ward/DEF) · Slot 2 (Medio): Sub-DPS · Slot 3 (Medio): TU CARRY (Fury/ATK) · Slot 4 (Atrás): Healer (Vigor/HP) · Slot 5 (Atrás): Support (Vigor/HP).' },
+      { n: 'PASO 2', title: 'Arma este equipo 1-2-2', text: 'Slot 1 (Frente): 1 Tanque · Slot 2 (Medio): 1 Sub-DPS · Slot 3 (Medio): TU CARRY · Slot 4 (Atrás): 1 Healer · Slot 5 (Atrás): 1 Support. (Olvida las Runas por ahora — se desbloquean en Mid-Game!)' },
       { n: 'PASO 3', title: 'Sigue este ciclo', text: 'Historia → ¿Atascado? → Torre → Mejora tu Carry → Vuelve a Historia. Meta rápida: Piso 100 de la Torre (desbloquea al Tanque Maharoth!).' },
       { n: 'PASO 4', title: 'Pasa el Capítulo 20-50', text: 'En 20-50 necesitas Abyss 400. Llega al Piso 1000 de la Torre para desbloquear Bendiciones (elige "First Light" primero!) y supera Abyss 400 fácil.' },
-      { n: 'PASO 5', title: 'Rutina diaria (5 min)', text: 'Farmea Co-op Nightmare (sube gear a Lv 10 y pon runas). Deja Infinite Dungeon corriendo. Recoge Aurora Fragments en Cap. 31+ (200/día). ¡Pon los Soulbind Fragments en 1 solo héroe!' }
+      { n: 'PASO 5', title: 'Mid-Game: Armadura y Runas', text: 'Las Runas solo se usan cuando vences al Boss Co-op Nightmare y consigues armadura con slots (cae Lv 1 → súbela a Lv 10 y equipa runas: DEF Tanque, ATK Carry, HP Healer/Support). Deja Infinite Dungeon corriendo y recoge Aurora Fragments en Cap. 31+ (200/día).' }
     ] : [
       { n: 'STEP 1', title: 'Get 1 Strong Carry', text: 'Put ALL your XP, stars, and gear into ONE damage hero. Best pick: Varek (Market → Pick A Hero for 1,500 Gems). No Varek? Pick Shoro, Kageo, Akari, or Yujin.' },
-      { n: 'STEP 2', title: 'Copy This 1-2-2 Team', text: 'Slot 1 (Front): Tank (Ward/DEF) · Slot 2 (Mid): Sub-DPS · Slot 3 (Mid): YOUR CARRY (Fury/ATK) · Slot 4 (Back): Healer (Vigor/HP) · Slot 5 (Back): Support (Vigor/HP).' },
+      { n: 'STEP 2', title: 'Copy This 1-2-2 Team', text: 'Slot 1 (Front): 1 Tank · Slot 2 (Mid): 1 Sub-DPS · Slot 3 (Mid): YOUR CARRY · Slot 4 (Back): 1 Healer · Slot 5 (Back): 1 Support. (Ignore Runes for now — they unlock in Mid-Game!)' },
       { n: 'STEP 3', title: 'Repeat This Simple Loop', text: 'Play Story → Stuck? → Climb Tower → Upgrade your Carry → Back to Story. First big goal: Tower Floor 100 (unlocks Maharoth Tank!).' },
       { n: 'STEP 4', title: 'Pass Chapter 20-50', text: 'At 20-50 you need Abyss 400. Reach Tower Floor 1000 to unlock Divine Blessings (pick "First Light" first!) and beat Abyss 400 easily.' },
-      { n: 'STEP 5', title: '5-Minute Daily Routine', text: 'Farm Co-op Nightmare (level gear to Lv 10 + add Runes). Run Infinite Dungeon (no daily cap!). Replay Ch. 31+ for Aurora Fragments (200/day). Put ALL Soulbind Fragments into 1 hero only!' }
+      { n: 'STEP 5', title: 'Mid-Game: Slotted Gear & Runes', text: 'You only use Runes AFTER beating the Co-op Nightmare Boss to get slotted armor (drops Lv 1 → level to Lv 10, then socket Runes: DEF on Tank, ATK on Carry, HP on Healer/Support). Run Infinite Dungeon and grab Aurora Fragments in Ch. 31+ (200/day).' }
     ];
 
     var quickStepsHtml =
@@ -2767,10 +2767,10 @@
           }).join('') +
         '</div>' +
         '<div class="pw-guide-callout" style="margin-top:10px">' + (isPt
-          ? 'NÃO faça isso: dividir XP em 5 heróis · colocar Tank ou Healer com runa de ATK · gastar Soulbind Fragments em vários heróis · montar time sem nenhum DPS Carry.'
+          ? 'NÃO faça isso: dividir XP em 5 heróis · gastar Soulbind Fragments em vários heróis · ignorar a Torre 100 (Maharoth grátis) · montar time sem nenhum DPS Carry.'
           : (isEs
-            ? 'NO hagas esto: repartir XP en 5 héroes · poner runas de ATK en Tanque/Healer · repartir Soulbind Fragments · armar equipo sin DPS Carry.'
-            : 'DO NOT do this: split XP across 5 heroes · put ATK runes on your Tank · spread Soulbind Fragments across multiple heroes · build a team with zero DPS Carry.')) + '</div>' +
+            ? 'NO hagas esto: repartir XP en 5 héroes · repartir Soulbind Fragments · saltarte la Torre 100 (Maharoth gratis) · armar equipo sin DPS Carry.'
+            : 'DO NOT do this: split XP across 5 heroes · spread Soulbind Fragments across multiple heroes · skip Tower 100 (free Maharoth) · build a team with zero DPS Carry.')) + '</div>' +
       '</div>';
 
     document.getElementById('beginner-body').innerHTML =
