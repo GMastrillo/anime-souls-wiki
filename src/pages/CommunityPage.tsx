@@ -157,9 +157,9 @@ export function CommunityPage() {
       return;
     }
     setFormError(null);
-    const remaining = 6 - imageUrls.length;
+    const remaining = 10 - imageUrls.length;
     if (remaining <= 0) {
-      setFormError('Maximum 6 images per post.');
+      setFormError('Maximum 10 images per post.');
       return;
     }
     const files = Array.from(fileList).slice(0, remaining);
@@ -189,7 +189,7 @@ export function CommunityPage() {
     }
     setUploadingImg(false);
     if (uploaded.length > 0) {
-      setImageUrls((prev) => [...prev, ...uploaded].slice(0, 6));
+      setImageUrls((prev) => [...prev, ...uploaded].slice(0, 10));
     }
   }
 
@@ -792,20 +792,20 @@ export function CommunityPage() {
 
                   <textarea className="hub-textarea" rows={4} maxLength={3000} placeholder={hubT(lang, 'postContentPh')} value={content} onChange={(e) => setContent(e.target.value)} />
 
-                  {/* Post Image Upload (up to 6 images) */}
+                  {/* Post Image Upload (up to 10 images) */}
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                       <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.68)' }}>
-                        {hubT(lang, 'postImageLabel')} · {imageUrls.length}/6
+                        {hubT(lang, 'postImageLabel')} · {imageUrls.length}/10
                       </label>
-                      <label className="hub-btn" style={{ padding: '5px 10px', fontSize: 12, cursor: imageUrls.length >= 6 ? 'not-allowed' : 'pointer', opacity: imageUrls.length >= 6 ? 0.5 : 1 }}>
+                      <label className="hub-btn" style={{ padding: '5px 10px', fontSize: 12, cursor: imageUrls.length >= 10 ? 'not-allowed' : 'pointer', opacity: imageUrls.length >= 10 ? 0.5 : 1 }}>
                         <ImageIcon size={14} /> {uploadingImg ? hubT(lang, 'postImageUploading') : hubT(lang, 'postImageBtn')}
                         <input
                           type="file"
                           multiple
                           accept="image/png,image/jpeg,image/webp,image/gif"
                           style={{ display: 'none' }}
-                          disabled={uploadingImg || imageUrls.length >= 6}
+                          disabled={uploadingImg || imageUrls.length >= 10}
                           onChange={(e) => {
                             void handleImageUpload(e.target.files);
                             e.target.value = '';
