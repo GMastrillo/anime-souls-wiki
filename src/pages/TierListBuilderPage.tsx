@@ -183,26 +183,19 @@ function TierDropZone({
   const { isOver, setNodeRef } = useDroppable({ id: row.id });
   return (
     <div
+      className="hub-custom-tier-row"
       style={{
-        display: 'grid',
-        gridTemplateColumns: '185px minmax(0, 1fr)',
         border: isSelectedTarget ? `1px solid ${row.color}` : '1px solid #33343a',
-        background: '#1c1d21',
-        marginBottom: 10
+        ['--tier-color' as string]: row.color
       }}
     >
-      {/* Left customizable tier header (Prydwen style) */}
+      {/* Left customizable tier header (Prydwen style, stacks on top on mobile) */}
       <div
+        className="hub-custom-tier-head"
         onClick={onSelectTarget}
         style={{
           background: `linear-gradient(135deg, ${row.color}28 0%, #23242a 100%)`,
           borderRight: `3px solid ${row.color}`,
-          padding: '10px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          gap: 6,
           cursor: 'pointer'
         }}
       >

@@ -683,7 +683,7 @@ export function CommunityPage() {
                     ))}
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 190px', gap: 10 }}>
+                  <div className="hub-post-title-row">
                     <input className="hub-input" maxLength={120} placeholder={hubT(lang, 'postTitlePh')} value={title} onChange={(e) => setTitle(e.target.value)} />
                     <select className="hub-select" value={postMode} onChange={(e) => setPostMode(e.target.value as PostMode)}>
                       {(Object.keys(POST_MODE_KEYS) as PostMode[]).map((mk) => (

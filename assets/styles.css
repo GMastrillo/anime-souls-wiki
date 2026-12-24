@@ -4068,7 +4068,16 @@ td {
   .pw-event-float-body {
     flex: 1;
     min-width: 0;
-    padding: 9px 30px 9px 10px;
+    padding: 9px 36px 10px 10px;
+  }
+  .pw-event-float-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-right: 4px;
+  }
+  .pw-event-float-top .countdown {
+    font-size: 11px;
+    white-space: nowrap;
   }
 }
 

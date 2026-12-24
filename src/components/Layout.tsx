@@ -229,6 +229,13 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="hub-shell">
+      {sidebarOpen && (
+        <div
+          className="hub-sidebar-backdrop"
+          onClick={closeSidebar}
+          aria-hidden="true"
+        />
+      )}
       <aside className={`hub-sidebar${sidebarOpen ? ' is-open' : ''}`} aria-label="Navegação principal">
         <div className="pw-brand-bar">
           <Link to="/" onClick={closeSidebar} className="pw-brand-btn" style={{ textDecoration: 'none' }}>
@@ -288,10 +295,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <div className="hub-main">
         <header className="hub-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, maxWidth: 420, position: 'relative' }}>
-            <button type="button" className="hub-btn hub-mobile-toggle" style={{ padding: 7 }} onClick={() => setSidebarOpen(true)} aria-label="Menu">
-              <Menu size={18} />
-            </button>
+          <div className="hub-topbar-search">
             <input
               type="search"
               className="hub-input"
@@ -302,21 +306,7 @@ export function Layout({ children }: { children: ReactNode }) {
               onChange={(e) => setQuickQuery(e.target.value)}
             />
             {searchFocused && hasAnyResults && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '108%',
-                  left: 0,
-                  right: 0,
-                  maxHeight: 440,
-                  overflowY: 'auto',
-                  background: '#1c1d21',
-                  border: '1px solid #33343a',
-                  padding: 8,
-                  zIndex: 60,
-                  boxShadow: '0 16px 36px rgba(0,0,0,0.72)'
-                }}
-              >
+              <div className="hub-search-dropdown">
                 {heroMatches.length > 0 && (
                   <div style={{ marginBottom: 8 }}>
                     <div style={{ fontSize: 10.5, fontWeight: 800, color: '#009eec', textTransform: 'uppercase', padding: '2px 8px 4px' }}>Heroes</div>
@@ -406,7 +396,10 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative' }}>
+          <div className="hub-topbar-actions">
+            <button type="button" className="hub-btn hub-mobile-toggle" style={{ padding: 7, flexShrink: 0 }} onClick={() => setSidebarOpen(true)} aria-label="Menu">
+              <Menu size={18} />
+            </button>
             <div className="lang-switch" role="group" aria-label="Language selector">
               {(['en', 'pt', 'es'] as WikiLang[]).map((code) => (
                 <button
@@ -419,21 +412,21 @@ export function Layout({ children }: { children: ReactNode }) {
                 </button>
               ))}
             </div>
-            <a className="pw-top-btn pw-btn-discord" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer" title="Discord">
+            <a className="pw-top-btn pw-btn-discord hub-hide-mobile" href="https://discord.com/invite/dznpyrXAVv" target="_blank" rel="noopener noreferrer" title="Discord">
               <span>Discord</span>
             </a>
-            <a className="pw-top-btn pw-btn-play" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">
+            <a className="pw-top-btn pw-btn-play hub-hide-mobile" href="https://www.roblox.com/games/128754285377283/Anime-Souls" target="_blank" rel="noopener noreferrer">
               <span>Play</span>
             </a>
             {!user ? (
-              <button type="button" className="hub-btn hub-btn-primary" onClick={openAuthModal}>
-                <LogIn size={15} /> {t.login}
+              <button type="button" className="hub-btn hub-btn-primary hub-login-btn" onClick={openAuthModal}>
+                <LogIn size={15} /> <span>{t.login}</span>
               </button>
             ) : (
               <div>
                 <button
                   type="button"
-                  className="hub-btn"
+                  className="hub-btn hub-profile-btn"
                   style={{ padding: '4px 10px' }}
                   onClick={() => setMenuOpen((v) => !v)}
                 >
@@ -443,7 +436,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     className="hub-avatar"
                     style={{ width: 26, height: 26, border: frameStyle }}
                   />
-                  <span>{profile?.username ?? 'Player'}</span>
+                  <span className="hub-profile-name">{profile?.username ?? 'Player'}</span>
                   {isStaff && <Shield size={14} color="#009eec" />}
                 </button>
                 {menuOpen && (

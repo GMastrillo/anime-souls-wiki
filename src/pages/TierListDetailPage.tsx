@@ -250,25 +250,18 @@ export function TierListDetailPage() {
         return (
           <div
             key={r.id}
+            className="hub-custom-tier-row"
             style={{
-              display: 'grid',
-              gridTemplateColumns: '175px minmax(0, 1fr)',
               border: '1px solid #33343a',
-              background: '#1c1d21',
-              marginBottom: 10
+              ['--tier-color' as string]: r.color
             }}
           >
             <div
+              className="hub-custom-tier-head"
               style={{
                 background: `linear-gradient(135deg, ${r.color}28 0%, #23242a 100%)`,
                 borderRight: `3px solid ${r.color}`,
-                padding: 12,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                gap: 4
+                textAlign: 'center'
               }}
             >
               <span style={{ background: r.color, color: '#111318', fontWeight: 900, fontSize: 18, padding: '2px 10px', borderRadius: 2 }}>
