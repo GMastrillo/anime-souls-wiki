@@ -318,7 +318,7 @@ export function TierListBuilderPage() {
   const navigate = useNavigate();
 
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState<TierCategory>('pve');
+  const [category, setCategory] = useState<TierCategory>('general');
   const [patch, setPatch] = useState(CURRENT_PATCH);
   const [rows, setRows] = useState<CustomTierRow[]>(() => DEFAULT_ROWS.map((r) => ({ ...r })));
   const [tiers, setTiers] = useState<Record<string, string[]>>(() =>

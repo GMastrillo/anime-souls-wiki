@@ -135,6 +135,7 @@ export const TIER_COLORS: Record<TierKey, string> = {
 };
 
 export const CATEGORY_LABEL_KEYS: Record<TierCategory, string> = {
+  general: 'catGeneral',
   pve: 'catPve',
   raid: 'catRaid',
   pvp: 'catPvp',

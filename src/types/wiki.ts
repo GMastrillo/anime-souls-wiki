@@ -2,7 +2,7 @@ export type UserRole = 'user' | 'mod' | 'admin';
 
 export type TierKey = 'S' | 'A' | 'B' | 'C' | 'D';
 
-export type TierCategory = 'pve' | 'raid' | 'pvp' | 'beginner';
+export type TierCategory = 'general' | 'pve' | 'raid' | 'pvp' | 'beginner';
 
 export type PostType = 'tip' | 'team' | 'question' | 'showcase';
 

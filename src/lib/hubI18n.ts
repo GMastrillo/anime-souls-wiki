@@ -39,6 +39,7 @@ const DICT: Record<WikiLang, LangDict> = {
     frameEclipse: 'Eclipse Frame',
     frameMonarch: 'Monarch Frame',
     // Categories & Modes
+    catGeneral: 'General',
     catPve: 'PvE / Story',
     catRaid: 'Raid / Boss',
     catPvp: 'PvP / Arena',
@@ -302,6 +303,7 @@ const DICT: Record<WikiLang, LangDict> = {
     frameSecret: 'Moldura Secreta',
     frameEclipse: 'Moldura Eclipse',
     frameMonarch: 'Moldura Monarch',
+    catGeneral: 'Geral',
     catPve: 'PvE / História',
     catRaid: 'Raid / Boss',
     catPvp: 'PvP / Arena',
@@ -555,6 +557,7 @@ const DICT: Record<WikiLang, LangDict> = {
     frameSecret: 'Marco Secreto',
     frameEclipse: 'Marco Eclipse',
     frameMonarch: 'Marco Monarch',
+    catGeneral: 'General',
     catPve: 'PvE / Historia',
     catRaid: 'Raid / Boss',
     catPvp: 'PvP / Arena',

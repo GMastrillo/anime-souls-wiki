@@ -67,7 +67,7 @@ export function TierListsPage() {
   const { lang } = useLang();
   const [activeTab, setActiveTab] = useState<'gallery' | 'average'>('gallery');
   const [category, setCategory] = useState<TierCategory | 'all'>('all');
-  const [avgCategory, setAvgCategory] = useState<TierCategory>('pve');
+  const [avgCategory, setAvgCategory] = useState<TierCategory>('general');
   const [sortBy, setSortBy] = useState<'votes' | 'recent'>('votes');
   const [items, setItems] = useState<TierListRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -182,6 +182,7 @@ export function TierListsPage() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
             <select className="hub-select" style={{ maxWidth: 210 }} value={category} onChange={(e) => setCategory(e.target.value as TierCategory | 'all')}>
               <option value="all">{hubT(lang, 'allCategories')}</option>
+              <option value="general">{hubT(lang, 'catGeneral')}</option>
               <option value="pve">{hubT(lang, 'catPve')}</option>
               <option value="raid">{hubT(lang, 'catRaid')}</option>
               <option value="pvp">{hubT(lang, 'catPvp')}</option>
@@ -241,7 +242,7 @@ export function TierListsPage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {(['pve', 'raid', 'pvp', 'beginner'] as TierCategory[]).map((cat) => (
+              {(['general', 'pve', 'raid', 'pvp', 'beginner'] as TierCategory[]).map((cat) => (
                 <button
                   key={cat}
                   type="button"
