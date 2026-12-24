@@ -231,26 +231,32 @@
       if (p.buff) hasBuff = true;
       elCounts[p.element] = (elCounts[p.element] || 0) + 1;
     }
-    if (tanks) score += 900;
-    else if (hasDr) score += 350;
-    if (healers) score += 1000;
-    else if (hasHeal) score += 650;
-    else if (hasShield) score += 250;
-    if (dps) score += 400;
-    if (supports || hasBuff) score += 500;
-    if (tanks > 1) score -= 900;
-    if (dots >= 2) score -= 300;
+    if (tanks) score += 1400;
+    else if (hasDr) score += 450;
+    else score -= 1200;
+    if (healers) score += 1400;
+    else if (hasHeal) score += 800;
+    else if (hasShield) score += 300;
+    else score -= 1100;
+    if (dps >= 1) score += 1800;
+    else score -= 2200;
+    if (dps >= 2) score += 650;
+    if (supports || hasBuff) score += 600;
+    if (tanks > 1) score -= 1100;
+    if (healers > 2) score -= 900;
+    if (dots >= 2) score -= 250;
     var warnings = 0;
     if (!tanks && !hasDr) warnings++;
     if (!hasShield) warnings++;
     if (!healers && !hasHeal) warnings++;
     if (!dps) warnings++;
     if (!supports && !hasBuff) warnings++;
-    score -= warnings * 550;
+    score -= warnings * 500;
+    // Element & combo bonds act as meaningful bonuses without overriding core roles (Tank + Carry + Healer).
     var elKeys = Object.keys(elCounts);
     elKeys.forEach(function (el) {
       var cnt = elCounts[el];
-      if (cnt >= 2 && ctx.elSet[el]) score += cnt >= 4 ? 1000 : (cnt === 3 ? 600 : 250);
+      if (cnt >= 2 && ctx.elSet[el]) score += cnt >= 4 ? 420 : (cnt === 3 ? 260 : 120);
     });
     for (var ci = 0; ci < ctx.combos.length; ci++) {
       var cb = ctx.combos[ci];
@@ -262,7 +268,7 @@
           if (Object.prototype.hasOwnProperty.call(cb.check, req) && (elCounts[req] || 0) < cb.check[req]) { ok = false; break; }
         }
       }
-      if (ok) score += 450;
+      if (ok) score += 180;
     }
     return score;
   }
@@ -343,22 +349,39 @@
       if (!best || score > best.score) best = { team: team, score: score };
     });
     if (!best) return null;
-    var rankOf = function (p) {
-      if (p.tank) return 0;
-      if (p.dps) return 1;
-      if (p.support) return 2;
-      if (p.healer) return 3;
-      return 2;
-    };
-    var ordered = best.team.slice().sort(function (a, b) {
-      return (rankOf(a) - rankOf(b)) || (b.strength - a.strength) || (a.id - b.id);
+    // Assign heroes to exact semantic slots: [Tank, Secondary/Support, Main Carry DPS, Healer, Buffer/Sub-DPS]
+    var pool = best.team.slice().sort(function (a, b) {
+      return (b.strength - a.strength) || (a.id - b.id);
     });
+    var takeFirst = function (pred) {
+      for (var k = 0; k < pool.length; k++) {
+        if (pred(pool[k])) return pool.splice(k, 1)[0];
+      }
+      return null;
+    };
+    var slotTank = takeFirst(function (p) { return p.tank; });
+    var slotHealer = takeFirst(function (p) { return p.healer; });
+    var slotCarry = takeFirst(function (p) { return p.dps; });
+    var slotSupp = takeFirst(function (p) { return p.support; });
+    var slotMid1 = pool.shift() || null;
+    var slotBack2 = slotSupp || pool.shift() || null;
+    var ordered = [slotTank, slotMid1, slotCarry, slotHealer, slotBack2].filter(Boolean);
+    while (ordered.length < Math.min(5, best.team.length) && pool.length) {
+      ordered.push(pool.shift());
+    }
+    var runeFor = function (p) {
+      if (p.tank) return 'ward';
+      if (p.healer || p.support) return 'vigor';
+      return 'fury';
+    };
     var slots = [null, null, null, null, null];
+    var runes = ['ward', 'vigor', 'fury', 'vigor', 'vigor'];
     var members = ordered.map(function (p, i) {
       slots[i] = p.id;
+      runes[i] = runeFor(p);
       return p.hero;
     });
-    return { slots: slots, members: members };
+    return { slots: slots, runes: runes, members: members };
   }
 
   /** Validate imported JSON backup payload safely. */

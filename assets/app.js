@@ -9,7 +9,7 @@
   var CUSTOM_TIERS_KEY = 'anime_souls_custom_tiers_v1';
   var CUSTOM_TIER_META_KEY = 'anime_souls_custom_tier_meta_v1';
   var CUSTOM_TIER_ORDER_KEY = 'anime_souls_custom_tier_order_v1';
-  var DEFAULT_RUNES = ['ward', 'vigor', 'fury', 'fury', 'vigor'];
+  var DEFAULT_RUNES = ['ward', 'vigor', 'fury', 'vigor', 'vigor'];
   function loadCustomTiers() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_TIERS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
@@ -3792,6 +3792,9 @@
           return;
         }
         state.activeSlots = bestOwnedTeam.slots.slice(0, 5);
+        if (bestOwnedTeam.runes && bestOwnedTeam.runes.length === 5) {
+          state.activeRunes = bestOwnedTeam.runes.slice(0, 5);
+        }
         saveState();
         renderBuilder();
         setExportStatus('team-export-status', tr('suggestTeamDone', { n: bestOwnedTeam.members.length }), false);
