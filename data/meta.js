@@ -1272,6 +1272,34 @@ window.WIKI_META_151.devRules = [
 
 window.WIKI_META_151.patchNotes = [
   {
+    date: "24/12/2026 · 06:30",
+    title: "⚔️ Small Changes Today",
+    sections: [
+      {
+        heading: "⚔️ NEW HERO & ANIMATIONS",
+        items: [
+          "Rikuto joins the summons as a new Divine.",
+          "23 of the new heroes now have battle animations."
+        ]
+      },
+      {
+        heading: "🌈 AURORA FRAGMENTS & ⭐ PINK STAR RESET",
+        items: [
+          "Aurora Fragments: up to 200 a day from replays (was 60), in every chapter from 31 on.",
+          "Pink Star Reset: resetting pink stars now gives back all your Star Essence, not half."
+        ]
+      },
+      {
+        heading: "👹 CO-OP BOSS, 🎅 SKIN & 🔧 FIXES",
+        items: [
+          "Co-op Boss: looped runs now give full loot and the full gear chance.",
+          "Irisel's Christmas Skin: her Snow Grail look is here. Opened Advent door 5? You already own it, just equip it.",
+          "Fixes: Tower floors 3001 and up run much smoother."
+        ]
+      }
+    ]
+  },
+  {
     date: "23/12/2026 · 21:01",
     title: "🎄 ANIME SOULS – THE BIG CHRISTMAS UPDATE",
     sections: [
