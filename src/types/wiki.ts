@@ -117,7 +117,13 @@ export interface CommunityPostRow {
   title: string;
   content: string;
   character_ids: string[];
-  metadata: Record<string, string>;
+  metadata: {
+    formation?: string;
+    mode?: string;
+    image_url?: string;
+    image_urls?: string[];
+    [key: string]: unknown;
+  };
   image_url?: string | null;
   upvotes_count: number;
   comments_count: number;

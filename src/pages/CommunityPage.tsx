@@ -56,7 +56,8 @@ export function CommunityPage() {
   const [formation, setFormation] = useState('');
   const [selectedHeroIds, setSelectedHeroIds] = useState<string[]>(initialHero ? [initialHero] : []);
   const [heroPickerQuery, setHeroPickerQuery] = useState('');
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageUrls, setImageUrls] = useState<string[]>([]);
+  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
   const [uploadingImg, setUploadingImg] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -149,34 +150,47 @@ export function CommunityPage() {
     });
   }
 
-  async function handleImageUpload(file: File | undefined) {
-    if (!file || !supabase) return;
+  async function handleImageUpload(fileList: FileList | null) {
+    if (!fileList || fileList.length === 0 || !supabase) return;
     if (!user) {
       openAuthModal();
       return;
     }
     setFormError(null);
-    if (file.size > 4 * 1024 * 1024) {
-      setFormError(hubT(lang, 'errImgSize'));
+    const remaining = 6 - imageUrls.length;
+    if (remaining <= 0) {
+      setFormError('Maximum 6 images per post.');
       return;
     }
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? 'png';
-    const path = `${user.id}/post-${Date.now()}.${ext}`;
+    const files = Array.from(fileList).slice(0, remaining);
     setUploadingImg(true);
-    let { error } = await supabase.storage.from('community-media').upload(path, file, { upsert: true });
-    let bucketUsed = 'community-media';
-    if (error && error.message.toLowerCase().includes('bucket')) {
-      const retry = await supabase.storage.from('profile-media').upload(path, file, { upsert: true });
-      error = retry.error;
-      bucketUsed = 'profile-media';
+    const uploaded: string[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (file.size > 4 * 1024 * 1024) {
+        setFormError(hubT(lang, 'errImgSize'));
+        continue;
+      }
+      const ext = file.name.split('.').pop()?.toLowerCase() ?? 'png';
+      const path = `${user.id}/post-${Date.now()}-${i}.${ext}`;
+      let { error } = await supabase.storage.from('community-media').upload(path, file, { upsert: true });
+      let bucketUsed = 'community-media';
+      if (error && error.message.toLowerCase().includes('bucket')) {
+        const retry = await supabase.storage.from('profile-media').upload(path, file, { upsert: true });
+        error = retry.error;
+        bucketUsed = 'profile-media';
+      }
+      if (error) {
+        setFormError(error.message);
+        continue;
+      }
+      const { data } = supabase.storage.from(bucketUsed).getPublicUrl(path);
+      uploaded.push(data.publicUrl);
     }
     setUploadingImg(false);
-    if (error) {
-      setFormError(error.message);
-      return;
+    if (uploaded.length > 0) {
+      setImageUrls((prev) => [...prev, ...uploaded].slice(0, 6));
     }
-    const { data } = supabase.storage.from(bucketUsed).getPublicUrl(path);
-    setImageUrl(data.publicUrl);
   }
 
   async function handlePublish(e: React.FormEvent) {
@@ -200,10 +214,12 @@ export function CommunityPage() {
       return;
     }
 
-    const meta: Record<string, string> = {};
+    const primaryImg = imageUrls[0] ?? null;
+    const meta: Record<string, unknown> = {};
     if (formation.trim()) meta.formation = formation.trim();
     if (postMode !== 'general') meta.mode = postMode;
-    if (imageUrl) meta.image_url = imageUrl;
+    if (primaryImg) meta.image_url = primaryImg;
+    if (imageUrls.length > 0) meta.image_urls = imageUrls;
 
     setSubmitting(true);
     let { data, error } = await supabase
@@ -215,7 +231,7 @@ export function CommunityPage() {
         content: content.trim(),
         character_ids: selectedHeroIds,
         metadata: meta,
-        image_url: imageUrl
+        image_url: primaryImg
       })
       .select('*, profiles(username, avatar_url, role, frame_id, title_id)')
       .single();
@@ -248,7 +264,7 @@ export function CommunityPage() {
     setFormation('');
     setPostMode('general');
     setSelectedHeroIds([]);
-    setImageUrl(null);
+    setImageUrls([]);
     setComposerOpen(false);
   }
 
@@ -468,7 +484,9 @@ export function CommunityPage() {
                   const canDelete = Boolean(user && (user.id === p.user_id || isStaff));
                   const commentsOpen = openCommentsPostId === p.id;
                   const comments = commentsByPost[p.id] ?? [];
-                  const postImg = p.image_url || p.metadata?.image_url || null;
+                  const postImgs: string[] = Array.isArray(p.metadata?.image_urls) && p.metadata.image_urls.length > 0
+                    ? p.metadata.image_urls.filter((u): u is string => typeof u === 'string')
+                    : (p.image_url || p.metadata?.image_url ? [String(p.image_url || p.metadata?.image_url)] : []);
                   const modeKey = p.metadata?.mode as PostMode | undefined;
 
                   return (
@@ -525,13 +543,33 @@ export function CommunityPage() {
                         {p.content}
                       </p>
 
-                      {postImg && (
-                        <div style={{ marginBottom: 12 }}>
-                          <img
-                            src={postImg}
-                            alt={p.title}
-                            style={{ maxWidth: '100%', maxHeight: 420, borderRadius: 2, border: '1px solid #33343a', display: 'block' }}
-                          />
+                      {postImgs.length > 0 && (
+                        <div
+                          style={{
+                            marginBottom: 12,
+                            display: 'grid',
+                            gridTemplateColumns: postImgs.length === 1 ? '1fr' : 'repeat(auto-fit, minmax(180px, 1fr))',
+                            gap: 8
+                          }}
+                        >
+                          {postImgs.map((src, idx) => (
+                            <img
+                              key={`${p.id}-img-${idx}`}
+                              src={src}
+                              alt={`${p.title} (${idx + 1})`}
+                              onClick={() => setLightboxUrl(src)}
+                              style={{
+                                width: '100%',
+                                maxHeight: postImgs.length === 1 ? 420 : 240,
+                                objectFit: postImgs.length === 1 ? 'contain' : 'cover',
+                                background: '#15161a',
+                                borderRadius: 2,
+                                border: '1px solid #33343a',
+                                display: 'block',
+                                cursor: 'zoom-in'
+                              }}
+                            />
+                          ))}
                         </div>
                       )}
 
@@ -754,21 +792,43 @@ export function CommunityPage() {
 
                   <textarea className="hub-textarea" rows={4} maxLength={3000} placeholder={hubT(lang, 'postContentPh')} value={content} onChange={(e) => setContent(e.target.value)} />
 
-                  {/* Post Image Upload */}
+                  {/* Post Image Upload (up to 6 images) */}
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.68)' }}>{hubT(lang, 'postImageLabel')}</label>
-                      <label className="hub-btn" style={{ padding: '5px 10px', fontSize: 12, cursor: 'pointer' }}>
+                      <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.68)' }}>
+                        {hubT(lang, 'postImageLabel')} · {imageUrls.length}/6
+                      </label>
+                      <label className="hub-btn" style={{ padding: '5px 10px', fontSize: 12, cursor: imageUrls.length >= 6 ? 'not-allowed' : 'pointer', opacity: imageUrls.length >= 6 ? 0.5 : 1 }}>
                         <ImageIcon size={14} /> {uploadingImg ? hubT(lang, 'postImageUploading') : hubT(lang, 'postImageBtn')}
-                        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" style={{ display: 'none' }} disabled={uploadingImg} onChange={(e) => void handleImageUpload(e.target.files?.[0])} />
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/png,image/jpeg,image/webp,image/gif"
+                          style={{ display: 'none' }}
+                          disabled={uploadingImg || imageUrls.length >= 6}
+                          onChange={(e) => {
+                            void handleImageUpload(e.target.files);
+                            e.target.value = '';
+                          }}
+                        />
                       </label>
                     </div>
-                    {imageUrl && (
-                      <div style={{ marginTop: 8, position: 'relative', display: 'inline-block' }}>
-                        <img src={imageUrl} alt="Preview" style={{ maxHeight: 160, borderRadius: 2, border: '1px solid #33343a' }} />
-                        <button type="button" className="hub-btn hub-btn-danger" style={{ position: 'absolute', top: 6, right: 6, padding: 4 }} onClick={() => setImageUrl(null)} title={hubT(lang, 'postImageRemove')}>
-                          <X size={13} />
-                        </button>
+                    {imageUrls.length > 0 && (
+                      <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 8 }}>
+                        {imageUrls.map((url, idx) => (
+                          <div key={`upload-${idx}`} style={{ position: 'relative', borderRadius: 2, border: '1px solid #33343a', overflow: 'hidden', background: '#15161a' }}>
+                            <img src={url} alt={`Preview ${idx + 1}`} style={{ width: '100%', height: 96, objectFit: 'cover', display: 'block' }} />
+                            <button
+                              type="button"
+                              className="hub-btn hub-btn-danger"
+                              style={{ position: 'absolute', top: 4, right: 4, padding: 3 }}
+                              onClick={() => setImageUrls((prev) => prev.filter((_, i) => i !== idx))}
+                              title={hubT(lang, 'postImageRemove')}
+                            >
+                              <X size={12} />
+                            </button>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
@@ -787,6 +847,25 @@ export function CommunityPage() {
           )}
 
           <ReportModal open={reportTargetId !== null} targetId={reportTargetId ?? ''} targetType="post" onClose={() => setReportTargetId(null)} />
+          {lightboxUrl && (
+            <div className="hub-modal-backdrop" onClick={() => setLightboxUrl(null)} style={{ zIndex: 120, cursor: 'zoom-out' }}>
+              <button
+                type="button"
+                className="hub-btn"
+                onClick={() => setLightboxUrl(null)}
+                style={{ position: 'fixed', top: 16, right: 16, zIndex: 125, padding: 8 }}
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+              <img
+                src={lightboxUrl}
+                alt="Full preview"
+                onClick={(e) => e.stopPropagation()}
+                style={{ maxWidth: '94vw', maxHeight: '90vh', objectFit: 'contain', border: '1px solid #33343a', borderRadius: 2, cursor: 'default' }}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>
